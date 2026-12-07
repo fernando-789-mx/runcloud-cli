@@ -1,0 +1,152 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /atomic/atomicProjectId/logs:
+    get:
+      summary: Get Atomic Project logs
+      deprecated: false
+      description: ''
+      tags:
+        - Atomic Deployment/Activity Logs
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        performedBy:
+                          type: string
+                          description: Actor
+                        kind:
+                          type: string
+                          description: Type of message
+                        content:
+                          type: string
+                          description: Content of log
+                        created_at:
+                          type: string
+                          description: Timestamp of action executed
+                      required:
+                        - performedBy
+                        - kind
+                        - content
+                        - created_at
+                      x-apidog-orders:
+                        - performedBy
+                        - kind
+                        - content
+                        - created_at
+                  meta:
+                    type: object
+                    properties:
+                      pagination:
+                        type: object
+                        properties:
+                          total:
+                            type: integer
+                          count:
+                            type: integer
+                          per_page:
+                            type: integer
+                          current_page:
+                            type: integer
+                          total_pages:
+                            type: integer
+                          links:
+                            type: object
+                            properties: {}
+                            x-apidog-orders: []
+                        required:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                        x-apidog-orders:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                    required:
+                      - pagination
+                    x-apidog-orders:
+                      - pagination
+                required:
+                  - data
+                  - meta
+                x-apidog-orders:
+                  - data
+                  - meta
+              example:
+                data:
+                  - performedBy: biz user2
+                    kind: Info
+                    content: Force Deploy Atomic Deployment Project
+                    created_at: '2024-07-24T09:54:17.000000Z'
+                  - performedBy: biz user2
+                    kind: Info
+                    content: Update Atomic Deployment Project Settings
+                    created_at: '2024-07-24T09:51:35.000000Z'
+                  - performedBy: biz user2
+                    kind: Info
+                    content: Update Atomic Deployment Project Settings
+                    created_at: '2024-07-24T09:46:08.000000Z'
+                  - performedBy: biz user2
+                    kind: Info
+                    content: Update Atomic Deployment Project Settings
+                    created_at: '2024-07-24T09:43:12.000000Z'
+                  - performedBy: biz user2
+                    kind: Info
+                    content: >-
+                      Web Applicatioin cocod191 deleted from sdfadfa atomic
+                      project
+                    created_at: '2024-07-23T09:36:47.000000Z'
+                  - performedBy: biz user2
+                    kind: Info
+                    content: >-
+                      New script <strong>testqa</strong> created and run before
+                      clone
+                    created_at: '2024-07-23T08:57:51.000000Z'
+                  - performedBy: biz user2
+                    kind: Info
+                    content: New atomic project created
+                    created_at: '2024-07-02T09:36:03.000000Z'
+                meta:
+                  pagination:
+                    total: 7
+                    count: 7
+                    per_page: 30
+                    current_page: 1
+                    total_pages: 1
+                    links: {}
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Atomic Deployment/Activity Logs
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617181-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

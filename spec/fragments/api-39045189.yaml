@@ -1,0 +1,125 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /settings/patches:
+    get:
+      summary: List Active Patches
+      deprecated: false
+      description: ''
+      tags:
+        - Settings/Patch Manager
+      parameters:
+        - name: accept
+          in: header
+          description: ''
+          required: true
+          example: application/json
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+            examples: {}
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    label:
+                      type: string
+                    description:
+                      type: string
+                    requires_reboot:
+                      type: boolean
+                    released_at:
+                      type: string
+                    server_criteria:
+                      type: object
+                      properties:
+                        os_versions:
+                          type: array
+                          items:
+                            type: string
+                        web_server:
+                          type: array
+                          items:
+                            type: string
+                        architecture:
+                          type: array
+                          items:
+                            type: string
+                        installation_type:
+                          type: array
+                          items:
+                            type: string
+                        database_type:
+                          type: array
+                          items:
+                            type: string
+                      required:
+                        - os_versions
+                        - web_server
+                        - architecture
+                        - installation_type
+                        - database_type
+                      x-apidog-orders:
+                        - os_versions
+                        - web_server
+                        - architecture
+                        - installation_type
+                        - database_type
+                  x-apidog-orders:
+                    - id
+                    - label
+                    - description
+                    - requires_reboot
+                    - released_at
+                    - server_criteria
+              example:
+                - id: 1
+                  label: 'Security Patch #1'
+                  description: Fixes CVE-2024-1234
+                  requires_reboot: true
+                  released_at: '2026-06-11T10:00:00.000000Z'
+                  server_criteria:
+                    os_versions:
+                      - Ubuntu 22.04 (Jammy)
+                      - Ubuntu 24.04 (Noble)
+                    web_server:
+                      - NGINX
+                    architecture:
+                      - x86_64
+                    installation_type:
+                      - Native
+                    database_type:
+                      - MySQL
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Settings/Patch Manager
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-39045189-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

@@ -1,0 +1,126 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/logs:
+    get:
+      summary: Server Activity Logs
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/Activity Logs
+      parameters:
+        - name: accept
+          in: header
+          description: ''
+          required: true
+          example: application/json
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: string
+                      description: kind, content, created_at params
+                    description: Consisting of "kind", "content", "created_at" params
+                  meta:
+                    type: string
+                    description: more details on server logs
+                x-apidog-orders:
+                  - data
+                  - meta
+                required:
+                  - data
+                  - meta
+              example:
+                data:
+                  - kind: High Priority Info
+                    content: Configured server automatic update
+                    created_at: '2024-07-16T06:38:12.000000Z'
+                  - kind: High Priority Info
+                    content: Configured server automatic update
+                    created_at: '2024-07-16T06:38:07.000000Z'
+                  - kind: High Priority Info
+                    content: Updated SSHD Config
+                    created_at: '2024-07-16T06:34:50.000000Z'
+                  - kind: High Priority Info
+                    content: Updated SSHD Config
+                    created_at: '2024-07-16T06:34:45.000000Z'
+                  - kind: Info
+                    content: Updated server's details
+                    created_at: '2024-07-16T06:29:21.000000Z'
+                  - kind: High Priority Info
+                    content: Updated PHP-CLI to PHP 8.3
+                    created_at: '2024-07-16T04:15:39.000000Z'
+                  - kind: High Priority Info
+                    content: Updated PHP-CLI to PHP 8.3
+                    created_at: '2024-07-16T04:15:37.000000Z'
+                  - kind: Warning
+                    content: Server transfer was rejected by ali+ping@runcloud.io
+                    created_at: '2024-07-11T02:55:48.000000Z'
+                  - kind: Warning
+                    content: Initiating server transfer to ali+ping@runcloud.io
+                    created_at: '2024-07-11T02:50:11.000000Z'
+                  - kind: Warning
+                    content: Server now owned by Seirin High's workspace
+                    created_at: '2024-07-10T08:49:13.000000Z'
+                  - kind: Warning
+                    content: Initiating server transfer to ali+kuro@runcloud.io
+                    created_at: '2024-07-10T08:48:19.000000Z'
+                  - kind: Info
+                    content: >-
+                      Grant user appSchimmel_1720508533 to database
+                      appSchimmel_1720508533
+                    created_at: '2024-07-09T07:02:22.000000Z'
+                  - kind: Info
+                    content: Added database user appSchimmel_1720508533
+                    created_at: '2024-07-09T07:02:20.000000Z'
+                  - kind: Info
+                    content: Added Web Application app-schimmel
+                    created_at: '2024-07-09T07:02:20.000000Z'
+                  - kind: Info
+                    content: Added new database appSchimmel_1720508533
+                    created_at: '2024-07-09T07:02:20.000000Z'
+                meta:
+                  pagination:
+                    total: 18
+                    count: 15
+                    per_page: 15
+                    current_page: 1
+                    total_pages: 2
+                    links:
+                      next: >-
+                        https://agency-27032023.runcloud.dev/api/v3/servers/756/logs?page=2
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/Activity Logs
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617090-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

@@ -1,0 +1,137 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/supervisors:
+    post:
+      summary: Create Supervisor Job
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/Supervisor
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                label:
+                  type: string
+                  description: Label of the job
+                username:
+                  type: string
+                  description: System User that will be running this job
+                numprocs:
+                  type: integer
+                  description: Number of background job to run for this job
+                autoStart:
+                  type: boolean
+                  description: Auto start once supervisors start running, default is false
+                autoRestart:
+                  type: boolean
+                  description: Auto restart if job failed, default is false
+                binary:
+                  type: string
+                  description: >-
+                    Use one of the available binary selection, default value is
+                    /home/runcloud/queue.php
+                command:
+                  type: string
+                  description: Command you wanted to run
+              required:
+                - label
+                - username
+                - numprocs
+                - command
+              x-apidog-orders:
+                - label
+                - username
+                - command
+                - numprocs
+                - autoStart
+                - autoRestart
+                - binary
+            example:
+              label: my-first-job
+              username: runcloud
+              numprocs: 5
+              autoStart: true
+              autoRestart: true
+              binary: /RunCloud/Packages/php74rc/bin/php
+              command: /home/runcloud/queue.php
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  label:
+                    type: string
+                  username:
+                    type: string
+                  numprocs:
+                    type: integer
+                  autoStart:
+                    type: boolean
+                  autoRestart:
+                    type: boolean
+                  directory:
+                    type: string
+                  command:
+                    type: string
+                  created_at:
+                    type: string
+                required:
+                  - id
+                  - label
+                  - username
+                  - numprocs
+                  - autoStart
+                  - autoRestart
+                  - directory
+                  - command
+                  - created_at
+                x-apidog-orders:
+                  - id
+                  - label
+                  - username
+                  - numprocs
+                  - autoStart
+                  - autoRestart
+                  - directory
+                  - command
+                  - created_at
+              example:
+                id: 4
+                label: my-first2-job
+                username: runcloud
+                numprocs: 5
+                autoStart: false
+                autoRestart: false
+                directory: /
+                command: ' /home/runcloud/queue.php'
+                created_at: '2024-07-24 08:32:03'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/Supervisor
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617164-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

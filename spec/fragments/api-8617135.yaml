@@ -1,0 +1,115 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/databases/databaseId:
+    delete:
+      summary: Delete Database
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/Databases
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                deleteUser:
+                  type: boolean
+                  description: Delete all database user associated with this database
+              required:
+                - deleteUser
+              x-apidog-orders:
+                - 01J31YFG09HGYHT0JGSGNWY1JK
+                - deleteUser
+              x-apidog-ignore-properties: []
+            example:
+              deleteUser: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: Database ID
+                  name:
+                    type: string
+                    description: Database Name
+                  collation:
+                    type: 'null'
+                    description: Database collation
+                  created_at:
+                    type: string
+                    description: Date which database was created at
+                x-apidog-orders:
+                  - 01J3H91GCSJFYP7B0GA7TV4CQS
+                required:
+                  - id
+                  - name
+                  - collation
+                  - created_at
+                x-apidog-refs:
+                  01J3H91GCSJFYP7B0GA7TV4CQS:
+                    $ref: '#/components/schemas/DB%20Details'
+                x-apidog-ignore-properties:
+                  - id
+                  - name
+                  - collation
+                  - created_at
+              example:
+                id: 492
+                name: dbnew
+                collation: null
+                created_at: '2024-07-17 08:37:10'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/Databases
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617135-run
+components:
+  schemas:
+    DB Details:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Database ID
+        name:
+          type: string
+          description: Database Name
+        collation:
+          type: 'null'
+          description: Database collation
+        created_at:
+          type: string
+          description: Date which database was created at
+      required:
+        - id
+        - name
+        - collation
+        - created_at
+      x-apidog-orders:
+        - id
+        - name
+        - collation
+        - created_at
+      x-apidog-ignore-properties: []
+      x-apidog-folder: ''
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

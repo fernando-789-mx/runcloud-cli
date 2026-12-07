@@ -1,0 +1,94 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/settings/ssh:
+    patch:
+      summary: Update SSH Config
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/SSH Config
+      parameters:
+        - name: accept
+          in: header
+          description: ''
+          required: true
+          example: application/json
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                passwordlessLogin:
+                  type: boolean
+                  description: Allow passwordless SSH to the server
+                preventRootLogin:
+                  type: boolean
+                  description: Prevent root login
+                useDns:
+                  type: boolean
+                  description: Enable DNS
+              required:
+                - passwordlessLogin
+                - preventRootLogin
+                - useDns
+              x-apidog-orders:
+                - passwordlessLogin
+                - preventRootLogin
+                - useDns
+            example:
+              passwordlessLogin: true
+              preventRootLogin: true
+              useDns: false
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  passwordlessLogin:
+                    type: boolean
+                    description: Allow passwordless SSH to the server
+                  useDns:
+                    type: boolean
+                    description: Enable DNS
+                  preventRootLogin:
+                    type: boolean
+                    description: Prevent root login
+                x-apidog-orders:
+                  - passwordlessLogin
+                  - useDns
+                  - preventRootLogin
+                required:
+                  - passwordlessLogin
+                  - useDns
+                  - preventRootLogin
+              example:
+                passwordlessLogin: true
+                useDns: false
+                preventRootLogin: true
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/SSH Config
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617084-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

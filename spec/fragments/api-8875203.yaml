@@ -1,0 +1,221 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/security/firewalls/firewallId:
+    get:
+      summary: Firewall Rule Object
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/Security - Firewall
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: Firewall rule ID
+                        type:
+                          type: string
+                          description: Type of firewall rule, either Global or Rich
+                        port:
+                          type: string
+                          description: Port Number
+                        protocol:
+                          type: string
+                          description: Protocol used for the firewall rule
+                        ipAddress:
+                          type: 'null'
+                          description: IP Address
+                        firewallAction:
+                          type: 'null'
+                          description: Accept or reject the IP
+                        created_at:
+                          type: string
+                          description: Time which firewall rule was created at
+                      x-apidog-orders:
+                        - 01J3M103ZV34477VAY2BQTAH7V
+                      required:
+                        - id
+                        - type
+                        - port
+                        - protocol
+                        - ipAddress
+                        - firewallAction
+                        - created_at
+                      x-apidog-refs:
+                        01J3M103ZV34477VAY2BQTAH7V:
+                          $ref: '#/components/schemas/Firewall%20rule%20details'
+                      x-apidog-ignore-properties:
+                        - id
+                        - type
+                        - port
+                        - protocol
+                        - ipAddress
+                        - firewallAction
+                        - created_at
+                  meta:
+                    type: object
+                    properties:
+                      pagination:
+                        type: object
+                        properties:
+                          total:
+                            type: integer
+                            description: Total of firewall rules
+                          count:
+                            type: integer
+                            description: Total of firewall rules in current page
+                          per_page:
+                            type: integer
+                            description: Maximum number of firewall rules in current page
+                          current_page:
+                            type: integer
+                            description: Current page
+                          total_pages:
+                            type: integer
+                            description: Total page for firewall rules listing
+                          links:
+                            type: object
+                            properties: {}
+                            x-apidog-orders: []
+                            x-apidog-ignore-properties: []
+                        required:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                        x-apidog-orders:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                        description: Pagination details on Firewall Rule
+                        x-apidog-ignore-properties: []
+                    required:
+                      - pagination
+                    x-apidog-orders:
+                      - pagination
+                    x-apidog-ignore-properties: []
+                required:
+                  - data
+                  - meta
+                x-apidog-orders:
+                  - data
+                  - meta
+                x-apidog-ignore-properties: []
+              example:
+                data:
+                  - id: 77
+                    type: global
+                    port: '22'
+                    protocol: tcp
+                    ipAddress: null
+                    firewallAction: null
+                    created_at: '2024-06-06 04:38:34'
+                  - id: 79
+                    type: global
+                    port: '443'
+                    protocol: tcp
+                    ipAddress: null
+                    firewallAction: null
+                    created_at: '2024-06-06 04:38:34'
+                  - id: 78
+                    type: global
+                    port: '80'
+                    protocol: tcp
+                    ipAddress: null
+                    firewallAction: null
+                    created_at: '2024-06-06 04:38:34'
+                  - id: 113
+                    type: rich
+                    port: '9000'
+                    protocol: tcp
+                    ipAddress: 192.168.43.0/24
+                    firewallAction: accept
+                    created_at: '2024-07-24 09:16:41'
+                meta:
+                  pagination:
+                    total: 4
+                    count: 4
+                    per_page: 15
+                    current_page: 1
+                    total_pages: 1
+                    links: {}
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/Security - Firewall
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8875203-run
+components:
+  schemas:
+    Firewall rule details:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Firewall rule ID
+        type:
+          type: string
+          description: Type of firewall rule, either Global or Rich
+        port:
+          type: string
+          description: Port Number
+        protocol:
+          type: string
+          description: Protocol used for the firewall rule
+        ipAddress:
+          type: 'null'
+          description: IP Address
+        firewallAction:
+          type: 'null'
+          description: Accept or reject the IP
+        created_at:
+          type: string
+          description: Time which firewall rule was created at
+      required:
+        - id
+        - type
+        - port
+        - protocol
+        - ipAddress
+        - firewallAction
+        - created_at
+      x-apidog-orders:
+        - id
+        - type
+        - port
+        - protocol
+        - ipAddress
+        - firewallAction
+        - created_at
+      description: Firewall Rule Details
+      x-apidog-ignore-properties: []
+      x-apidog-folder: ''
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

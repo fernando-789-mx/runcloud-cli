@@ -1,0 +1,413 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /settings/wordpress/canvas:
+    get:
+      summary: List Canvases
+      deprecated: false
+      description: ''
+      tags:
+        - Settings
+      parameters:
+        - name: Accept
+          in: header
+          description: ''
+          required: false
+          example: application/json
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        created_at:
+                          type: string
+                        updated_at:
+                          type: string
+                        themes:
+                          type: object
+                          properties:
+                            data:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  id:
+                                    type: integer
+                                  name:
+                                    type: string
+                                  activate:
+                                    type: boolean
+                                  slug:
+                                    type: string
+                                required:
+                                  - id
+                                  - name
+                                  - activate
+                                  - slug
+                                x-apidog-orders:
+                                  - id
+                                  - name
+                                  - activate
+                                  - slug
+                          required:
+                            - data
+                          x-apidog-orders:
+                            - data
+                        plugins:
+                          type: object
+                          properties:
+                            data:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  id:
+                                    type: integer
+                                  name:
+                                    type: string
+                                  activate:
+                                    type: boolean
+                                  slug:
+                                    type: string
+                                required:
+                                  - id
+                                  - name
+                                  - activate
+                                  - slug
+                                x-apidog-orders:
+                                  - id
+                                  - name
+                                  - activate
+                                  - slug
+                          required:
+                            - data
+                          x-apidog-orders:
+                            - data
+                        customThemes:
+                          type: object
+                          properties:
+                            data:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  id:
+                                    type: integer
+                                  name:
+                                    type: string
+                                  activate:
+                                    type: boolean
+                                  link:
+                                    type: string
+                                required:
+                                  - id
+                                  - name
+                                  - activate
+                                  - link
+                                x-apidog-orders:
+                                  - id
+                                  - name
+                                  - activate
+                                  - link
+                          required:
+                            - data
+                          x-apidog-orders:
+                            - data
+                        customPlugins:
+                          type: object
+                          properties:
+                            data:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  id:
+                                    type: integer
+                                  name:
+                                    type: string
+                                  activate:
+                                    type: boolean
+                                  link:
+                                    type: string
+                                required:
+                                  - id
+                                  - name
+                                  - activate
+                                  - link
+                                x-apidog-orders:
+                                  - id
+                                  - name
+                                  - activate
+                                  - link
+                          required:
+                            - data
+                          x-apidog-orders:
+                            - data
+                        settings:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                            language:
+                              type: string
+                            timezone:
+                              type: string
+                            dateFormat:
+                              type: string
+                            timeFormat:
+                              type: string
+                            SEIndexingDisable:
+                              type: boolean
+                            organizeUploadFolders:
+                              type: boolean
+                            permalinkCustom:
+                              type: string
+                              nullable: true
+                            removeHelloWorld:
+                              type: boolean
+                            deleteAllThemes:
+                              type: boolean
+                            deleteAllPlugins:
+                              type: boolean
+                            deleteUnneededCoreFile:
+                              type: boolean
+                            removeSamplePage:
+                              type: boolean
+                            created_at:
+                              type: string
+                            updated_at:
+                              type: string
+                          required:
+                            - id
+                            - language
+                            - timezone
+                            - dateFormat
+                            - timeFormat
+                            - SEIndexingDisable
+                            - organizeUploadFolders
+                            - permalinkCustom
+                            - removeHelloWorld
+                            - deleteAllThemes
+                            - deleteAllPlugins
+                            - deleteUnneededCoreFile
+                            - removeSamplePage
+                            - created_at
+                            - updated_at
+                          x-apidog-orders:
+                            - id
+                            - language
+                            - timezone
+                            - dateFormat
+                            - timeFormat
+                            - SEIndexingDisable
+                            - organizeUploadFolders
+                            - permalinkCustom
+                            - removeHelloWorld
+                            - deleteAllThemes
+                            - deleteAllPlugins
+                            - deleteUnneededCoreFile
+                            - removeSamplePage
+                            - created_at
+                            - updated_at
+                      required:
+                        - id
+                        - name
+                        - created_at
+                        - updated_at
+                        - themes
+                        - plugins
+                        - customThemes
+                        - customPlugins
+                        - settings
+                      x-apidog-orders:
+                        - id
+                        - name
+                        - created_at
+                        - updated_at
+                        - themes
+                        - plugins
+                        - customThemes
+                        - customPlugins
+                        - settings
+                  meta:
+                    type: object
+                    properties:
+                      pagination:
+                        type: object
+                        properties:
+                          total:
+                            type: integer
+                          count:
+                            type: integer
+                          per_page:
+                            type: integer
+                          current_page:
+                            type: integer
+                          total_pages:
+                            type: integer
+                          links:
+                            type: object
+                            properties: {}
+                            x-apidog-orders: []
+                        required:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                        x-apidog-orders:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                    required:
+                      - pagination
+                    x-apidog-orders:
+                      - pagination
+                required:
+                  - data
+                  - meta
+                x-apidog-orders:
+                  - data
+                  - meta
+              example:
+                data:
+                  - id: 42
+                    name: My Canvas
+                    created_at: '2025-06-30T03:05:42.000000Z'
+                    updated_at: '2025-06-30T03:17:51.000000Z'
+                    themes:
+                      data:
+                        - id: 109
+                          name: Rapid News
+                          activate: false
+                          slug: rapid-news
+                        - id: 110
+                          name: Travix
+                          activate: false
+                          slug: travix
+                    plugins:
+                      data:
+                        - id: 111
+                          name: >-
+                            Elementor Website Builder &#8211; More Than Just a
+                            Page Builder
+                          activate: false
+                          slug: elementor
+                        - id: 112
+                          name: Contact Form 7
+                          activate: false
+                          slug: contact-form-7
+                    customThemes:
+                      data:
+                        - id: 116
+                          name: some theme
+                          activate: false
+                          link: https://example.com/theme.zip
+                    customPlugins:
+                      data:
+                        - id: 115
+                          name: some plugin
+                          activate: true
+                          link: https://example.com/plugin.zip
+                    settings:
+                      id: 36
+                      language: en_US
+                      timezone: Asia/Kuala_Lumpur
+                      dateFormat: F j, Y
+                      timeFormat: g:i a
+                      SEIndexingDisable: false
+                      organizeUploadFolders: false
+                      permalinkCustom: '%postname%/'
+                      removeHelloWorld: true
+                      deleteAllThemes: false
+                      deleteAllPlugins: false
+                      deleteUnneededCoreFile: false
+                      removeSamplePage: true
+                      created_at: '2025-06-30T03:05:42.000000Z'
+                      updated_at: '2025-06-30T03:05:42.000000Z'
+                  - id: 45
+                    name: My New Canvas
+                    created_at: '2025-06-30T03:17:34.000000Z'
+                    updated_at: '2025-06-30T03:17:34.000000Z'
+                    themes:
+                      data:
+                        - id: 125
+                          name: Astra
+                          activate: true
+                          slug: astra
+                    plugins:
+                      data:
+                        - id: 126
+                          name: WordPress SEO
+                          activate: true
+                          slug: wordpress-seo
+                    customThemes:
+                      data:
+                        - id: 128
+                          name: some theme
+                          activate: false
+                          link: https://example.com/theme.zip
+                    customPlugins:
+                      data:
+                        - id: 127
+                          name: some plugin
+                          activate: true
+                          link: https://example.com/plugin.zip
+                    settings:
+                      id: 39
+                      language: en_US
+                      timezone: UTC
+                      dateFormat: F j, Y
+                      timeFormat: UTC
+                      SEIndexingDisable: false
+                      organizeUploadFolders: true
+                      permalinkCustom: null
+                      removeHelloWorld: true
+                      deleteAllThemes: false
+                      deleteAllPlugins: false
+                      deleteUnneededCoreFile: true
+                      removeSamplePage: true
+                      created_at: '2025-06-30T03:17:34.000000Z'
+                      updated_at: '2025-06-30T03:17:34.000000Z'
+                meta:
+                  pagination:
+                    total: 2
+                    count: 2
+                    per_page: 20
+                    current_page: 1
+                    total_pages: 1
+                    links: {}
+          headers: {}
+          x-apidog-name: Success
+      security: []
+      x-apidog-folder: Settings
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-18582841-run
+components:
+  schemas: {}
+  securitySchemes: {}
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

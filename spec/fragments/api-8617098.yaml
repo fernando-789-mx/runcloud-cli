@@ -1,0 +1,225 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/webapps/webappId/settings/php:
+    patch:
+      summary: Change PHP Version
+      deprecated: false
+      description: ''
+      tags:
+        - Web Applications/Settings
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                phpVersion:
+                  type: string
+                  description: >-
+                    PHP version of the web app, for example:   "php72rc",
+                    "php73rc", "php74rc", "php80rc", "php81rc", "php82rc",
+                    "php83rc".
+              required:
+                - phpVersion
+              x-apidog-orders:
+                - phpVersion
+              x-apidog-ignore-properties: []
+            example:
+              phpVersion: php82rc
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: Web App ID
+                  server_user_id:
+                    type: integer
+                    description: ID of the web app owner
+                  name:
+                    type: string
+                    description: Name of web app
+                  rootPath:
+                    type: string
+                    description: Root path for the web app
+                  publicPath:
+                    type: string
+                    description: Public path for the web app
+                  phpVersion:
+                    type: string
+                    description: PHP version of the web app
+                  stack:
+                    type: string
+                    description: Web App stack
+                  stackMode:
+                    type: string
+                    description: Stack mode
+                  type:
+                    type: string
+                    description: Type of the web app
+                  defaultApp:
+                    type: boolean
+                    description: Showing whether the web app is default web app or not
+                  alias:
+                    type: string
+                    description: Web App Alias
+                    nullable: true
+                  pullKey1:
+                    type: string
+                  pullKey2:
+                    type: string
+                  created_at:
+                    type: string
+                    description: Date which the web app got created
+                x-apidog-orders:
+                  - 01J2Z8Q2S9D9XP7RREGZHVYXEW
+                required:
+                  - id
+                  - server_user_id
+                  - name
+                  - rootPath
+                  - publicPath
+                  - phpVersion
+                  - stack
+                  - stackMode
+                  - type
+                  - defaultApp
+                  - alias
+                  - pullKey1
+                  - pullKey2
+                  - created_at
+                x-apidog-refs:
+                  01J2Z8Q2S9D9XP7RREGZHVYXEW:
+                    $ref: '#/components/schemas/Web%20App%20Details'
+                x-apidog-ignore-properties:
+                  - id
+                  - server_user_id
+                  - name
+                  - rootPath
+                  - publicPath
+                  - phpVersion
+                  - stack
+                  - stackMode
+                  - type
+                  - defaultApp
+                  - alias
+                  - pullKey1
+                  - pullKey2
+                  - created_at
+              example:
+                id: 646
+                server_user_id: 1647
+                name: app-schimmel
+                rootPath: /home/runcloud/webapps/app-schimmel
+                publicPath: /home/runcloud/webapps/app-schimmel
+                phpVersion: php82rc
+                stack: hybrid
+                stackMode: production
+                type: wordpress
+                defaultApp: true
+                alias: null
+                pullKey1: rlNDkqV0UpEISUgM526HUEJJ1720508533
+                pullKey2: Zs3lqh0HymHDA6cs5uLHRZNVJPMVJTox
+                created_at: '2024-07-09 07:02:13'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Web Applications/Settings
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617098-run
+components:
+  schemas:
+    Web App Details:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Web App ID
+        server_user_id:
+          type: integer
+          description: ID of the web app owner
+        name:
+          type: string
+          description: Name of web app
+        rootPath:
+          type: string
+          description: Root path for the web app
+        publicPath:
+          type: string
+          description: Public path for the web app
+        phpVersion:
+          type: string
+          description: PHP version of the web app
+        stack:
+          type: string
+          description: Web App stack
+        stackMode:
+          type: string
+          description: Stack mode
+        type:
+          type: string
+          description: Type of the web app
+        defaultApp:
+          type: boolean
+          description: Showing whether the web app is default web app or not
+        alias:
+          type: string
+          description: Web App Alias
+          nullable: true
+        pullKey1:
+          type: string
+        pullKey2:
+          type: string
+        created_at:
+          type: string
+          description: Date which the web app got created
+      x-apidog-orders:
+        - id
+        - server_user_id
+        - name
+        - rootPath
+        - publicPath
+        - phpVersion
+        - stack
+        - stackMode
+        - type
+        - defaultApp
+        - alias
+        - pullKey1
+        - pullKey2
+        - created_at
+      required:
+        - id
+        - server_user_id
+        - name
+        - rootPath
+        - publicPath
+        - phpVersion
+        - stack
+        - stackMode
+        - type
+        - defaultApp
+        - alias
+        - pullKey1
+        - pullKey2
+        - created_at
+      x-apidog-ignore-properties: []
+      x-apidog-folder: ''
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

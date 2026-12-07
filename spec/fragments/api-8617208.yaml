@@ -1,0 +1,137 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /backups/113/snapshots/6/restore:
+    post:
+      summary: Restore Backup Snapshot To a New Webapp and/or Database
+      deprecated: false
+      description: >-
+        This endpoint is for restoring backup to a new Web Application and
+        Database which will automatically be created during the restoring backup
+        process
+      tags:
+        - Backup/Restore Backup Snapshot
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                restoreTarget:
+                  type: string
+                  description: >-
+                    Where to restore snapshot, can use one of 'current', 'new',
+                    or 'other'
+                clearFiles:
+                  type: boolean
+                  description: >-
+                    Clear any existing web application files & database before
+                    restoring?
+                serverId:
+                  type: integer
+                  description: >-
+                    ID of server where backup will restored, default value is
+                    same server with the original backup
+                newWebAppName:
+                  type: string
+                  description: New Web Application name for restored backup
+                newDatabaseName:
+                  type: string
+                  description: New Database name for restored backup
+                domainName:
+                  type: string
+                  description: Domain name for the web app
+                dnsProvider:
+                  type: string
+                  description: >-
+                    DNS provider, either "cloudflare" or null, default value is
+                    null
+                cfApiKeyId:
+                  type: integer
+                  description: >-
+                    ID of Cloudflare API in integration page, required if
+                    dnsProvider is "cloudflare"
+                www:
+                  type: boolean
+                  description: enable WWW subdomain, default value is false
+                redirection:
+                  type: string
+                  description: >-
+                    Type of redirection, can be "www", or "non-www" or "none",
+                    default value is "none"
+                proxy:
+                  type: boolean
+                  description: Enable Cloudflare Proxy, default value is false
+                useExistingUser:
+                  type: boolean
+                user:
+                  type: integer
+                newUser:
+                  type: string
+              required:
+                - restoreTarget
+                - clearFiles
+                - newWebAppName
+                - newDatabaseName
+                - domainName
+              x-apidog-orders:
+                - restoreTarget
+                - clearFiles
+                - newWebAppName
+                - newDatabaseName
+                - domainName
+                - serverId
+                - dnsProvider
+                - cfApiKeyId
+                - proxy
+                - www
+                - redirection
+                - useExistingUser
+                - user
+                - newUser
+            example:
+              restoreTarget: new
+              clearFiles: false
+              serverId: 12
+              newWebAppName: app-treutela
+              newDatabaseName: app_treutela
+              domainName: lllllla.test
+              dnsProvider: none
+              cfApiKeyId: null
+              www: false
+              redirection: none
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                required:
+                  - message
+                x-apidog-orders:
+                  - message
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Backup/Restore Backup Snapshot
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617208-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

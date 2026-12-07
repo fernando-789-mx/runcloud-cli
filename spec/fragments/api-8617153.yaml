@@ -1,0 +1,85 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/ssh/sessions:
+    get:
+      summary: List SSH Session
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/SSH Session
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    username:
+                      type: string
+                      description: User that SSH-ed to the server
+                    tty:
+                      type: string
+                    ipAddress:
+                      type: string
+                      description: User IP Address
+                    loginSince:
+                      type: string
+                      description: User login time
+                    idle:
+                      type: string
+                      description: User idle time
+                    currentRunningProcess:
+                      type: string
+                      description: Current running process
+                  required:
+                    - username
+                    - tty
+                    - ipAddress
+                    - loginSince
+                    - idle
+                    - currentRunningProcess
+                  x-apidog-orders:
+                    - username
+                    - tty
+                    - ipAddress
+                    - loginSince
+                    - idle
+                    - currentRunningProcess
+              example:
+                - username: root
+                  tty: pts/0
+                  ipAddress: 202.184.157.252
+                  loginSince: '06:10'
+                  idle: '1:23'
+                  currentRunningProcess: '-bash'
+                - username: syahslam
+                  tty: pts/1
+                  ipAddress: 202.184.157.252
+                  loginSince: '06:12'
+                  idle: 8.00s
+                  currentRunningProcess: '-bash'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/SSH Session
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617153-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

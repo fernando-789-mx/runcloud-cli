@@ -1,0 +1,133 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/users/systemUserId/password:
+    patch:
+      summary: Change System User Password
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/System Users
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                password:
+                  type: string
+                  description: New password for system user
+              required:
+                - password
+              x-apidog-orders:
+                - password
+              x-apidog-ignore-properties: []
+            example:
+              password: hello123
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: System user ID
+                  username:
+                    type: string
+                    description: Username for system user
+                  sudoers:
+                    type: boolean
+                  deploymentKey:
+                    type: string
+                    description: Deployment Key
+                  deleteable:
+                    type: boolean
+                    description: Whether system user is able to be deleted or not
+                  created_at:
+                    type: string
+                    description: Time which the system user was created at
+                x-apidog-orders:
+                  - 01J3HRGC6BZ496ZES86YJV2JGM
+                required:
+                  - id
+                  - username
+                  - sudoers
+                  - deploymentKey
+                  - deleteable
+                  - created_at
+                x-apidog-refs:
+                  01J3HRGC6BZ496ZES86YJV2JGM:
+                    $ref: '#/components/schemas/System%20User%20Details'
+                x-apidog-ignore-properties:
+                  - id
+                  - username
+                  - sudoers
+                  - deploymentKey
+                  - deleteable
+                  - created_at
+              example:
+                id: 1690
+                username: realuser
+                deploymentKey: null
+                deleteable: true
+                created_at: '2024-07-24 06:40:23'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/System Users
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617146-run
+components:
+  schemas:
+    System User Details:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: System user ID
+        username:
+          type: string
+          description: Username for system user
+        sudoers:
+          type: boolean
+        deploymentKey:
+          type: string
+          description: Deployment Key
+        deleteable:
+          type: boolean
+          description: Whether system user is able to be deleted or not
+        created_at:
+          type: string
+          description: Time which the system user was created at
+      required:
+        - id
+        - username
+        - sudoers
+        - deploymentKey
+        - deleteable
+        - created_at
+      x-apidog-orders:
+        - id
+        - username
+        - sudoers
+        - deploymentKey
+        - deleteable
+        - created_at
+      x-apidog-ignore-properties: []
+      x-apidog-folder: ''
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

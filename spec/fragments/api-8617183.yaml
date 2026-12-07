@@ -1,0 +1,55 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /atomic/atomicProjectId/webapps:
+    post:
+      summary: Add new web application to atomic project
+      deprecated: false
+      description: ''
+      tags:
+        - Atomic Deployment/Web Applications
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                webApplicationId:
+                  type: integer
+                  description: Web App ID
+              required:
+                - webApplicationId
+              x-apidog-orders:
+                - webApplicationId
+            example:
+              webApplicationId: 100
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+                x-apidog-orders: []
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Atomic Deployment/Web Applications
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617183-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

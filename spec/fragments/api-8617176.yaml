@@ -1,0 +1,180 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /atomic/atomicProjectId:
+    patch:
+      summary: Update atomic project
+      deprecated: false
+      description: ''
+      tags:
+        - Atomic Deployment/Atomic Projects
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: Name of Atomic Project
+                composerInstall:
+                  type: boolean
+                  description: Install Composer dependencies
+                composerInstallDev:
+                  type: boolean
+                  description: ' Install Composer DEV dependencies'
+                completedNotification:
+                  type: boolean
+                  description: Send notification when deployment successful
+                failedNotification:
+                  type: boolean
+                  description: Send notification when deployment failed
+                autoDeploy:
+                  type: boolean
+                  description: >-
+                    Auto deploy on git push (You need to install Webhook URL
+                    inside your Git repository)
+              x-apidog-orders:
+                - name
+                - composerInstall
+                - composerInstallDev
+                - completedNotification
+                - failedNotification
+                - autoDeploy
+            example:
+              name: first atomic
+              composerInstall: true
+              composerInstallDev: true
+              completedNotification: true
+              failedNotification: true
+              autoDeploy: false
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  active:
+                    type: boolean
+                  provider:
+                    type: string
+                  repository:
+                    type: string
+                  branch:
+                    type: string
+                  autoDeploy:
+                    type: boolean
+                  composerInstall:
+                    type: boolean
+                  composerInstallDev:
+                    type: boolean
+                  totalCompleted:
+                    type: integer
+                  totalFailed:
+                    type: integer
+                  completedNotification:
+                    type: boolean
+                  failedNotification:
+                    type: boolean
+                  pullKey1:
+                    type: string
+                  pullKey2:
+                    type: string
+                  repositoryData:
+                    type: object
+                    properties:
+                      url:
+                        type: string
+                      repo:
+                        type: string
+                    required:
+                      - url
+                      - repo
+                    x-apidog-orders:
+                      - url
+                      - repo
+                  latestDeployment:
+                    type: 'null'
+                required:
+                  - id
+                  - name
+                  - active
+                  - provider
+                  - repository
+                  - branch
+                  - autoDeploy
+                  - composerInstall
+                  - composerInstallDev
+                  - totalCompleted
+                  - totalFailed
+                  - completedNotification
+                  - failedNotification
+                  - pullKey1
+                  - pullKey2
+                  - repositoryData
+                  - latestDeployment
+                x-apidog-orders:
+                  - id
+                  - name
+                  - active
+                  - provider
+                  - repository
+                  - branch
+                  - autoDeploy
+                  - composerInstall
+                  - composerInstallDev
+                  - totalCompleted
+                  - totalFailed
+                  - completedNotification
+                  - failedNotification
+                  - pullKey1
+                  - pullKey2
+                  - repositoryData
+                  - latestDeployment
+              example:
+                id: 24
+                name: ali api atomic
+                active: true
+                provider: github
+                repository: alirhmn/laravel-woi
+                branch: master
+                autoDeploy: true
+                composerInstall: true
+                composerInstallDev: false
+                totalCompleted: 0
+                totalFailed: 0
+                completedNotification: false
+                failedNotification: false
+                pullKey1: QbQMkGwgeEta3D6x94pWcrN41721373808
+                pullKey2: beidhu1ZmTTp9stvY43ayZ9K2LvytsvF
+                repositoryData:
+                  url: https://github.com/alirhmn/laravel-woi
+                  repo: git@github.com:alirhmn/laravel-woi.git
+                latestDeployment: null
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Atomic Deployment/Atomic Projects
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617176-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

@@ -1,0 +1,84 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /settings/externalapi/318:
+    get:
+      summary: 3rd Party API Integration Object
+      deprecated: false
+      description: ''
+      tags:
+        - 3rd Party API Integrations
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: ID of API Integration
+                  label:
+                    type: string
+                    description: Label assigned to the API Key
+                  username:
+                    type: string
+                    description: Usually email that connects to the service provder
+                  secret:
+                    type: string
+                    description: API Keys
+                  service:
+                    type: string
+                    description: Service provider
+                  created_at:
+                    type: string
+                    description: Time which the API Key was created at
+                x-apidog-orders:
+                  - id
+                  - label
+                  - username
+                  - secret
+                  - service
+                  - created_at
+                required:
+                  - id
+                  - label
+                  - username
+                  - secret
+                  - service
+                  - created_at
+              example:
+                id: 302
+                label: mark-api
+                username: null
+                secret: 6KGIKKAELOL4NS7LUI3I...
+                service: Vultr
+                created_at: '2024-06-06 07:24:34'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: 3rd Party API Integrations
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617069-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

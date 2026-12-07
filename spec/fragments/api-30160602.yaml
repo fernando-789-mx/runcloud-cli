@@ -1,0 +1,179 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/webapps/webappId/waf:
+    patch:
+      summary: Update WAF
+      deprecated: false
+      description: ''
+      tags:
+        - Web Applications/Web Application Firewall (WAF)
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isEnabled:
+                  type: boolean
+                paranoia:
+                  type: integer
+                anomaly:
+                  type: integer
+                rulesExclusion:
+                  type: object
+                  properties:
+                    drupal:
+                      type: boolean
+                    wordpress:
+                      type: boolean
+                    next_cloud:
+                      type: boolean
+                    docu_wiki:
+                      type: boolean
+                    xen_foro:
+                      type: boolean
+                    magento:
+                      type: boolean
+                  required:
+                    - drupal
+                    - wordpress
+                    - next_cloud
+                    - docu_wiki
+                    - xen_foro
+                    - magento
+                  x-apidog-orders:
+                    - drupal
+                    - wordpress
+                    - next_cloud
+                    - docu_wiki
+                    - xen_foro
+                    - magento
+              required:
+                - isEnabled
+                - paranoia
+                - anomaly
+                - rulesExclusion
+              x-apidog-orders:
+                - isEnabled
+                - paranoia
+                - anomaly
+                - rulesExclusion
+            example:
+              isEnabled: true
+              paranoia: 1
+              anomaly: 5
+              rulesExclusion:
+                drupal: false
+                wordpress: true
+                next_cloud: false
+                docu_wiki: false
+                xen_foro: false
+                magento: false
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  isEnabled:
+                    type: boolean
+                  paranoia:
+                    type: integer
+                  anomaly:
+                    type: integer
+                  rulesExclusion:
+                    type: object
+                    properties:
+                      drupal:
+                        type: boolean
+                      wordpress:
+                        type: boolean
+                      next_cloud:
+                        type: boolean
+                      docu_wiki:
+                        type: boolean
+                      xen_foro:
+                        type: boolean
+                      magento:
+                        type: boolean
+                    required:
+                      - drupal
+                      - wordpress
+                      - next_cloud
+                      - docu_wiki
+                      - xen_foro
+                      - magento
+                    x-apidog-orders:
+                      - drupal
+                      - wordpress
+                      - next_cloud
+                      - docu_wiki
+                      - xen_foro
+                      - magento
+                  rulesOrdering:
+                    type: array
+                    items:
+                      type: string
+                  created_at:
+                    type: string
+                  updated_at:
+                    type: string
+                required:
+                  - id
+                  - isEnabled
+                  - paranoia
+                  - anomaly
+                  - rulesExclusion
+                  - rulesOrdering
+                  - created_at
+                  - updated_at
+                x-apidog-orders:
+                  - id
+                  - isEnabled
+                  - paranoia
+                  - anomaly
+                  - rulesExclusion
+                  - rulesOrdering
+                  - created_at
+                  - updated_at
+              example:
+                id: 1118
+                isEnabled: false
+                paranoia: 1
+                anomaly: 5
+                rulesExclusion:
+                  drupal: false
+                  wordpress: true
+                  next_cloud: false
+                  docu_wiki: false
+                  xen_foro: false
+                  magento: false
+                rulesOrdering: []
+                created_at: '2026-03-09T07:27:54.000000Z'
+                updated_at: '2026-03-09T07:31:31.000000Z'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Web Applications/Web Application Firewall (WAF)
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-30160602-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

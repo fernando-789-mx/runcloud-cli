@@ -1,0 +1,295 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /backups:
+    post:
+      summary: Create Incremental Backup To RunCloud Storage
+      deprecated: false
+      description: ''
+      tags:
+        - Backup/Backup Instances
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: Backup name
+                webApplicationId:
+                  type: integer
+                  description: >-
+                    ID of Web Application that will be backup, each backup
+                    should have at least webApplicationId or databaseId
+                databaseId:
+                  type: integer
+                  description: >-
+                    ID of Database that will be backup, each backup should have
+                    at least webApplicationId or databaseId
+                backupType:
+                  type: string
+                  description: >-
+                    Type of the backup, either 'incremental' or 'fullbackup'.
+                    Incremental backup only for 'runcloud' storage tough
+                storage:
+                  type: string
+                  description: Backup storage, can be 'runcloud', 'local' or 'external'
+                integrationId:
+                  type: integer
+                  description: >-
+                    ID of 3rd Party API for external storage, only required if
+                    storage is external
+                format:
+                  type: string
+                  description: Backup format, either 'tar' or 'tar.gz'
+                frequency:
+                  type: string
+                  description: >-
+                    Frequency of backup, can be one of '12 hours', '1 day', '2
+                    days', '3 days', or '1 week'
+                retention:
+                  type: string
+                  description: >-
+                    Retention how long backup stored, can be one of Valid
+                    frequency is one of '3 days', '1 week', '2 weeks', '1
+                    month', '2 months', '3 months', '6 months', or '1 year'
+                excludeDevelopmentFiles:
+                  type: boolean
+                  description: >-
+                    Automatically exclude .git, node_modules, vendors, and
+                    storage/logs directories, default is true
+                excludeWordpressCacheFiles:
+                  type: boolean
+                  description: >-
+                    For WordPress web app, automatically exclude related backup
+                    & cache files/directories, defaut value is true
+                successNotification:
+                  type: boolean
+                  description: >-
+                    Send notificationi when backup success, default value is
+                    false
+                failNotification:
+                  type: boolean
+                  description: Send notificationi when backup failed, default value is true
+                excludeFile:
+                  type: array
+                  items:
+                    type: string
+                  description: Array of files that need to exclude from backup
+                excludeTable:
+                  type: array
+                  items:
+                    type: string
+                  description: Array of table that need to exclude from database backup
+              required:
+                - name
+                - backupType
+                - storage
+                - format
+                - frequency
+                - retention
+              x-apidog-orders:
+                - name
+                - webApplicationId
+                - databaseId
+                - backupType
+                - storage
+                - integrationId
+                - format
+                - frequency
+                - retention
+                - excludeDevelopmentFiles
+                - excludeWordpressCacheFiles
+                - successNotification
+                - failNotification
+                - excludeFile
+                - excludeTable
+              x-apidog-ignore-properties: []
+            example:
+              name: Test external Backup Via API2
+              webApplicationId: 187
+              databaseId: 123
+              backupType: incremental
+              storage: runcloud
+              format: tar
+              frequency: 1 week
+              retention: 1 month
+              excludeDevelopmentFiles: true
+              excludeWordpressCacheFiles: true
+              successNotification: true
+              failNotification: true
+              excludeFile:
+                - wp-config.php
+                - index.php
+              excludeTable:
+                - wp-posts
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  backup:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        description: Backup ID
+                      label:
+                        type: string
+                        description: Backup instance label
+                      items:
+                        type: object
+                        properties:
+                          webApplicationId:
+                            type: integer
+                            description: Web Application ID assigned to the backup
+                          databaseId:
+                            type: integer
+                            description: Database ID assigned to the backup
+                        x-apidog-orders:
+                          - webApplicationId
+                          - databaseId
+                        x-apidog-ignore-properties: []
+                      storage:
+                        type: string
+                        description: Type of storage
+                      type:
+                        type: string
+                        description: Type of backup
+                      frequency:
+                        type: string
+                        description: Backup frequency
+                      size:
+                        type: string
+                        description: Size of backup instance
+                      status:
+                        type: string
+                        description: Backup status
+                    x-apidog-orders:
+                      - 01J3MHJ8AV9N3YFHVYR8VYB87R
+                    x-apidog-refs:
+                      01J3MHJ8AV9N3YFHVYR8VYB87R:
+                        $ref: '#/components/schemas/backup%20detials'
+                    required:
+                      - id
+                      - label
+                      - items
+                      - storage
+                      - type
+                      - frequency
+                      - size
+                      - status
+                    x-apidog-ignore-properties:
+                      - id
+                      - label
+                      - items
+                      - storage
+                      - type
+                      - frequency
+                      - size
+                      - status
+                required:
+                  - message
+                  - backup
+                x-apidog-orders:
+                  - message
+                  - backup
+                x-apidog-ignore-properties: []
+              example:
+                message: Backup instance has been successfully created.
+                backup:
+                  id: 286
+                  label: Test Local Backup Via API
+                  items:
+                    webApplicationId: 645
+                    databaseId: 479
+                  storage: local
+                  type: full backup
+                  frequency: 1 day
+                  size: 0B
+                  status: active
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Backup/Backup Instances
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8898879-run
+components:
+  schemas:
+    backup detials:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Backup ID
+        label:
+          type: string
+          description: Backup instance label
+        items:
+          type: object
+          properties:
+            webApplicationId:
+              type: integer
+              description: Web Application ID assigned to the backup
+            databaseId:
+              type: integer
+              description: Database ID assigned to the backup
+          x-apidog-orders:
+            - webApplicationId
+            - databaseId
+          x-apidog-ignore-properties: []
+        storage:
+          type: string
+          description: Type of storage
+        type:
+          type: string
+          description: Type of backup
+        frequency:
+          type: string
+          description: Backup frequency
+        size:
+          type: string
+          description: Size of backup instance
+        status:
+          type: string
+          description: Backup status
+      required:
+        - id
+        - label
+        - items
+        - storage
+        - type
+        - frequency
+        - size
+        - status
+      x-apidog-orders:
+        - id
+        - label
+        - items
+        - storage
+        - type
+        - frequency
+        - size
+        - status
+      description: Backup details
+      x-apidog-ignore-properties: []
+      x-apidog-folder: ''
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

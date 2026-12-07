@@ -1,0 +1,115 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/ssh/credentials:
+    post:
+      summary: Add SSH Key
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/SSH Keys
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                label:
+                  type: string
+                  description: Label for SSH key
+                username:
+                  type: string
+                  description: System user username
+                publicKey:
+                  type: string
+                  description: SSH Public key
+                temporary:
+                  type: boolean
+                  description: >-
+                    give temporary SSH access (it will deleted after 7 hours),
+                    default value is 'false'
+              required:
+                - label
+                - username
+                - publicKey
+              x-apidog-orders:
+                - label
+                - username
+                - publicKey
+                - temporary
+            example:
+              label: ali-ssh
+              username: root
+              publicKey: >-
+                ssh-rsa
+                AAAAB3NzaC1yc2EAAAADAQABAAABgQDkT5cCaJpylLmPFAz0ptBcMsW6LuncfCtCQjUBRttzWZgAAFpmIMj8OqGo+fcZbvw/Tlro3wekxI74v1Vbvu9A70FsGNfGK6F2PRpB8HiWWXn/D8qyhVVyKrU9CCCfFOJTb6U69lQo0epDWuCQxpFfLO3du77TZMW/hEMMahXgpfZ7GZAf9EsLmrOX20xN/mplduB3FiEB+uM0jGx+WhuCFxxdJYxLsUHqS4nIsYFfMRHx43gwSHMLW691JffAgCG6s4fvYX9UsmxJ4GPzI5Z6nTmIbt34KTraKO33/TZjl34w26VBopTfnKTDHI8Jxq4AX9FC3Md3l9lQ7aIp+ys6RcDBWaEP/tV7WnsOoxsokitv1RfJnCsPmlNhyCq1+HNXsIUuMW/BV5IZpsX9B54NIn2kfo7kTgY35lf6Y7TS7M6WlR2kgvl1L34zc21x3QeYQsYf05GzXtRZDuDyKwfdU1u2zSREuLyDOGPCiZZ3a4KV7mdlH53U7KvVQG/twF0=
+                alirahman@Alis-MacBook-Air.local
+              temporary: false
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: System user ID
+                  label:
+                    type: string
+                    description: SSH key label
+                  user:
+                    type: string
+                    description: System user assigned to SSH key
+                  publicKey:
+                    type: string
+                    description: SSH key
+                  temporary:
+                    type: boolean
+                    description: Temporary/permanent
+                  created_at:
+                    type: string
+                    description: 'Time which system user '
+                required:
+                  - id
+                  - label
+                  - user
+                  - publicKey
+                  - temporary
+                  - created_at
+                x-apidog-orders:
+                  - id
+                  - label
+                  - user
+                  - publicKey
+                  - temporary
+                  - created_at
+              example:
+                id: 7
+                label: ali-ssh
+                user: root
+                publicKey: ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDkT5cCaJpylL...
+                temporary: false
+                created_at: '2024-07-23 05:04:20'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/SSH Keys
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617151-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

@@ -1,0 +1,128 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/webapps/webappId/wordpress/staging:
+    post:
+      summary: Create WordPress Staging
+      deprecated: false
+      description: ''
+      tags:
+        - Web Applications/WordPress - Staging
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                url:
+                  type: string
+                  description: URL of staging site
+                enableAuth:
+                  type: boolean
+                  description: Enable HTTP Auth, default value is false
+                discourageSearchEngine:
+                  type: boolean
+                  description: >-
+                    Disable search engine from indexing your staging site,
+                    default is true
+                enableCache:
+                  type: boolean
+                  description: >-
+                    Set WP_CACHE constant to true inside staging site
+                    wp-config.php file, default value is false
+                username:
+                  type: string
+                  description: Username for HTTP Auth, required if enableAuth is true
+                password:
+                  type: string
+                  description: Password for HTTP Auth, required if enableAuth is true
+                enableHttp:
+                  type: boolean
+                  description: enable HTTP, default value is true
+                enableHsts:
+                  type: boolean
+                  description: enable HTSTS redirection, default value is false
+                http2:
+                  type: boolean
+                  description: enable HTTP2, default value is false
+                brotli:
+                  type: boolean
+                  description: enable Brotli, default value is false
+                dnsProvider:
+                  type: string
+                  description: >-
+                    DNS provider, either "cloudflare" or null, default value is
+                    null
+                www:
+                  type: boolean
+                  description: enable WWW subdomain, default value is false
+                redirection:
+                  type: string
+                  description: Prefered redirection, can use "www", "non-www" or "none"
+                cfApiKeyId:
+                  type: integer
+                  description: >-
+                    ID of Cloudflare API in integration page, required if
+                    dnsProvider is "cloudflare"
+              required:
+                - url
+              x-apidog-orders:
+                - url
+                - dnsProvider
+                - cfApiKeyId
+                - enableAuth
+                - username
+                - password
+                - discourageSearchEngine
+                - enableCache
+                - enableHttp
+                - enableHsts
+                - http2
+                - brotli
+                - www
+                - redirection
+            example:
+              url: test-staging.site
+              enableAuth: false
+              username: null
+              password: null
+              discourageSearchEngine: true
+              enableCache: false
+              enableHttp: true
+              enableHsts: false
+              http2: true
+              brotli: true
+              dnsProvider: none
+              cfApiKeyId: null
+              www: false
+              redirection: non-www
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+                x-apidog-orders: []
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Web Applications/WordPress - Staging
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617125-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

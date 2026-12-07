@@ -1,0 +1,322 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers:
+    get:
+      summary: List Servers
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/Manage
+      parameters:
+        - name: accept
+          in: header
+          description: ''
+          required: true
+          example: application/json
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+              x-apidog-orders: []
+              x-apidog-ignore-properties: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: Server ID
+                  name:
+                    type: string
+                    description: Server Name
+                  provider:
+                    type: string
+                    description: Server Provider
+                  stack:
+                    type: string
+                    description: Stack of the server whether native or containerized
+                  ipAddress:
+                    type: string
+                    description: IP Address of the server
+                  country_iso_code:
+                    type: string
+                  os:
+                    type: string
+                    description: Operating system of the server
+                  osVersion:
+                    type: string
+                    description: Version of the OS
+                  connected:
+                    type: boolean
+                    description: >-
+                      Status of the server whether it's connected to RunCloud or
+                      not
+                  online:
+                    type: boolean
+                    description: Status of the server whether it's online or not
+                  agentVersion:
+                    type: string
+                    description: RunCloud agent version
+                  phpCLIVersion:
+                    type: string
+                    description: PHP CLI version
+                  softwareUpdate:
+                    type: boolean
+                    description: Auto software update
+                  securityUpdate:
+                    type: boolean
+                    description: Auto security update
+                  transferStatus:
+                    type: string
+                    description: Status on whether the server is transferrable or not
+                  created_at:
+                    type: string
+                    description: The time that the server was created at
+                  tags:
+                    type: array
+                    items:
+                      type: string
+                      description: Server tags names
+                    description: Server tags
+                x-apidog-orders:
+                  - 01J2WNSAP34MFKET320JEFZBAK
+                required:
+                  - id
+                  - name
+                  - provider
+                  - stack
+                  - ipAddress
+                  - country_iso_code
+                  - os
+                  - osVersion
+                  - connected
+                  - online
+                  - agentVersion
+                  - phpCLIVersion
+                  - softwareUpdate
+                  - securityUpdate
+                  - transferStatus
+                  - created_at
+                  - tags
+                x-apidog-refs:
+                  01J2WNSAP34MFKET320JEFZBAK:
+                    $ref: '#/components/schemas/Server%20Details'
+                x-apidog-ignore-properties:
+                  - id
+                  - name
+                  - provider
+                  - stack
+                  - ipAddress
+                  - country_iso_code
+                  - os
+                  - osVersion
+                  - connected
+                  - online
+                  - agentVersion
+                  - phpCLIVersion
+                  - softwareUpdate
+                  - securityUpdate
+                  - transferStatus
+                  - created_at
+                  - tags
+              example:
+                data:
+                  - id: 1903
+                    name: server hello
+                    provider: Akamai (Linode)
+                    stack: nginx
+                    ipAddress: 139.162.123.253
+                    country_iso_code: JP
+                    os: Ubuntu
+                    osVersion: focal
+                    connected: true
+                    online: true
+                    agentVersion: 2.8.7-1+ubuntu20.04+11
+                    phpCLIVersion: php81rc
+                    softwareUpdate: false
+                    securityUpdate: true
+                    transferStatus: AVAILABLE
+                    created_at: '2024-07-09 06:56:05'
+                    tags: []
+                  - id: 11101
+                    name: server hi
+                    provider: Akamai (Linode)
+                    stack: nginx
+                    ipAddress: 172.104.88.73
+                    country_iso_code: JP
+                    os: Ubuntu
+                    osVersion: focal
+                    connected: true
+                    online: true
+                    agentVersion: 2.8.7-1+ubuntu20.04+11
+                    phpCLIVersion: php81rc
+                    softwareUpdate: false
+                    securityUpdate: true
+                    transferStatus: AVAILABLE
+                    created_at: '2024-07-09 06:41:52'
+                    tags: []
+                  - id: 30303
+                    name: server bello
+                    provider: digitalocean
+                    stack: nginx
+                    ipAddress: 12.24.3.232
+                    country_iso_code: null
+                    os: Ubuntu
+                    osVersion: null
+                    connected: false
+                    online: false
+                    agentVersion: null
+                    phpCLIVersion: php81rc
+                    softwareUpdate: false
+                    securityUpdate: true
+                    transferStatus: AVAILABLE
+                    created_at: '2024-07-16 02:10:42'
+                    tags: []
+                  - id: 762
+                    name: uiux improvement test ali
+                    provider: Akamai (Linode)
+                    stack: nginx
+                    ipAddress: 172.105.197.220
+                    country_iso_code: JP
+                    os: Ubuntu
+                    osVersion: focal
+                    connected: true
+                    online: true
+                    agentVersion: 2.8.7-1+ubuntu20.04+11
+                    phpCLIVersion: php81rc
+                    softwareUpdate: false
+                    securityUpdate: true
+                    transferStatus: AVAILABLE
+                    created_at: '2024-07-11 02:35:00'
+                    tags: []
+                meta:
+                  pagination:
+                    total: 4
+                    count: 4
+                    per_page: 15
+                    current_page: 1
+                    total_pages: 1
+                    links: {}
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/Manage
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617075-run
+components:
+  schemas:
+    Server Details:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Server ID
+        name:
+          type: string
+          description: Server Name
+        provider:
+          type: string
+          description: Server Provider
+        stack:
+          type: string
+          description: Stack of the server whether native or containerized
+        ipAddress:
+          type: string
+          description: IP Address of the server
+        country_iso_code:
+          type: string
+        os:
+          type: string
+          description: Operating system of the server
+        osVersion:
+          type: string
+          description: Version of the OS
+        connected:
+          type: boolean
+          description: Status of the server whether it's connected to RunCloud or not
+        online:
+          type: boolean
+          description: Status of the server whether it's online or not
+        agentVersion:
+          type: string
+          description: RunCloud agent version
+        phpCLIVersion:
+          type: string
+          description: PHP CLI version
+        softwareUpdate:
+          type: boolean
+          description: Auto software update
+        securityUpdate:
+          type: boolean
+          description: Auto security update
+        transferStatus:
+          type: string
+          description: Status on whether the server is transferrable or not
+        created_at:
+          type: string
+          description: The time that the server was created at
+        tags:
+          type: array
+          items:
+            type: string
+            description: Server tags names
+          description: Server tags
+      x-apidog-orders:
+        - id
+        - name
+        - provider
+        - stack
+        - ipAddress
+        - country_iso_code
+        - os
+        - osVersion
+        - connected
+        - online
+        - agentVersion
+        - phpCLIVersion
+        - softwareUpdate
+        - securityUpdate
+        - transferStatus
+        - created_at
+        - tags
+      required:
+        - id
+        - name
+        - provider
+        - stack
+        - ipAddress
+        - country_iso_code
+        - os
+        - osVersion
+        - connected
+        - online
+        - agentVersion
+        - phpCLIVersion
+        - softwareUpdate
+        - securityUpdate
+        - transferStatus
+        - created_at
+        - tags
+      x-apidog-ignore-properties: []
+      x-apidog-folder: ''
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

@@ -1,0 +1,106 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/{serverId}/webapps/{webAppId}/installer:
+    post:
+      summary: Install PHP Script
+      deprecated: false
+      description: ''
+      tags:
+        - Web Applications/Manage/PHP Script Installer
+      parameters:
+        - name: serverId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: webAppId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          description: ''
+          required: true
+          example: application/json
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: >-
+                    Name of script installer: “concrete5”, “drupal”, “grav”,
+                    “gravadmin”, “joomla”, “myBB”, “phpBB”, “phpMyAdmin”,
+                    “piwik”, “prestaShop”, “wordpress”
+              required:
+                - name
+              x-apidog-orders:
+                - name
+            example:
+              name: wordpress
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: Script installer ID
+                  name:
+                    type: string
+                    description: >-
+                      Available options: “concrete5”, “drupal”, “grav”,
+                      “gravadmin”, “joomla”, “myBB”, “phpBB”, “phpMyAdmin”,
+                      “piwik”, “prestaShop”, “wordpress”
+                  realName:
+                    type: string
+                    description: Real name of script installer
+                  created_at:
+                    type: string
+                    description: Time script installer was created at
+                required:
+                  - id
+                  - name
+                  - realName
+                  - created_at
+                x-apidog-orders:
+                  - id
+                  - name
+                  - realName
+                  - created_at
+              example:
+                id: 78
+                name: wordpress
+                realName: WordPress
+                created_at: '2024-07-31 02:14:38'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Web Applications/Manage/PHP Script Installer
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-9010337-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

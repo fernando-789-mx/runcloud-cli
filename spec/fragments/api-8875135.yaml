@@ -1,0 +1,172 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/security/firewalls:
+    post:
+      summary: Create Firewall Rule
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/Security - Firewall
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                type:
+                  type: string
+                  description: “global” or “rich” firewall rule
+                port:
+                  type: integer
+                  description: 'Port number or range of port number. E.g: 8000-8999'
+                protocol:
+                  type: string
+                  description: “tcp” or “udp”
+                ipAddress:
+                  type: string
+                  description: IP Address or CIDR, Only if type is “rich”
+                firewallAction:
+                  type: string
+                  description: “accept” or “reject”, Only if type is “rich”
+              required:
+                - type
+                - port
+                - protocol
+              x-apidog-orders:
+                - type
+                - port
+                - protocol
+                - ipAddress
+                - firewallAction
+              x-apidog-ignore-properties: []
+            example:
+              type: rich
+              port: 9000
+              protocol: tcp
+              ipAddress: 192.168.43.0/24
+              firewallAction: accept
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                      description: Firewall rule ID
+                    type:
+                      type: string
+                      description: Type of firewall rule, either Global or Rich
+                    port:
+                      type: string
+                      description: Port Number
+                    protocol:
+                      type: string
+                      description: Protocol used for the firewall rule
+                    ipAddress:
+                      type: 'null'
+                      description: IP Address
+                    firewallAction:
+                      type: 'null'
+                      description: Accept or reject the IP
+                    created_at:
+                      type: string
+                      description: Time which firewall rule was created at
+                  x-apidog-orders:
+                    - 01J3M0XYMJ80V9KHFGE7JFZTH6
+                  required:
+                    - id
+                    - type
+                    - port
+                    - protocol
+                    - ipAddress
+                    - firewallAction
+                    - created_at
+                  x-apidog-refs:
+                    01J3M0XYMJ80V9KHFGE7JFZTH6:
+                      $ref: '#/components/schemas/Firewall%20rule%20details'
+                  x-apidog-ignore-properties:
+                    - id
+                    - type
+                    - port
+                    - protocol
+                    - ipAddress
+                    - firewallAction
+                    - created_at
+              example:
+                - id: 113
+                  type: rich
+                  port: '9000'
+                  protocol: tcp
+                  ipAddress: 192.168.43.0/24
+                  firewallAction: accept
+                  created_at: '2024-07-24 09:16:41'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/Security - Firewall
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8875135-run
+components:
+  schemas:
+    Firewall rule details:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Firewall rule ID
+        type:
+          type: string
+          description: Type of firewall rule, either Global or Rich
+        port:
+          type: string
+          description: Port Number
+        protocol:
+          type: string
+          description: Protocol used for the firewall rule
+        ipAddress:
+          type: 'null'
+          description: IP Address
+        firewallAction:
+          type: 'null'
+          description: Accept or reject the IP
+        created_at:
+          type: string
+          description: Time which firewall rule was created at
+      required:
+        - id
+        - type
+        - port
+        - protocol
+        - ipAddress
+        - firewallAction
+        - created_at
+      x-apidog-orders:
+        - id
+        - type
+        - port
+        - protocol
+        - ipAddress
+        - firewallAction
+        - created_at
+      description: Firewall Rule Details
+      x-apidog-ignore-properties: []
+      x-apidog-folder: ''
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

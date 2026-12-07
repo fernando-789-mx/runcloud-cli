@@ -1,0 +1,54 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/{serverId}/settings/scheduled-maintenance/{type}:
+    delete:
+      summary: Delete Scheduled Maintenance Schedule
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/Settings - Scheduled Maintenance
+      parameters:
+        - name: serverId
+          in: path
+          description: The ID of the server
+          required: true
+          schema:
+            type: integer
+        - name: type
+          in: path
+          description: 'Maintenance schedule type. Allowed: regular, auto'
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties: {}
+            examples: {}
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+          headers: {}
+          x-apidog-name: Success
+      security: []
+      x-apidog-folder: Servers/Settings - Scheduled Maintenance
+      x-apidog-status: developing
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-40366210-run
+components:
+  schemas: {}
+  securitySchemes: {}
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

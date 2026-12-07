@@ -1,0 +1,109 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/hardwareinfo:
+    get:
+      summary: Hardware Info
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/Manage
+      parameters:
+        - name: accept
+          in: header
+          description: ''
+          required: true
+          example: application/json
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  kernelVersion:
+                    type: string
+                    description: Kernel version of the server
+                  processorName:
+                    type: string
+                    description: CPU used by the server
+                  totalCPUCore:
+                    type: integer
+                    description: Total of server's CPU core
+                  totalMemory:
+                    type: number
+                    description: Total RAM of the server
+                  freeMemory:
+                    type: number
+                    description: Free space of the RAM
+                  diskTotal:
+                    type: number
+                    description: Total disk size of the server
+                  diskFree:
+                    type: number
+                    description: Free space of the disk of the server
+                  loadAvg:
+                    type: number
+                    description: Average load in the server
+                  uptime:
+                    type: string
+                    description: Server's uptime
+                x-apidog-orders:
+                  - kernelVersion
+                  - processorName
+                  - totalCPUCore
+                  - totalMemory
+                  - freeMemory
+                  - diskTotal
+                  - diskFree
+                  - loadAvg
+                  - uptime
+                required:
+                  - kernelVersion
+                  - processorName
+                  - totalCPUCore
+                  - totalMemory
+                  - freeMemory
+                  - diskTotal
+                  - diskFree
+                  - loadAvg
+                  - uptime
+              example:
+                kernelVersion: 5.4.0-187-generic
+                processorName: AMD EPYC 7601 32-Core Processor
+                totalCPUCore: 1
+                totalMemory: 0.9424018859863281
+                freeMemory: 0.5728759765625
+                diskTotal: 25.807556608
+                diskFree: 20.329365504
+                loadAvg: 0
+                uptime: 165h 8m 0s
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/Manage
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617079-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

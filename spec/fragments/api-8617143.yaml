@@ -1,0 +1,93 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/users:
+    post:
+      summary: Create System User
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/System Users
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  description: Username for system user
+                password:
+                  type: string
+                  description: Password for system user
+                sudoers:
+                  type: boolean
+                  description: >-
+                    Allow this user to execute dangerous commands using sudo.
+                    Defaults to false
+              required:
+                - username
+                - password
+              x-apidog-orders:
+                - username
+                - password
+                - sudoers
+            example:
+              username: realuser
+              password: '123456'
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: System user ID
+                  username:
+                    type: string
+                    description: Username for system user
+                  deploymentKey:
+                    type: 'null'
+                    description: Deployment Key
+                  deleteable:
+                    type: boolean
+                    description: Whether system user is able to be deleted or not
+                  created_at:
+                    type: string
+                    description: Time which the system user was created at
+                required:
+                  - id
+                  - username
+                  - deploymentKey
+                  - deleteable
+                  - created_at
+                x-apidog-orders:
+                  - id
+                  - username
+                  - deploymentKey
+                  - deleteable
+                  - created_at
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/System Users
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617143-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

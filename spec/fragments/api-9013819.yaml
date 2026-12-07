@@ -1,0 +1,218 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/webapps/webAppId/git/gitId:
+    delete:
+      summary: Remove GIT Repository
+      deprecated: false
+      description: ''
+      tags:
+        - Web Applications/Manage/Git Deployment
+      parameters:
+        - name: content-type
+          in: header
+          description: ''
+          required: true
+          example: application/json
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+              x-apidog-orders: []
+              x-apidog-ignore-properties: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: GIT ID
+                  provider:
+                    type: string
+                    description: GIT service provider
+                  gitHost:
+                    type: 'null'
+                    description: GIT host
+                  gitUser:
+                    type: 'null'
+                    description: GIT user
+                  branch:
+                    type: string
+                    description: Repository branch cloned
+                  repositoryData:
+                    type: object
+                    properties:
+                      url:
+                        type: string
+                      repo:
+                        type: string
+                    required:
+                      - url
+                      - repo
+                    x-apidog-orders:
+                      - url
+                      - repo
+                    description: Repository data
+                    x-apidog-ignore-properties: []
+                  atomic:
+                    type: boolean
+                    description: 'Whether the project is atomic '
+                  atomic_project_id:
+                    type: 'null'
+                    description: Atomic project ID
+                  autoDeploy:
+                    type: boolean
+                    description: Enable auto deploy
+                  deployScript:
+                    type: 'null'
+                    description: Deployment script
+                  created_at:
+                    type: string
+                    description: Time GIT project was cloned at
+                x-apidog-orders:
+                  - 01J43QNWK72BY4G0MKWQKNA200
+                required:
+                  - id
+                  - provider
+                  - gitHost
+                  - gitUser
+                  - branch
+                  - repositoryData
+                  - atomic
+                  - atomic_project_id
+                  - autoDeploy
+                  - deployScript
+                  - created_at
+                x-apidog-refs:
+                  01J43QNWK72BY4G0MKWQKNA200:
+                    $ref: '#/components/schemas/GIT%20Details'
+                x-apidog-ignore-properties:
+                  - id
+                  - provider
+                  - gitHost
+                  - gitUser
+                  - branch
+                  - repositoryData
+                  - atomic
+                  - atomic_project_id
+                  - autoDeploy
+                  - deployScript
+                  - created_at
+              example:
+                id: 59
+                provider: github
+                gitHost: null
+                gitUser: null
+                branch: dev
+                repositoryData:
+                  url: https://github.com/alirhmn/laravel-woi
+                  repo: git@github.com:alirhmn/laravel-woi.git
+                atomic: false
+                atomic_project_id: null
+                autoDeploy: true
+                deployScript: |-
+                  git merge
+                  php artisan migrate
+                created_at: '2024-07-31 03:06:04'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Web Applications/Manage/Git Deployment
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-9013819-run
+components:
+  schemas:
+    GIT Details:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: GIT ID
+        provider:
+          type: string
+          description: GIT service provider
+        gitHost:
+          type: 'null'
+          description: GIT host
+        gitUser:
+          type: 'null'
+          description: GIT user
+        branch:
+          type: string
+          description: Repository branch cloned
+        repositoryData:
+          type: object
+          properties:
+            url:
+              type: string
+            repo:
+              type: string
+          required:
+            - url
+            - repo
+          x-apidog-orders:
+            - url
+            - repo
+          description: Repository data
+          x-apidog-ignore-properties: []
+        atomic:
+          type: boolean
+          description: 'Whether the project is atomic '
+        atomic_project_id:
+          type: 'null'
+          description: Atomic project ID
+        autoDeploy:
+          type: boolean
+          description: Enable auto deploy
+        deployScript:
+          type: 'null'
+          description: Deployment script
+        created_at:
+          type: string
+          description: Time GIT project was cloned at
+      required:
+        - id
+        - provider
+        - gitHost
+        - gitUser
+        - branch
+        - repositoryData
+        - atomic
+        - atomic_project_id
+        - autoDeploy
+        - deployScript
+        - created_at
+      x-apidog-orders:
+        - id
+        - provider
+        - gitHost
+        - gitUser
+        - branch
+        - repositoryData
+        - atomic
+        - atomic_project_id
+        - autoDeploy
+        - deployScript
+        - created_at
+      x-apidog-ignore-properties: []
+      x-apidog-folder: ''
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

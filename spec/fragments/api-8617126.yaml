@@ -1,0 +1,123 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/webapps/webappId/wordpress/staging:
+    get:
+      summary: Get WordPress Staging Object
+      deprecated: false
+      description: ''
+      tags:
+        - Web Applications/WordPress - Staging
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: Staging web app ID
+                  server_user_id:
+                    type: integer
+                    description: Staging web app user ID
+                  name:
+                    type: string
+                    description: Name of staging web app
+                  rootPath:
+                    type: string
+                    description: Root path of staging web app
+                  publicPath:
+                    type: string
+                    description: Public path of staging web app
+                  phpVersion:
+                    type: string
+                    description: PHP version of staging web app
+                  stack:
+                    type: string
+                    description: Staging web app stack
+                  stackMode:
+                    type: string
+                    description: Staging web app stack mode
+                  type:
+                    type: string
+                    description: Type of staging web app
+                  defaultApp:
+                    type: boolean
+                    description: Whether web app is default web app or not
+                  alias:
+                    type: 'null'
+                  pullKey1:
+                    type: string
+                  pullKey2:
+                    type: string
+                  created_at:
+                    type: string
+                    description: Date which staging site was created at
+                required:
+                  - id
+                  - server_user_id
+                  - name
+                  - rootPath
+                  - publicPath
+                  - phpVersion
+                  - stack
+                  - stackMode
+                  - type
+                  - defaultApp
+                  - alias
+                  - pullKey1
+                  - pullKey2
+                  - created_at
+                x-apidog-orders:
+                  - id
+                  - server_user_id
+                  - name
+                  - rootPath
+                  - publicPath
+                  - phpVersion
+                  - stack
+                  - stackMode
+                  - type
+                  - defaultApp
+                  - alias
+                  - pullKey1
+                  - pullKey2
+                  - created_at
+              example:
+                id: 662
+                server_user_id: 1668
+                name: app-schimmel-sFTPbyKQ-staging
+                rootPath: /home/syahslam/webapps/app-schimmel-sFTPbyKQ-staging
+                publicPath: /home/syahslam/webapps/app-schimmel-sFTPbyKQ-staging
+                phpVersion: php82rc
+                stack: nativenginx
+                stackMode: development
+                type: wordpress
+                defaultApp: false
+                alias: null
+                pullKey1: caYAluVQq5yrfSxHz8aSKi8w1721271859
+                pullKey2: C92wTyU9X6GeHrjUKlzZtNQTIQcGkIpw
+                created_at: '2024-07-18 03:04:19'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Web Applications/WordPress - Staging
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617126-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

@@ -1,0 +1,81 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/databaseusers:
+    post:
+      summary: Create Database User
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/Database Users
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  description: name of database user
+                password:
+                  type: string
+                  description: password for database user
+              required:
+                - username
+                - password
+              x-apidog-orders:
+                - username
+                - password
+            example:
+              username: apibaru
+              password: '123456'
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: ID of database user
+                  username:
+                    type: string
+                    description: Database user username
+                  created_at:
+                    type: string
+                    description: Date which database user was created at
+                required:
+                  - id
+                  - username
+                  - created_at
+                x-apidog-orders:
+                  - id
+                  - username
+                  - created_at
+              example:
+                id: 483
+                username: phoenix
+                created_at: '2024-07-18 03:31:57'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/Database Users
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617133-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

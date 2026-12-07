@@ -1,0 +1,87 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /backups/backupId/snapshots:
+    post:
+      summary: Run On Demand Backup
+      deprecated: false
+      description: ''
+      tags:
+        - Backup/Backup Instances
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                      description: Backup snapshot ID
+                    runDate:
+                      type: string
+                      description: Snapshot execution date
+                    backupId:
+                      type: integer
+                      description: Backup ID
+                    status:
+                      type: string
+                      description: Status of snapshot's backup status
+                    type:
+                      type: string
+                      description: Type of backup
+                    size:
+                      type: object
+                      properties:
+                        WebApplication:
+                          type: string
+                          description: Web App size
+                        Database:
+                          type: string
+                          description: Backup size
+                      required:
+                        - WebApplication
+                        - Database
+                      x-apidog-orders:
+                        - WebApplication
+                        - Database
+                  x-apidog-orders:
+                    - id
+                    - runDate
+                    - backupId
+                    - status
+                    - type
+                    - size
+              example:
+                - id: 7710
+                  runDate: '2024-07-19 01:59:17'
+                  backupId: 283
+                  status: COMPLETED
+                  type: full backup
+                  size:
+                    WebApplication: 70.21MB
+                    Database: 90kB
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Backup/Backup Instances
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8900231-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

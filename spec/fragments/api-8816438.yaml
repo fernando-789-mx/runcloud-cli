@@ -1,0 +1,159 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/webapps/webAppId/git:
+    post:
+      summary: Cloning GIT Repository
+      deprecated: false
+      description: ''
+      tags:
+        - Web Applications/Manage/Git Deployment
+      parameters:
+        - name: content-type
+          in: header
+          description: ''
+          required: true
+          example: application/json
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                provider:
+                  type: string
+                  description: >-
+                    Git repository provider. Available: “custom”, “bitbucket”,
+                    “github”, “gitlab”, “selfhostedgitlab”
+                repository:
+                  type: string
+                  description: GIT username/repository
+                branch:
+                  type: string
+                  description: Repository branch to clone
+              required:
+                - provider
+                - repository
+                - branch
+              x-apidog-orders:
+                - provider
+                - repository
+                - branch
+            example:
+              provider: github
+              repository: coolcodemy/test
+              branch: master
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: GIT ID
+                  provider:
+                    type: string
+                    description: GIT service provider
+                  gitHost:
+                    type: 'null'
+                    description: GIT host
+                  gitUser:
+                    type: 'null'
+                    description: GIT user
+                  branch:
+                    type: string
+                    description: Repository branch cloned
+                  repositoryData:
+                    type: object
+                    properties:
+                      url:
+                        type: string
+                        description: URL of GIT repository
+                      repo:
+                        type: string
+                        description: GIT repository
+                    required:
+                      - url
+                      - repo
+                    x-apidog-orders:
+                      - url
+                      - repo
+                    description: Repository data
+                  atomic:
+                    type: boolean
+                    description: 'Whether the project is atomic '
+                  atomic_project_id:
+                    type: 'null'
+                    description: Atomic project ID
+                  autoDeploy:
+                    type: boolean
+                    description: Enable auto deploy
+                  deployScript:
+                    type: 'null'
+                    description: Deployment script
+                  created_at:
+                    type: string
+                    description: Time GIT project was cloned at
+                required:
+                  - id
+                  - provider
+                  - gitHost
+                  - gitUser
+                  - branch
+                  - repositoryData
+                  - atomic
+                  - atomic_project_id
+                  - autoDeploy
+                  - deployScript
+                  - created_at
+                x-apidog-orders:
+                  - id
+                  - provider
+                  - gitHost
+                  - gitUser
+                  - branch
+                  - repositoryData
+                  - atomic
+                  - atomic_project_id
+                  - autoDeploy
+                  - deployScript
+                  - created_at
+              example:
+                id: 59
+                provider: github
+                gitHost: null
+                gitUser: null
+                branch: master
+                repositoryData:
+                  url: https://github.com/alirhmn/laravel-woi
+                  repo: git@github.com:alirhmn/laravel-woi.git
+                atomic: false
+                atomic_project_id: null
+                autoDeploy: false
+                deployScript: null
+                created_at: '2024-07-31 03:06:04'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Web Applications/Manage/Git Deployment
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8816438-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

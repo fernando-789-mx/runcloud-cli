@@ -1,0 +1,104 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/{serverId/settings/scheduled-maintenance:
+    get:
+      summary: Get Scheduled Maintenance
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/Settings - Scheduled Maintenance
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  timezone:
+                    type: string
+                  reboot_required:
+                    type: boolean
+                  regular_schedule:
+                    type: object
+                    properties:
+                      is_enabled:
+                        type: boolean
+                      cron_expression:
+                        type: string
+                      next_run_at:
+                        type: string
+                      flag_detected_at:
+                        type: 'null'
+                    required:
+                      - is_enabled
+                      - cron_expression
+                      - next_run_at
+                      - flag_detected_at
+                    x-apidog-orders:
+                      - is_enabled
+                      - cron_expression
+                      - next_run_at
+                      - flag_detected_at
+                  auto_schedule:
+                    type: object
+                    properties:
+                      is_enabled:
+                        type: boolean
+                      cron_expression:
+                        type: string
+                      next_run_at:
+                        type: 'null'
+                      flag_detected_at:
+                        type: 'null'
+                    required:
+                      - is_enabled
+                      - cron_expression
+                      - next_run_at
+                      - flag_detected_at
+                    x-apidog-orders:
+                      - is_enabled
+                      - cron_expression
+                      - next_run_at
+                      - flag_detected_at
+                required:
+                  - timezone
+                  - reboot_required
+                  - regular_schedule
+                  - auto_schedule
+                x-apidog-orders:
+                  - timezone
+                  - reboot_required
+                  - regular_schedule
+                  - auto_schedule
+              example:
+                timezone: '+08:00'
+                reboot_required: false
+                regular_schedule:
+                  is_enabled: true
+                  cron_expression: 0 4 * * *
+                  next_run_at: '2026-07-21 04:00:00'
+                  flag_detected_at: null
+                auto_schedule:
+                  is_enabled: false
+                  cron_expression: 0 2 * * 0
+                  next_run_at: null
+                  flag_detected_at: null
+          headers: {}
+          x-apidog-name: Success
+      security: []
+      x-apidog-folder: Servers/Settings - Scheduled Maintenance
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-40337653-run
+components:
+  schemas: {}
+  securitySchemes: {}
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

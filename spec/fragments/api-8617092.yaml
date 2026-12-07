@@ -1,0 +1,277 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/webapps/custom:
+    post:
+      summary: Create Custom Web Application
+      deprecated: false
+      description: ''
+      tags:
+        - Web Applications/Manage/Custom WebApp
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: Web App name
+                domainName:
+                  type: string
+                  description: Domain name for the web app
+                user:
+                  type: integer
+                  description: >-
+                    System user ID assigned to the web app, default is id of
+                    runcloud user
+                publicPath:
+                  type: 'null'
+                  description: Public path for the web app
+                phpVersion:
+                  type: string
+                  description: >-
+                    PHP version of the web app, for example:   "php72rc",
+                    "php73rc", "php74rc", "php80rc", "php81rc", "php82rc",
+                    "php83rc". Default value: same with default PHP version in
+                    server config
+                stack:
+                  type: string
+                  description: >-
+                    stack of the web app, for example: "hybrid", "nativenginx",
+                    or "customnginx". Default value "hybrid"
+                stackMode:
+                  type: string
+                  description: >-
+                    stack mode, for example: "production", "development".
+                    Default value "production"
+                clickjackingProtection:
+                  type: boolean
+                  description: >-
+                    Showing if have click jacking protection. Default value is
+                    true
+                xssProtection:
+                  type: boolean
+                  description: Showing if have xss protection. Default value is true
+                mimeSniffingProtection:
+                  type: boolean
+                  description: >-
+                    Showing if have mime sniffing protection. Default value is
+                    true
+                processManager:
+                  type: string
+                  description: >-
+                    Process Manager type, for example "dynamic", "ondemand",
+                    "static". Default value "ondemand"
+                processManagerMaxChildren:
+                  type: integer
+                  description: Process Manager Max children value. Default value 50
+                processManagerMaxRequests:
+                  type: integer
+                  description: Process Manager Max Requests value. Default value 500
+                openBasedir:
+                  type: string
+                  description: Path for open base directory
+                timezone:
+                  type: string
+                  description: Timezone. Default value "UTC"
+                disableFunctions:
+                  type: string
+                  description: >-
+                    PHP functions that disabled for this Web App, separated by
+                    comma. 
+                maxExecutionTime:
+                  type: integer
+                  description: Max execution time value. Default value 30
+                maxInputTime:
+                  type: integer
+                  description: Max input time value. Default value 60
+                maxInputVars:
+                  type: integer
+                  description: Max input vars value. Default value 1000
+                memoryLimit:
+                  type: integer
+                  description: Memory limit value in MB. Default value 256
+                postMaxSize:
+                  type: integer
+                  description: Post maximum size value in MB. Default value 256
+                uploadMaxFilesize:
+                  type: integer
+                  description: Upload maximum file size in MB. Default value 256
+                sessionGcMaxlifetime:
+                  type: integer
+                  description: >-
+                    Session GC maximum lifetime value in seconds. Default value
+                    1440
+                allowUrlFopen:
+                  type: boolean
+                  description: UrlFOpen allowed or not. Default value is false
+              required:
+                - name
+                - domainName
+              x-apidog-orders:
+                - name
+                - domainName
+                - user
+                - publicPath
+                - phpVersion
+                - stack
+                - stackMode
+                - clickjackingProtection
+                - xssProtection
+                - mimeSniffingProtection
+                - processManager
+                - processManagerMaxChildren
+                - processManagerMaxRequests
+                - openBasedir
+                - timezone
+                - disableFunctions
+                - maxExecutionTime
+                - maxInputTime
+                - maxInputVars
+                - memoryLimit
+                - postMaxSize
+                - uploadMaxFilesize
+                - sessionGcMaxlifetime
+                - allowUrlFopen
+            example:
+              name: eyeshield-testing
+              domainName: eyeshield.alirahman.site
+              user: 1647
+              publicPath: /public
+              phpVersion: php80rc
+              stack: hybrid
+              stackMode: production
+              clickjackingProtection: true
+              xssProtection: true
+              mimeSniffingProtection: true
+              processManager: ondemand
+              processManagerMaxChildren: 50
+              processManagerMaxRequests: 500
+              openBasedir: /home/myuser/webapps/testing:/var/lib/php/session:/tmp
+              timezone: UTC
+              disableFunctions: >-
+                getmyuid,passthru,leak,listen,diskfreespace,tmpfile,link,ignore_user_abort,shell_exec,dl,set_time_limit,exec,system,highlight_file,source,show_source,fpassthru,virtual,posix_ctermid,posix_getcwd,posix_getegid,posix_geteuid,posix_getgid,posix_getgrgid,posix_getgrnam,posix_getgroups,posix_getlogin,posix_getpgid,posix_getpgrp,posix_getpid,posix,_getppid,posix_getpwuid,posix_getrlimit,posix_getsid,posix_getuid,posix_isatty,posix_kill,posix_mkfifo,posix_setegid,posix_seteuid,posix_setgid,posix_setpgid,posix_setsid,posix_setuid,posix_times,posix_ttyname,posix_uname,proc_open,proc_close,proc_nice,proc_terminate,escapeshellcmd,ini_alter,popen,pcntl_exec,socket_accept,socket_bind,socket_clear_error,socket_close,socket_connect,symlink,posix_geteuid,ini_alter,socket_listen,socket_create_listen,socket_read,socket_create_pair,stream_socket_server
+              maxExecutionTime: 30
+              maxInputTime: 60
+              maxInputVars: 1000
+              memoryLimit: 256
+              postMaxSize: 256
+              uploadMaxFilesize: 256
+              sessionGcMaxlifetime: 1440
+              allowUrlFopen: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: Web App ID
+                  server_user_id:
+                    type: integer
+                    description: ID of the web app owner
+                  name:
+                    type: string
+                    description: Name of web app
+                  rootPath:
+                    type: string
+                    description: Root path for the web app
+                  publicPath:
+                    type: string
+                    description: Public path for the web app
+                  phpVersion:
+                    type: string
+                    description: PHP version of the web app
+                  stack:
+                    type: string
+                    description: Web App stack
+                  stackMode:
+                    type: string
+                    description: Stack mode
+                  type:
+                    type: string
+                    description: Type of the web app
+                  defaultApp:
+                    type: boolean
+                    description: Showing whether the web app is default web app or not
+                  alias:
+                    type: string
+                    description: Web App Alias
+                    nullable: true
+                  pullKey1:
+                    type: string
+                  pullKey2:
+                    type: string
+                  created_at:
+                    type: string
+                    description: Date which the web app got created
+                x-apidog-orders:
+                  - id
+                  - server_user_id
+                  - name
+                  - rootPath
+                  - publicPath
+                  - phpVersion
+                  - stack
+                  - stackMode
+                  - type
+                  - defaultApp
+                  - alias
+                  - pullKey1
+                  - pullKey2
+                  - created_at
+                required:
+                  - id
+                  - server_user_id
+                  - name
+                  - rootPath
+                  - publicPath
+                  - phpVersion
+                  - stack
+                  - stackMode
+                  - type
+                  - defaultApp
+                  - alias
+                  - pullKey1
+                  - pullKey2
+                  - created_at
+              example:
+                id: 655
+                server_user_id: 1647
+                name: eyeshield-testing
+                rootPath: /home/runcloud/webapps/eyeshield-testing
+                publicPath: /home/runcloud/webapps/eyeshield-testing
+                phpVersion: php80rc
+                stack: hybrid
+                stackMode: production
+                type: custom
+                defaultApp: false
+                alias: null
+                pullKey1: 5pGuNkULhLZHyXmTZQUoN4Xr1721180441
+                pullKey2: f3qO5mNq50bMQV7VZGRKwCmfvcngInCX
+                created_at: '2024-07-17 01:40:41'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Web Applications/Manage/Custom WebApp
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617092-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

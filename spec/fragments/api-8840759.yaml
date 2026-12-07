@@ -1,0 +1,75 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/health/diskcleaner:
+    post:
+      summary: Run Clean Disk
+      deprecated: false
+      description: Request to get the Databases Collations
+      tags:
+        - Servers/Health & Monitoring
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  totalMemory:
+                    type: number
+                  availableMemory:
+                    type: number
+                  usedMemory:
+                    type: number
+                  totalDiskSpace:
+                    type: number
+                  availableDiskSpace:
+                    type: number
+                  usedDiskSpace:
+                    type: number
+                  loadAverage:
+                    type: number
+                  updated_at:
+                    type: string
+                required:
+                  - totalMemory
+                  - availableMemory
+                  - usedMemory
+                  - totalDiskSpace
+                  - availableDiskSpace
+                  - usedDiskSpace
+                  - loadAverage
+                  - updated_at
+                x-apidog-orders:
+                  - totalMemory
+                  - availableMemory
+                  - usedMemory
+                  - totalDiskSpace
+                  - availableDiskSpace
+                  - usedDiskSpace
+                  - loadAverage
+                  - updated_at
+              example:
+                message: disk cleanup process will start
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/Health & Monitoring
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8840759-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

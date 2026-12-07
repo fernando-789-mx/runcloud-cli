@@ -1,0 +1,85 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/security/firewalls:
+    get:
+      summary: List Firewall Rules
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/Security - Firewall
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: Firewall rule ID
+                  type:
+                    type: string
+                    description: Type of firewall rule, either Global or Rich
+                  port:
+                    type: string
+                    description: Port Number
+                  protocol:
+                    type: string
+                    description: Protocol used for the firewall rule
+                  ipAddress:
+                    type: 'null'
+                    description: IP Address
+                  firewallAction:
+                    type: 'null'
+                    description: Accept or reject the IP
+                  created_at:
+                    type: string
+                    description: Time which firewall rule was created at
+                required:
+                  - id
+                  - type
+                  - port
+                  - protocol
+                  - ipAddress
+                  - firewallAction
+                  - created_at
+                x-apidog-orders:
+                  - id
+                  - type
+                  - port
+                  - protocol
+                  - ipAddress
+                  - firewallAction
+                  - created_at
+                description: Firewall Rule Details
+              example:
+                id: 77
+                type: global
+                port: '22'
+                protocol: tcp
+                ipAddress: null
+                firewallAction: null
+                created_at: '2024-06-06 04:38:34'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/Security - Firewall
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8875187-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

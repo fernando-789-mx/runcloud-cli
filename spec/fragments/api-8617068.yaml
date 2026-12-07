@@ -1,0 +1,92 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /settings/externalapi:
+    get:
+      summary: List 3rd Party API Integrations
+      deprecated: false
+      description: ''
+      tags:
+        - 3rd Party API Integrations
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: ID of external API key
+                        label:
+                          type: string
+                          description: label assigned to the API key
+                        username:
+                          type: string
+                          description: >-
+                            Usually the email/account associated to the API
+                            key's provider. E.g: Cloudflare's email
+                        secret:
+                          type: string
+                          description: API Key
+                        service:
+                          type: string
+                          description: >-
+                            Service Provider. E.g: Cloudflare, Linode,
+                            Digitalocean
+                        created_at:
+                          type: string
+                          description: the date which the API key was created at
+                      x-apidog-orders:
+                        - id
+                        - label
+                        - username
+                        - secret
+                        - service
+                        - created_at
+                    description: Lists of data on External API Keys
+                x-apidog-orders:
+                  - data
+                required:
+                  - data
+              example:
+                data:
+                  - id: 53
+                    label: Backblaze B2
+                    username: 00453689b73a0ff0000000002
+                    secret: K004C5CiBscreZi6xvlr...
+                    service: Backblaze B2
+                    created_at: '2024-07-04 15:11:34'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: 3rd Party API Integrations
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617068-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

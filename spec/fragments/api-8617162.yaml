@@ -1,0 +1,131 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/cronjobs/cronJobId:
+    delete:
+      summary: Delete Cron Job
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/Cron Job
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: Cron job ID
+                  label:
+                    type: string
+                    description: Cron job label
+                  username:
+                    type: string
+                    description: User that will execute the cron job
+                  time:
+                    type: string
+                    description: Time which the cron job will execute at
+                  command:
+                    type: string
+                    description: Command
+                  enabled:
+                    type: boolean
+                    description: Status of cron job
+                  created_at:
+                    type: string
+                    description: Time which cron job was created at
+                x-apidog-orders:
+                  - 01J3KTWTYV49GQRNTH6T3J5QHJ
+                required:
+                  - id
+                  - label
+                  - username
+                  - time
+                  - command
+                  - enabled
+                  - created_at
+                x-apidog-refs:
+                  01J3KTWTYV49GQRNTH6T3J5QHJ:
+                    $ref: '#/components/schemas/cron%20job%20details'
+                x-apidog-ignore-properties:
+                  - id
+                  - label
+                  - username
+                  - time
+                  - command
+                  - enabled
+                  - created_at
+              example:
+                id: 36
+                label: my second job
+                username: root
+                time: '* */4 * * *'
+                command: /bin/bash /root/clearitem.sh
+                enabled: 1
+                created_at: '2024-07-18 06:29:05'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/Cron Job
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617162-run
+components:
+  schemas:
+    cron job details:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Cron job ID
+        label:
+          type: string
+          description: Cron job label
+        username:
+          type: string
+          description: User that will execute the cron job
+        time:
+          type: string
+          description: Time which the cron job will execute at
+        command:
+          type: string
+          description: Command
+        enabled:
+          type: boolean
+          description: Status of cron job
+        created_at:
+          type: string
+          description: Time which cron job was created at
+      required:
+        - id
+        - label
+        - username
+        - time
+        - command
+        - enabled
+        - created_at
+      x-apidog-orders:
+        - id
+        - label
+        - username
+        - time
+        - command
+        - enabled
+        - created_at
+      x-apidog-ignore-properties: []
+      x-apidog-folder: ''
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

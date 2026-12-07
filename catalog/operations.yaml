@@ -1,0 +1,328 @@
+# Hand-curated catalog: one entry per RunCloud docs page.
+#
+# The spec fragments in spec/fragments supply method, query parameters and body
+# fields. This file supplies everything a person has to decide:
+#
+#   id          docs page id (the fragment file name)
+#   command     command path
+#   risk        read | write | destructive
+#   path        canonical path; every parameter in braces, its name is the flag
+#   confirm     required for destructive: a confirm_targets key, or "param:<name>"
+#               to make the caller repeat that path parameter's value
+#   fixed_body  body fields this command always sends (they select a variant)
+#   also        other docs pages that describe the same request
+#   list        true to force pagination flags on a command not named "list"
+#   summary     replacement help text
+#
+# Risk guide:
+#   read         changes nothing
+#   write        creates or changes something that can be put back through the API
+#   destructive  deletes, overwrites data, can take a site or server offline,
+#                can lock the owner out, or cannot be undone
+# When unsure, classify higher. Every DELETE is destructive except fail2ban unban.
+# Also destructive: anything that runs a command or script on the server (cron,
+# supervisor, deployment scripts), grants access (SSH keys, system users, magic
+# login links), or overwrites a stored secret or password.
+
+confirm_targets:
+  server:      {lookup: "/servers/{server}", field: name}
+  webapp:      {lookup: "/servers/{server}/webapps/{webapp}", field: name}
+  database:    {lookup: "/servers/{server}/databases/{database}", field: name}
+  dbuser:      {lookup: "/servers/{server}/databaseusers/{dbuser}", field: username}
+  sysuser:     {lookup: "/servers/{server}/users/{user}", field: username}
+  cron:        {lookup: "/servers/{server}/cronjobs/{cronjob}", field: label}
+  supervisor:  {lookup: "/servers/{server}/supervisors/{supervisor}", field: label}
+  sshkey:      {lookup: "/servers/{server}/ssh/credentials/{sshkey}", field: label}
+  integration: {lookup: "/settings/externalapi/{integration}", field: label}
+  backup:      {lookup: "/backups/{backup}", field: name}
+  atomic:      {lookup: "/atomic/{project}", field: name}
+  canvas:      {lookup: "/settings/wordpress/canvas/{canvas}", field: name}
+
+operations:
+  # ---- 3rd party API integrations ----
+  - {id: api-8617068, command: [integration, list], risk: read, path: "/settings/externalapi"}
+  - {id: api-8617069, command: [integration, get], risk: read, path: "/settings/externalapi/{integration}"}
+  - {id: api-8617071, command: [integration, delete], risk: destructive, confirm: integration, path: "/settings/externalapi/{integration}"}
+  - {id: api-8701587, command: [integration, create, cloudflare], risk: write, path: "/settings/externalapi", fixed_body: {service: cloudflare}}
+  - {id: api-8702002, command: [integration, update, cloudflare], risk: destructive, confirm: integration, path: "/settings/externalapi/{integration}", fixed_body: {service: cloudflare}}
+  - {id: api-8701728, command: [integration, create, upcloud], risk: write, path: "/settings/externalapi", fixed_body: {service: upcloud}}
+  - {id: api-8702049, command: [integration, update, upcloud], risk: destructive, confirm: integration, path: "/settings/externalapi/{integration}", fixed_body: {service: upcloud}}
+  - {id: api-8701614, command: [integration, create, linode], risk: write, path: "/settings/externalapi", fixed_body: {service: linode}}
+  - {id: api-8702032, command: [integration, update, linode], risk: destructive, confirm: integration, path: "/settings/externalapi/{integration}", fixed_body: {service: linode}}
+  - {id: api-8701726, command: [integration, create, vultr], risk: write, path: "/settings/externalapi", fixed_body: {service: vultr}}
+  - {id: api-8702044, command: [integration, update, vultr], risk: destructive, confirm: integration, path: "/settings/externalapi/{integration}", fixed_body: {service: vultr}}
+  - {id: api-8701873, command: [integration, create, hetzner], risk: write, path: "/settings/externalapi", fixed_body: {service: hetzner}}
+  - {id: api-8702046, command: [integration, update, hetzner], risk: destructive, confirm: integration, path: "/settings/externalapi/{integration}", fixed_body: {service: hetzner}}
+  - {id: api-8701692, command: [integration, create, lightsail], risk: write, path: "/settings/externalapi", fixed_body: {service: lightsail}}
+  - {id: api-8702041, command: [integration, update, lightsail], risk: destructive, confirm: integration, path: "/settings/externalapi/{integration}"}
+  - {id: api-9850909, command: [integration, create, digitalocean], risk: write, path: "/settings/externalapi", fixed_body: {service: digitalocean}}
+  - {id: api-9850911, command: [integration, update, digitalocean], risk: destructive, confirm: integration, path: "/settings/externalapi/{integration}"}
+  - {id: api-8701777, command: [integration, create, s3], risk: write, path: "/settings/externalapi", fixed_body: {service: amazon}}
+  - {id: api-8702072, command: [integration, update, s3], risk: destructive, confirm: integration, path: "/settings/externalapi/{integration}"}
+  - {id: api-8701756, command: [integration, create, sftp], risk: write, path: "/settings/externalapi", fixed_body: {service: sftp}}
+  - {id: api-8702064, command: [integration, update, sftp], risk: destructive, confirm: integration, path: "/settings/externalapi/{integration}", fixed_body: {service: sftp}}
+  - {id: api-8701796, command: [integration, create, wasabi], risk: write, path: "/settings/externalapi", fixed_body: {service: wasabi}}
+  - {id: api-8702074, command: [integration, update, wasabi], risk: destructive, confirm: integration, path: "/settings/externalapi/{integration}"}
+  - {id: api-8701809, command: [integration, create, upcloud-storage], risk: write, path: "/settings/externalapi", fixed_body: {service: upcloudobjectstorage}}
+  - {id: api-8702081, command: [integration, update, upcloud-storage], risk: destructive, confirm: integration, path: "/settings/externalapi/{integration}"}
+  - {id: api-8701819, command: [integration, create, linode-storage], risk: write, path: "/settings/externalapi", fixed_body: {service: linodeobjectstorage}}
+  - {id: api-8702132, command: [integration, update, linode-storage], risk: destructive, confirm: integration, path: "/settings/externalapi/{integration}"}
+  - {id: api-8701850, command: [integration, create, vultr-storage], risk: write, path: "/settings/externalapi", fixed_body: {service: vultrobjectstorage}}
+  - {id: api-8702133, command: [integration, update, vultr-storage], risk: destructive, confirm: integration, path: "/settings/externalapi/{integration}"}
+  - {id: api-8701853, command: [integration, create, do-spaces], risk: write, path: "/settings/externalapi", fixed_body: {service: dospace}}
+  - {id: api-8702222, command: [integration, update, do-spaces], risk: destructive, confirm: integration, path: "/settings/externalapi/{integration}"}
+  - {id: api-8701818, command: [integration, create, backblaze], risk: write, path: "/settings/externalapi", fixed_body: {service: backblaze}}
+  - {id: api-8702084, command: [integration, update, backblaze], risk: destructive, confirm: integration, path: "/settings/externalapi/{integration}"}
+  - {id: api-8701855, command: [integration, create, s3-compatible], risk: write, path: "/settings/externalapi", fixed_body: {service: s3}}
+  - {id: api-8702223, command: [integration, update, s3-compatible], risk: destructive, confirm: integration, path: "/settings/externalapi/{integration}"}
+
+  # ---- servers ----
+  - {id: api-8617075, command: [server, list], risk: read, path: "/servers"}
+  - {id: api-8617072, command: [server, create], risk: write, path: "/servers"}
+  - {id: api-8617076, command: [server, get], risk: read, path: "/servers/{server}"}
+  - {id: api-8617077, command: [server, install-script], risk: read, path: "/servers/{server}/installationscript"}
+  - {id: api-8617078, command: [server, stats], risk: read, path: "/servers/{server}/stats"}
+  - {id: api-8617079, command: [server, hardware], risk: read, path: "/servers/{server}/hardwareinfo"}
+  - {id: api-8617082, command: [server, update], risk: write, path: "/servers/{server}/settings/meta"}
+  - {id: api-8617089, command: [server, tags, set], risk: write, path: "/servers/{server}/tags"}
+  - {id: api-9987987, command: [server, tags, get], risk: read, path: "/servers/{server}/tags"}
+  - {id: api-8617091, command: [server, delete], risk: destructive, confirm: server, path: "/servers/{server}"}
+  - {id: api-8840752, command: [server, health], risk: read, path: "/servers/{server}/health/latest"}
+  - {id: api-8840759, command: [server, clean-disk], risk: destructive, confirm: server, path: "/servers/{server}/health/diskcleaner"}
+  - {id: api-8617090, command: [server, logs], risk: read, path: "/servers/{server}/logs", list: true}
+  - {id: api-8617080, command: [server, php, versions], risk: read, path: "/servers/{server}/php/version"}
+  - {id: api-8617081, command: [server, php, set-cli], risk: write, path: "/servers/{server}/php/cli"}
+  - {id: api-8617085, command: [server, autoupdate], risk: write, path: "/servers/{server}/settings/autoupdate"}
+  - {id: api-8617086, command: [server, change-ip, start], risk: destructive, confirm: server, path: "/servers/{server}/change-ip"}
+  - {id: api-8617087, command: [server, change-ip, script], risk: read, path: "/servers/{server}/change-ip/script"}
+  - {id: api-8617088, command: [server, change-ip, cancel], risk: write, path: "/servers/{server}/change-ip/cancel"}
+  - {id: api-40337653, command: [server, maintenance, get], risk: read, path: "/servers/{server}/settings/scheduled-maintenance"}
+  - {id: api-40337702, command: [server, maintenance, update], risk: write, path: "/servers/{server}/settings/scheduled-maintenance/{type}"}
+  - {id: api-40366210, command: [server, maintenance, delete], risk: destructive, confirm: server, path: "/servers/{server}/settings/scheduled-maintenance/{type}"}
+  - {id: api-8617083, command: [server, ssh-config, get], risk: read, path: "/servers/{server}/settings/ssh"}
+  - {id: api-8617084, command: [server, ssh-config, update], risk: destructive, confirm: server, path: "/servers/{server}/settings/ssh"}
+  - {id: api-8617154, command: [server, ssh-config, update-alt], risk: destructive, confirm: server, path: "/servers/{server}/ssh/config", summary: "Update SSH config (second documented path, /ssh/config)"}
+  - {id: api-8617153, command: [server, ssh-sessions], risk: read, path: "/servers/{server}/ssh/sessions", list: true}
+
+  # ---- databases ----
+  - {id: api-8617136, command: [database, list], risk: read, path: "/servers/{server}/databases"}
+  - {id: api-8617132, command: [database, create], risk: write, path: "/servers/{server}/databases"}
+  - {id: api-8617134, command: [database, get], risk: read, path: "/servers/{server}/databases/{database}"}
+  - {id: api-8617135, command: [database, delete], risk: destructive, confirm: database, path: "/servers/{server}/databases/{database}"}
+  - {id: api-8617141, command: [database, grant, list], risk: read, path: "/servers/{server}/databases/{database}/grant"}
+  - {id: api-8617140, command: [database, grant, add], risk: write, path: "/servers/{server}/databases/{database}/grant"}
+  - {id: api-8617142, command: [database, grant, revoke], risk: destructive, confirm: database, path: "/servers/{server}/databases/{database}/grant"}
+
+  # ---- database users ----
+  - {id: api-8617137, command: [dbuser, list], risk: read, path: "/servers/{server}/databaseusers"}
+  - {id: api-8617133, command: [dbuser, create], risk: write, path: "/servers/{server}/databaseusers"}
+  - {id: api-8617138, command: [dbuser, get], risk: read, path: "/servers/{server}/databaseusers/{dbuser}"}
+  - {id: api-8617139, command: [dbuser, delete], risk: destructive, confirm: dbuser, path: "/servers/{server}/databaseusers/{dbuser}"}
+  - {id: api-9875699, command: [dbuser, set-password], risk: destructive, confirm: dbuser, path: "/servers/{server}/databaseusers/{dbuser}"}
+
+  # ---- system users ----
+  - {id: api-8617144, command: [sysuser, list], risk: read, path: "/servers/{server}/users"}
+  - {id: api-8617143, command: [sysuser, create], risk: destructive, confirm: server, path: "/servers/{server}/users"}
+  - {id: api-8617145, command: [sysuser, get], risk: read, path: "/servers/{server}/users/{user}"}
+  - {id: api-40367927, command: [sysuser, update], risk: destructive, confirm: sysuser, path: "/servers/{server}/users/{user}"}
+  - {id: api-8617146, command: [sysuser, set-password], risk: destructive, confirm: sysuser, path: "/servers/{server}/users/{user}/password"}
+  - {id: api-8617148, command: [sysuser, delete], risk: destructive, confirm: sysuser, path: "/servers/{server}/users/{user}"}
+  - {id: api-8617147, command: [sysuser, deploy-key], risk: destructive, confirm: sysuser, path: "/servers/{server}/users/{user}/deploymentkey", summary: "Generate a new Git deployment key for a system user (replaces the current key)"}
+
+  # ---- services ----
+  - {id: api-8617171, command: [service, list], risk: read, path: "/servers/{server}/services"}
+  - {id: api-8875029, command: [service, action], risk: destructive, confirm: server, path: "/servers/{server}/services", summary: "Run systemctl start, stop, restart or reload on a service"}
+
+  # ---- cron jobs ----
+  - {id: api-8617156, command: [cron, list], risk: read, path: "/servers/{server}/cronjobs"}
+  - {id: api-8617155, command: [cron, create], risk: destructive, confirm: server, path: "/servers/{server}/cronjobs"}
+  - {id: api-8617157, command: [cron, get], risk: read, path: "/servers/{server}/cronjobs/{cronjob}"}
+  - {id: api-8617158, command: [cron, update], risk: destructive, confirm: cron, path: "/servers/{server}/cronjobs/{cronjob}"}
+  - {id: api-8617159, command: [cron, toggle], risk: write, path: "/servers/{server}/cronjobs/{cronjob}/status"}
+  - {id: api-8617160, command: [cron, run], risk: write, path: "/servers/{server}/cronjobs/{cronjob}/run"}
+  - {id: api-8617161, command: [cron, rebuild], risk: write, path: "/servers/{server}/cronjobs/rebuild"}
+  - {id: api-8617162, command: [cron, delete], risk: destructive, confirm: cron, path: "/servers/{server}/cronjobs/{cronjob}"}
+
+  # ---- supervisor ----
+  - {id: api-8617165, command: [supervisor, list], risk: read, path: "/servers/{server}/supervisors"}
+  - {id: api-8617164, command: [supervisor, create], risk: destructive, confirm: server, path: "/servers/{server}/supervisors"}
+  - {id: api-8617166, command: [supervisor, status], risk: read, path: "/servers/{server}/supervisors/status"}
+  - {id: api-8617163, command: [supervisor, binaries], risk: read, path: "/servers/{server}/supervisors/binaries"}
+  - {id: api-8617169, command: [supervisor, get], risk: read, path: "/servers/{server}/supervisors/{supervisor}"}
+  - {id: api-8617167, command: [supervisor, rebuild], risk: write, path: "/servers/{server}/supervisors/rebuild"}
+  - {id: api-8617168, command: [supervisor, reload], risk: write, path: "/servers/{server}/supervisors/{supervisor}/reload"}
+  - {id: api-8617170, command: [supervisor, delete], risk: destructive, confirm: supervisor, path: "/servers/{server}/supervisors/{supervisor}"}
+
+  # ---- SSH keys ----
+  - {id: api-8617149, command: [sshkey, list], risk: read, path: "/servers/{server}/ssh/credentials"}
+  - {id: api-8617150, command: [sshkey, get], risk: read, path: "/servers/{server}/ssh/credentials/{sshkey}"}
+  - {id: api-8617151, command: [sshkey, add], risk: destructive, confirm: server, path: "/servers/{server}/ssh/credentials"}
+  - {id: api-8617152, command: [sshkey, delete], risk: destructive, confirm: sshkey, path: "/servers/{server}/ssh/credentials/{sshkey}"}
+
+  # ---- firewall and fail2ban ----
+  - {id: api-8875187, command: [firewall, list], risk: read, path: "/servers/{server}/security/firewalls"}
+  - {id: api-8875135, command: [firewall, create], risk: write, path: "/servers/{server}/security/firewalls", summary: "Create a firewall rule (takes effect on the server only after 'firewall deploy')"}
+  - {id: api-8875203, command: [firewall, get], risk: read, path: "/servers/{server}/security/firewalls/{rule}"}
+  - {id: api-8875210, command: [firewall, deploy], risk: destructive, confirm: server, path: "/servers/{server}/security/firewalls"}
+  - {id: api-8875238, command: [firewall, delete], risk: destructive, confirm: server, path: "/servers/{server}/security/firewalls/{rule}"}
+  - {id: api-8875530, command: [fail2ban, list], risk: read, path: "/servers/{server}/security/fail2ban/blockedip"}
+  - {id: api-8875538, command: [fail2ban, unban], risk: write, path: "/servers/{server}/security/fail2ban/blockedip"}
+
+  # ---- web applications ----
+  - {id: api-8617093, command: [webapp, list], risk: read, path: "/servers/{server}/webapps"}
+  - {id: api-8617094, command: [webapp, get], risk: read, path: "/servers/{server}/webapps/{webapp}"}
+  - {id: api-8617092, command: [webapp, create, custom], risk: write, path: "/servers/{server}/webapps/custom"}
+  - {id: api-8617109, command: [webapp, create, wordpress], risk: write, path: "/servers/{server}/webapps/wordpress"}
+  - {id: api-8795693, command: [webapp, create, phpmyadmin], risk: write, path: "/servers/{server}/webapps/phpmyadmin"}
+  - {id: api-8774310, command: [webapp, create, alias], risk: write, path: "/servers/{server}/webapps/{webapp}/alias"}
+  - {id: api-8617095, command: [webapp, set-default], risk: write, path: "/servers/{server}/webapps/{webapp}/default"}
+  - {id: api-8617102, command: [webapp, delete], risk: destructive, confirm: webapp, path: "/servers/{server}/webapps/{webapp}"}
+  - {id: api-8617104, command: [webapp, clone], risk: write, path: "/servers/{server}/webapps/{webapp}/clone"}
+  - {id: api-8617103, command: [webapp, rebuild], risk: write, path: "/servers/{server}/webapps/{webapp}/rebuild"}
+  - {id: api-8617105, command: [webapp, fix-owner], risk: write, path: "/servers/{server}/webapps/{webapp}/fixowner"}
+  - {id: api-8617106, command: [webapp, change-owner], risk: write, path: "/servers/{server}/webapps/{webapp}/changeowner"}
+  - {id: api-8617107, command: [webapp, auth, set], risk: write, path: "/servers/{server}/webapps/{webapp}/siteauthentication"}
+  - {id: api-8617108, command: [webapp, auth, remove], risk: destructive, confirm: webapp, path: "/servers/{server}/webapps/{webapp}/siteauthentication"}
+  - {id: api-8617101, command: [webapp, logs], risk: read, path: "/servers/{server}/webapps/{webapp}/log", list: true}
+  - {id: api-8617097, command: [webapp, settings, get], risk: read, path: "/servers/{server}/webapps/{webapp}/settings"}
+  - {id: api-8617098, command: [webapp, settings, php], risk: write, path: "/servers/{server}/webapps/{webapp}/settings/php"}
+  - {id: api-8617099, command: [webapp, settings, database], risk: write, path: "/servers/{server}/webapps/{webapp}/settings/database"}
+  - {id: api-8617100, command: [webapp, settings, fpm-nginx], risk: write, path: "/servers/{server}/webapps/{webapp}/settings/fpmnginx"}
+
+  # ---- git deployment ----
+  - {id: api-9010643, command: [webapp, git, get], risk: read, path: "/servers/{server}/webapps/{webapp}/git"}
+  - {id: api-8816438, command: [webapp, git, clone], risk: write, path: "/servers/{server}/webapps/{webapp}/git"}
+  - {id: api-9011583, command: [webapp, git, branch], risk: write, path: "/servers/{server}/webapps/{webapp}/git/{git}/branch"}
+  - {id: api-9011604, command: [webapp, git, script], risk: destructive, confirm: webapp, path: "/servers/{server}/webapps/{webapp}/git/{git}/script"}
+  - {id: api-9013779, command: [webapp, git, deploy], risk: destructive, confirm: webapp, path: "/servers/{server}/webapps/{webapp}/git/{git}/script", summary: "Force a deployment using the deployment script"}
+  - {id: api-9013819, command: [webapp, git, remove], risk: destructive, confirm: webapp, path: "/servers/{server}/webapps/{webapp}/git/{git}"}
+
+  # ---- PHP script installer ----
+  - {id: api-9010486, command: [webapp, installer, get], risk: read, path: "/servers/{server}/webapps/{webapp}/installer"}
+  - {id: api-9010337, command: [webapp, installer, install], risk: write, path: "/servers/{server}/webapps/{webapp}/installer"}
+  - {id: api-9010517, command: [webapp, installer, remove], risk: destructive, confirm: webapp, path: "/servers/{server}/webapps/{webapp}/installer/{installer}"}
+
+  # ---- domain names ----
+  - {id: api-8617112, command: [domain, list], risk: read, path: "/servers/{server}/webapps/{webapp}/domains"}
+  - {id: api-8617111, command: [domain, add], risk: write, path: "/servers/{server}/webapps/{webapp}/domains"}
+  - {id: api-8617113, command: [domain, get], risk: read, path: "/servers/{server}/webapps/{webapp}/domains/{domain}"}
+  - {id: api-8617114, command: [domain, update], risk: write, path: "/servers/{server}/webapps/{webapp}/domains/{domain}/meta"}
+  - {id: api-8617115, command: [domain, dns], risk: read, path: "/servers/{server}/webapps/{webapp}/domains/{domain}/dns"}
+  - {id: api-8617116, command: [domain, delete], risk: destructive, confirm: webapp, path: "/servers/{server}/webapps/{webapp}/domains/{domain}"}
+
+  # ---- SSL ----
+  - {id: api-8813617, command: [ssl, get], risk: read, path: "/servers/{server}/webapps/{webapp}/ssl", also: [api-8812781]}
+  - {id: api-8813615, command: [ssl, install], risk: write, path: "/servers/{server}/webapps/{webapp}/ssl"}
+  - {id: api-8813619, command: [ssl, update], risk: write, path: "/servers/{server}/webapps/{webapp}/ssl/{ssl}"}
+  - {id: api-8813624, command: [ssl, redeploy], risk: write, path: "/servers/{server}/webapps/{webapp}/ssl/{ssl}"}
+  - {id: api-8813635, command: [ssl, delete], risk: destructive, confirm: webapp, path: "/servers/{server}/webapps/{webapp}/ssl/{ssl}"}
+  - {id: api-8811201, command: [ssl, method, get], risk: read, path: "/servers/{server}/webapps/{webapp}/ssl/advanced"}
+  - {id: api-8811378, command: [ssl, method, set], risk: write, path: "/servers/{server}/webapps/{webapp}/ssl/advanced"}
+  - {id: api-8811386, command: [domain, ssl, install], risk: write, path: "/servers/{server}/webapps/{webapp}/domains/{domain}/ssl"}
+  - {id: api-8812824, command: [domain, ssl, update], risk: write, path: "/servers/{server}/webapps/{webapp}/domains/{domain}/ssl/{ssl}"}
+  - {id: api-8813591, command: [domain, ssl, redeploy], risk: write, path: "/servers/{server}/webapps/{webapp}/domains/{domain}/ssl/{ssl}"}
+  - {id: api-8813598, command: [domain, ssl, delete], risk: destructive, confirm: webapp, path: "/servers/{server}/webapps/{webapp}/domains/{domain}/ssl/{ssl}"}
+
+  # ---- WordPress: RunCloud Hub ----
+  - {id: api-8617121, command: [wordpress, hub, get], risk: read, path: "/servers/{server}/webapps/{webapp}/runcloudhub"}
+  - {id: api-8617119, command: [wordpress, hub, install], risk: write, path: "/servers/{server}/webapps/{webapp}/runcloudhub"}
+  - {id: api-8617122, command: [wordpress, hub, update], risk: write, path: "/servers/{server}/webapps/{webapp}/runcloudhub"}
+  - {id: api-8617120, command: [wordpress, hub, uninstall], risk: destructive, confirm: webapp, path: "/servers/{server}/webapps/{webapp}/runcloudhub"}
+  - {id: api-8617123, command: [wordpress, hub, magic-users], risk: read, path: "/servers/{server}/webapps/{webapp}/runcloudhub/magiclink"}
+  - {id: api-8617124, command: [wordpress, hub, magic-link], risk: destructive, confirm: webapp, path: "/servers/{server}/webapps/{webapp}/runcloudhub/magiclink", summary: "Create a magic login link (grants a WordPress admin session)"}
+
+  # ---- WordPress: RunCache ----
+  - {id: api-39538890, command: [wordpress, runcache, get], risk: read, path: "/servers/{server}/webapps/{webapp}/runcache"}
+  - {id: api-39538888, command: [wordpress, runcache, install], risk: write, path: "/servers/{server}/webapps/{webapp}/runcache"}
+  - {id: api-45208195, command: [wordpress, runcache, upgrade], risk: write, path: "/servers/{server}/webapps/{webapp}/runcache/upgrade"}
+  - {id: api-39538891, command: [wordpress, runcache, update], risk: write, path: "/servers/{server}/webapps/{webapp}/runcache"}
+  - {id: api-39538889, command: [wordpress, runcache, uninstall], risk: destructive, confirm: webapp, path: "/servers/{server}/webapps/{webapp}/runcache"}
+  - {id: api-39538892, command: [wordpress, runcache, magic-users], risk: read, path: "/servers/{server}/webapps/{webapp}/runcache/magiclink"}
+  - {id: api-39538893, command: [wordpress, runcache, magic-link], risk: destructive, confirm: webapp, path: "/servers/{server}/webapps/{webapp}/runcache/magiclink", summary: "Create a magic login link (grants a WordPress admin session)"}
+  - {id: api-39546181, command: [wordpress, runcache, rollback], risk: write, path: "/servers/{server}/webapps/{webapp}/runcache/rollback"}
+  - {id: api-39546197, command: [wordpress, runcache, purge], risk: write, path: "/servers/{server}/webapps/{webapp}/runcache/purge-all"}
+  - {id: api-39546206, command: [wordpress, runcache, preload], risk: write, path: "/servers/{server}/webapps/{webapp}/runcache/preload"}
+
+  # ---- WordPress: staging ----
+  - {id: api-8617126, command: [wordpress, staging, get], risk: read, path: "/servers/{server}/webapps/{webapp}/wordpress/staging"}
+  - {id: api-8617125, command: [wordpress, staging, create], risk: write, path: "/servers/{server}/webapps/{webapp}/wordpress/staging"}
+  - {id: api-8617127, command: [wordpress, staging, update], risk: write, path: "/servers/{server}/webapps/{webapp}/wordpress/staging"}
+  - {id: api-8617128, command: [wordpress, staging, pull], risk: destructive, confirm: webapp, path: "/servers/{server}/webapps/{webapp}/wordpress/staging/pull", summary: "Sync production to staging (overwrites staging)"}
+  - {id: api-8617129, command: [wordpress, staging, push], risk: destructive, confirm: webapp, path: "/servers/{server}/webapps/{webapp}/wordpress/staging/push", summary: "Sync staging to production (overwrites production)"}
+
+  # ---- WordPress: settings and config ----
+  - {id: api-8617130, command: [wordpress, settings, get], risk: read, path: "/servers/{server}/webapps/{webapp}/wordpress/general"}
+  - {id: api-8617131, command: [wordpress, settings, update], risk: write, path: "/servers/{server}/webapps/{webapp}/wordpress/general"}
+  - {id: api-34339610, command: [wordpress, config, get], risk: read, path: "/servers/{server}/webapps/{webapp}/wordpress/config"}
+  - {id: api-34340284, command: [wordpress, config, update], risk: write, path: "/servers/{server}/webapps/{webapp}/wordpress/config"}
+
+  # ---- WordPress: canvases ----
+  - {id: api-18582841, command: [wordpress, canvas, list], risk: read, path: "/settings/wordpress/canvas"}
+  - {id: api-18582842, command: [wordpress, canvas, create], risk: write, path: "/settings/wordpress/canvas"}
+  - {id: api-18582843, command: [wordpress, canvas, get], risk: read, path: "/settings/wordpress/canvas/{canvas}"}
+  - {id: api-18582844, command: [wordpress, canvas, update], risk: write, path: "/settings/wordpress/canvas/{canvas}"}
+  - {id: api-18582845, command: [wordpress, canvas, delete], risk: destructive, confirm: canvas, path: "/settings/wordpress/canvas/{canvas}"}
+
+  # ---- web application firewall ----
+  - {id: api-30160587, command: [waf, get], risk: read, path: "/servers/{server}/webapps/{webapp}/waf"}
+  - {id: api-30160598, command: [waf, create], risk: write, path: "/servers/{server}/webapps/{webapp}/waf"}
+  - {id: api-30160602, command: [waf, update], risk: write, path: "/servers/{server}/webapps/{webapp}/waf"}
+  - {id: api-30160660, command: [waf, rule, list], risk: read, path: "/servers/{server}/webapps/{webapp}/waf/rules"}
+  - {id: api-30160790, command: [waf, rule, create], risk: write, path: "/servers/{server}/webapps/{webapp}/waf/rules"}
+  - {id: api-30160806, command: [waf, rule, get], risk: read, path: "/servers/{server}/webapps/{webapp}/waf/rules/{rule}"}
+  - {id: api-30161071, command: [waf, rule, update], risk: write, path: "/servers/{server}/webapps/{webapp}/waf/rules/{rule}"}
+  - {id: api-30160916, command: [waf, rule, delete], risk: destructive, confirm: webapp, path: "/servers/{server}/webapps/{webapp}/waf/rules/{rule}"}
+  - {id: api-30160896, command: [waf, rule, sort], risk: write, path: "/servers/{server}/webapps/{webapp}/waf/rules/sort"}
+
+  # ---- backups ----
+  - {id: api-8617196, command: [backup, list], risk: read, path: "/backups"}
+  - {id: api-8617197, command: [backup, get], risk: read, path: "/backups/{backup}"}
+  - {id: api-8898879, command: [backup, create, incremental], risk: write, path: "/backups", fixed_body: {backupType: incremental, storage: runcloud}}
+  - {id: api-8898871, command: [backup, create, full-runcloud], risk: write, path: "/backups", fixed_body: {backupType: full, storage: runcloud}}
+  - {id: api-8897305, command: [backup, create, full-external], risk: write, path: "/backups", fixed_body: {backupType: full, storage: external}}
+  - {id: api-8617198, command: [backup, create, full-local], risk: write, path: "/backups", fixed_body: {backupType: full, storage: local}}
+  - {id: api-8617202, command: [backup, update], risk: write, path: "/backups/{backup}"}
+  - {id: api-8900231, command: [backup, run], risk: write, path: "/backups/{backup}/snapshots"}
+  - {id: api-8617203, command: [backup, delete], risk: destructive, confirm: backup, path: "/backups/{backup}"}
+  - {id: api-8617204, command: [backup, snapshot, list], risk: read, path: "/backups/{backup}/snapshots"}
+  - {id: api-8617205, command: [backup, snapshot, delete], risk: destructive, confirm: backup, path: "/backups/{backup}/snapshots/{snapshot}"}
+  - {id: api-8617206, command: [backup, snapshot, restore, current], risk: destructive, confirm: backup, path: "/backups/{backup}/snapshots/{snapshot}/restore", fixed_body: {restoreTarget: current}}
+  - {id: api-8617207, command: [backup, snapshot, restore, other], risk: destructive, confirm: backup, path: "/backups/{backup}/snapshots/{snapshot}/restore", fixed_body: {restoreTarget: other}}
+  - {id: api-8617208, command: [backup, snapshot, restore, new], risk: write, path: "/backups/{backup}/snapshots/{snapshot}/restore", fixed_body: {restoreTarget: new}}
+
+  # ---- atomic deployment ----
+  - {id: api-8617174, command: [atomic, list], risk: read, path: "/atomic"}
+  - {id: api-8617173, command: [atomic, create], risk: write, path: "/atomic"}
+  - {id: api-8617175, command: [atomic, get], risk: read, path: "/atomic/{project}"}
+  - {id: api-8617176, command: [atomic, update], risk: write, path: "/atomic/{project}"}
+  - {id: api-8617178, command: [atomic, delete], risk: destructive, confirm: atomic, path: "/atomic/{project}"}
+  - {id: api-8617177, command: [atomic, deploy], risk: destructive, confirm: atomic, path: "/atomic/{project}/forcedeploy"}
+  - {id: api-8617181, command: [atomic, logs], risk: read, path: "/atomic/{project}/logs", list: true}
+  - {id: api-8617179, command: [atomic, deployment, list], risk: read, path: "/atomic/{project}/deployments"}
+  - {id: api-8617180, command: [atomic, deployment, get], risk: read, path: "/atomic/{project}/deployments/{deployment}"}
+  - {id: api-8617182, command: [atomic, webapp, list], risk: read, path: "/atomic/{project}/webapps"}
+  - {id: api-8617183, command: [atomic, webapp, add], risk: write, path: "/atomic/{project}/webapps"}
+  - {id: api-8617184, command: [atomic, webapp, remove], risk: destructive, confirm: atomic, path: "/atomic/{project}/webapps/{entry}"}
+  - {id: api-8617185, command: [atomic, symlink, list], risk: read, path: "/atomic/{project}/symlinks"}
+  - {id: api-8617186, command: [atomic, symlink, add-config], risk: write, path: "/atomic/{project}/symlinks", fixed_body: {type: config}}
+  - {id: api-8876588, command: [atomic, symlink, add-directory], risk: write, path: "/atomic/{project}/symlinks", fixed_body: {type: directory}}
+  - {id: api-8876612, command: [atomic, symlink, update], risk: write, path: "/atomic/{project}/symlinks/{symlink}"}
+  - {id: api-8617189, command: [atomic, symlink, delete], risk: destructive, confirm: atomic, path: "/atomic/{project}/symlinks/{symlink}"}
+  - {id: api-8617190, command: [atomic, script, list], risk: read, path: "/atomic/{project}/scripts"}
+  - {id: api-8617191, command: [atomic, script, add], risk: destructive, confirm: atomic, path: "/atomic/{project}/scripts"}
+  - {id: api-8617194, command: [atomic, script, update], risk: destructive, confirm: atomic, path: "/atomic/{project}/scripts/{script}"}
+  - {id: api-8617195, command: [atomic, script, delete], risk: destructive, confirm: atomic, path: "/atomic/{project}/scripts/{script}"}
+
+  # ---- static data ----
+  - {id: api-19671033, command: [static, collations-mariadb], risk: read, path: "/static/databases/collations/mariadb"}
+  - {id: api-8617062, command: [static, collations-mysql], risk: read, path: "/static/databases/collations/mysql"}
+  - {id: api-8617063, command: [static, timezones], risk: read, path: "/static/timezones"}
+  - {id: api-8617064, command: [static, installers], risk: read, path: "/static/webapps/installers"}
+  - {id: api-8617065, command: [static, ssl-protocols], risk: read, path: "/static/ssl/protocols"}
+  - {id: api-8617066, command: [static, providers], risk: read, path: "/static/servers/providers"}
+
+  # ---- patch manager ----
+  - {id: api-39045189, command: [patch, list], risk: read, path: "/settings/patches"}
+  - {id: api-39045303, command: [patch, get], risk: read, path: "/settings/patches/{patch}", list: true}
+  - {id: api-39044762, command: [patch, apply], risk: destructive, confirm: "param:patch", path: "/settings/patches/{patch}/apply"}
+  - {id: api-39044763, command: [patch, status], risk: read, path: "/settings/patches/{patch}/servers/{server}/status"}

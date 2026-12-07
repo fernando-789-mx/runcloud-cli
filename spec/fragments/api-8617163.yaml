@@ -1,0 +1,50 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/supervisors/binaries:
+    get:
+      summary: List Available Binaries
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/Supervisor
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+              example:
+                - ''
+                - /RunCloud/Packages/php72rc/bin/php
+                - /RunCloud/Packages/php73rc/bin/php
+                - /RunCloud/Packages/php74rc/bin/php
+                - /RunCloud/Packages/php80rc/bin/php
+                - /RunCloud/Packages/php81rc/bin/php
+                - /RunCloud/Packages/php82rc/bin/php
+                - /RunCloud/Packages/php83rc/bin/php
+                - /usr/bin/node
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/Supervisor
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617163-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

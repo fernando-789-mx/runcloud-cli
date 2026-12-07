@@ -1,0 +1,239 @@
+api-8701587	3rd Party API Integrations / DNS Integrations / Cloudflare	Create Cloudflare API Integration
+api-8702002	3rd Party API Integrations / DNS Integrations / Cloudflare	Update Cloudflare API Integration
+api-8701728	3rd Party API Integrations / Server Integrations / UpCloud	Create UpCloud API Integration
+api-8702049	3rd Party API Integrations / Server Integrations / UpCloud	Update UpCloud API Integration
+api-8701614	3rd Party API Integrations / Server Integrations / Akamai/Linode	Create Akamai/Linode API Integration
+api-8702032	3rd Party API Integrations / Server Integrations / Akamai/Linode	Update Akamai/Linode API Integration
+api-8701726	3rd Party API Integrations / Server Integrations / Vultr	Create Vultr API Integration
+api-8702044	3rd Party API Integrations / Server Integrations / Vultr	Update API Integration (Vultr)
+api-8701873	3rd Party API Integrations / Server Integrations / Hetzner	Create Hetzner API Integration
+api-8702046	3rd Party API Integrations / Server Integrations / Hetzner	Update Hetzner API Integration
+api-8701692	3rd Party API Integrations / Server Integrations / Amazon Lightsail	Create Amazon Lightsail API Integration
+api-8702041	3rd Party API Integrations / Server Integrations / Amazon Lightsail	Update Amazon Lightsail API Integration
+api-9850909	3rd Party API Integrations / Server Integrations / DigitalOcean	Create DigitalOcean API Integration
+api-9850911	3rd Party API Integrations / Server Integrations / DigitalOcean	Update DigitalOcean API Integration
+api-8701777	3rd Party API Integrations / External Backup Storages / AWS S3	Create AWS S3 API Integration
+api-8702072	3rd Party API Integrations / External Backup Storages / AWS S3	Update AWS S3 API Integration
+api-8701756	3rd Party API Integrations / External Backup Storages / SFTP	Create SFTP API Integration
+api-8702064	3rd Party API Integrations / External Backup Storages / SFTP	Update SFTP API Integration
+api-8701796	3rd Party API Integrations / External Backup Storages / Wasabi	Create Wasabi API Integration
+api-8702074	3rd Party API Integrations / External Backup Storages / Wasabi	Update Wasabi API Integration
+api-8701809	3rd Party API Integrations / External Backup Storages / Upcloud Object Storage	Create UpCloud Object Storage API Integration
+api-8702081	3rd Party API Integrations / External Backup Storages / Upcloud Object Storage	Update UpCloud Object Storage API Integration
+api-8701819	3rd Party API Integrations / External Backup Storages / Akamai/Linode Object Storage	Create Akamai/Linode Object Storage API Integration
+api-8702132	3rd Party API Integrations / External Backup Storages / Akamai/Linode Object Storage	Update Akamai/Linode Object Storage API Integration
+api-8701850	3rd Party API Integrations / External Backup Storages / Vultr Object Storage	Create Vultr Object Storage API Integration
+api-8702133	3rd Party API Integrations / External Backup Storages / Vultr Object Storage	Update Vultr Object Storage API Integration
+api-8701853	3rd Party API Integrations / External Backup Storages / DigitalOcean Space	Create DigitalOcean Space API Integration
+api-8702222	3rd Party API Integrations / External Backup Storages / DigitalOcean Space	Update DigitalOcean Space API Integration
+api-8701818	3rd Party API Integrations / External Backup Storages / Backblaze B2	Create Backblaze B2 API Integration
+api-8702084	3rd Party API Integrations / External Backup Storages / Backblaze B2	Update Backblaze B2 API Integration
+api-8701855	3rd Party API Integrations / External Backup Storages / S3-Compatible Object Storage	Create S3-Compatible Object Storage API Integration
+api-8702223	3rd Party API Integrations / External Backup Storages / S3-Compatible Object Storage	Update S3-Compatible Object Storage API Integration
+api-8617068	3rd Party API Integrations	List 3rd Party API Integrations
+api-8617069	3rd Party API Integrations	3rd Party API Integration Object
+api-8617071	3rd Party API Integrations	Delete 3rd Party API Integration
+api-8617075	Servers / Manage	List Servers
+api-8617072	Servers / Manage	Create Server
+api-8617076	Servers / Manage	Server Object
+api-8617077	Servers / Manage	Installation Script
+api-8617078	Servers / Manage	Server Stats
+api-8617079	Servers / Manage	Hardware Info
+api-8617082	Servers / Manage	Update Server Name & Meta Data
+api-8617089	Servers / Manage	Assign Tags to Server
+api-9987987	Servers / Manage	Get Tags to Server
+api-8617091	Servers / Manage	Delete Server
+api-8840752	Servers / Health & Monitoring	Latest Health Data
+api-8840759	Servers / Health & Monitoring	Run Clean Disk
+api-8617136	Servers / Databases	List Databases
+api-8617132	Servers / Databases	Create Database
+api-8617134	Servers / Databases	Database Object
+api-8617135	Servers / Databases	Delete Database
+api-8617137	Servers / Database Users	List Database Users
+api-8617133	Servers / Database Users	Create Database User
+api-8617138	Servers / Database Users	Database User Object
+api-8617139	Servers / Database Users	Delete Database User
+api-8617140	Servers / Database Users	Attach Database Users To a Database
+api-8617141	Servers / Database Users	List Granted Database Users of a Database
+api-8617142	Servers / Database Users	Revoke Database Users From a Database
+api-9875699	Servers / Database Users	Update Database User Password
+api-8617144	Servers / System Users	List System Users
+api-8617143	Servers / System Users	Create System User
+api-8617145	Servers / System Users	System User Objects
+api-40367927	Servers / System Users	Update System User
+api-8617146	Servers / System Users	Change System User Password
+api-8617148	Servers / System Users	Delete System User
+api-8617147	Servers / Deployment Keys	Generate GIT Deployment Key For a System User
+api-8617171	Servers / Services	List Services
+api-8875029	Servers / Services	Trigger "systemctl" Command To Start/Stop/Restart/Reload Service
+api-8617156	Servers / Cron Job	List Cron Jobs
+api-8617155	Servers / Cron Job	Create Cron Job
+api-8617157	Servers / Cron Job	Get Cron Job Object
+api-8617158	Servers / Cron Job	Update Cron Job
+api-8617159	Servers / Cron Job	Toggle Cron Job (Enable/Disable)
+api-8617160	Servers / Cron Job	Force Run a Cron Job Manually
+api-8617161	Servers / Cron Job	Rebuild Cron Jobs Config In The Server
+api-8617162	Servers / Cron Job	Delete Cron Job
+api-8617164	Servers / Supervisor	Create Supervisor Job
+api-8617165	Servers / Supervisor	List Supervisor Jobs
+api-8617166	Servers / Supervisor	List Supervisor Jobs Status
+api-8617167	Servers / Supervisor	Rebuild Supervisor Jobs
+api-8617168	Servers / Supervisor	Reload Supervisor Jobs
+api-8617169	Servers / Supervisor	Get Supervisor Jobs Object
+api-8617170	Servers / Supervisor	Delete Supervisor Job
+api-8617163	Servers / Supervisor	List Available Binaries
+api-8617149	Servers / SSH Keys	List SSH Keys
+api-8617150	Servers / SSH Keys	Get SSH Key
+api-8617151	Servers / SSH Keys	Add SSH Key
+api-8617152	Servers / SSH Keys	Delete SSH Key
+api-8617153	Servers / SSH Session	List SSH Session
+api-8617083	Servers / SSH Config	SSH Configuration
+api-8617154	Servers / SSH Config	Update SSH Config
+api-8617084	Servers / SSH Config	Update SSH Config
+api-8617090	Servers / Activity Logs	Server Activity Logs
+api-8875187	Servers / Security - Firewall	List Firewall Rules
+api-8875135	Servers / Security - Firewall	Create Firewall Rule
+api-8875203	Servers / Security - Firewall	Firewall Rule Object
+api-8875210	Servers / Security - Firewall	Deploy Firewall Rules To Server
+api-8875238	Servers / Security - Firewall	Delete Firewall Rule
+api-8875530	Servers / Security - Fail2Ban	List Fail2Ban Blocked IP Addresses
+api-8875538	Servers / Security - Fail2Ban	Delete Fail2Ban Blocked IP Address
+api-8617080	Servers / Settings - PHP	List Available PHP Versions
+api-8617081	Servers / Settings - PHP	Change PHP-CLI Version
+api-8617085	Servers / Settings - Auto Security Update	Software Update
+api-8617086	Servers / Settings - Change IP Address	Change/Update Server IP Address
+api-8617087	Servers / Settings - Change IP Address	Get Change/Update Server IP Address Script
+api-8617088	Servers / Settings - Change IP Address	Cancel Change/Update Server IP Address
+api-40337653	Servers / Settings - Scheduled Maintenance	Get Scheduled Maintenance
+api-40337702	Servers / Settings - Scheduled Maintenance	Update Scheduled Maintenance Schedule
+api-40366210	Servers / Settings - Scheduled Maintenance	Delete Scheduled Maintenance Schedule
+api-8617092	Web Applications / Manage / Custom WebApp	Create Custom Web Application
+api-8617109	Web Applications / Manage / One Click Installer	Create WordPress Web Application
+api-8795693	Web Applications / Manage / One Click Installer	Create PHPMyAdmin Web Application
+api-8816438	Web Applications / Manage / Git Deployment	Cloning GIT Repository
+api-9010643	Web Applications / Manage / Git Deployment	GIT Object
+api-9011583	Web Applications / Manage / Git Deployment	Change GIT Branch
+api-9011604	Web Applications / Manage / Git Deployment	Customize GIT Deployment Script
+api-9013779	Web Applications / Manage / Git Deployment	Force Deployment Using Deployment Script
+api-9013819	Web Applications / Manage / Git Deployment	Remove GIT Repository
+api-9010337	Web Applications / Manage / PHP Script Installer	Install PHP Script
+api-9010486	Web Applications / Manage / PHP Script Installer	PHP Script Object
+api-9010517	Web Applications / Manage / PHP Script Installer	Remove PHP Script
+api-8774310	Web Applications / Manage / WebApp Alias	Create Alias Web Application
+api-8617093	Web Applications / Manage	List Web Applications
+api-8617094	Web Applications / Manage	Web Application Object
+api-8617095	Web Applications / Manage	Set as Default Web Application In The Server
+api-8617102	Web Applications / Manage	Delete Web Application
+api-8617112	Web Applications / Domain Name	List Domain Names
+api-8617111	Web Applications / Domain Name	Add Domain Name
+api-8617113	Web Applications / Domain Name	Domain Name Object
+api-8617114	Web Applications / Domain Name	Update Domain Name
+api-8617115	Web Applications / Domain Name	Get Domain Name DNS Setup Instruction
+api-8617116	Web Applications / Domain Name	Delete Domain Name
+api-8813615	Web Applications / SSL/TLS / SSL Basic (WebApp SSL)	SSL Basic – Install/Deploy WebApp SSL
+api-8813617	Web Applications / SSL/TLS / SSL Basic (WebApp SSL)	SSL Basic – WebApp SSL Object
+api-8813619	Web Applications / SSL/TLS / SSL Basic (WebApp SSL)	SSL Basic – Update WebApp SSL Config
+api-8813624	Web Applications / SSL/TLS / SSL Basic (WebApp SSL)	SSL Basic – Redeploy WebApp SSL (Let’s Encrypt only)
+api-8813635	Web Applications / SSL/TLS / SSL Basic (WebApp SSL)	SSL Basic – Delete WebApp SSL
+api-8811201	Web Applications / SSL/TLS / SSL Advanced (Domain SSL) For Business/Enterprise	Check SSL Method (Basic/Advanced) & AutoSSL Status
+api-8811378	Web Applications / SSL/TLS / SSL Advanced (Domain SSL) For Business/Enterprise	Update/Change SSL Method (Basic/Advanced) & AutoSSL Status
+api-8811386	Web Applications / SSL/TLS / SSL Advanced (Domain SSL) For Business/Enterprise	SSL Advanced – Install/Deploy Domain SSL
+api-8812781	Web Applications / SSL/TLS / SSL Advanced (Domain SSL) For Business/Enterprise	SSL Advanced – Domain SSL Object
+api-8812824	Web Applications / SSL/TLS / SSL Advanced (Domain SSL) For Business/Enterprise	SSL Advanced – Update Domain SSL Config
+api-8813591	Web Applications / SSL/TLS / SSL Advanced (Domain SSL) For Business/Enterprise	SSL Advanced – Redeploy Domain SSL (Let’s Encrypt only)
+api-8813598	Web Applications / SSL/TLS / SSL Advanced (Domain SSL) For Business/Enterprise	SSL Advanced – Delete Domain SSL
+api-8617104	Web Applications / Cloning	Clone Web Application
+api-8617103	Web Applications / Tools	Rebuild Web Application Server Config
+api-8617105	Web Applications / Tools	Fix WebApp System User Ownership Issue
+api-8617106	Web Applications / Tools	Change WebApp System User Ownership
+api-8617107	Web Applications / Tools	Set Site Authentication
+api-8617108	Web Applications / Tools	Remove Site Authentication
+api-8617119	Web Applications / WordPress - RunCloud Hub	Install RunCloudhub
+api-8617120	Web Applications / WordPress - RunCloud Hub	Uninstall RunCloudhub
+api-8617121	Web Applications / WordPress - RunCloud Hub	Get RunCloudhub
+api-8617122	Web Applications / WordPress - RunCloud Hub	Update RunCloudhub
+api-8617123	Web Applications / WordPress - RunCloud Hub	List RunCloudhub Magic Users
+api-8617124	Web Applications / WordPress - RunCloud Hub	Create Magic Link
+api-39538888	Web Applications / WordPress - Runcache	Install Runcache
+api-45208195	Web Applications / WordPress - Runcache	Install RunCache from RunCloud Hub
+api-39538889	Web Applications / WordPress - Runcache	Uninstall Runcache
+api-39538890	Web Applications / WordPress - Runcache	Get Runcache
+api-39538891	Web Applications / WordPress - Runcache	Update Runcache
+api-39538892	Web Applications / WordPress - Runcache	List Runcache Magic Users
+api-39538893	Web Applications / WordPress - Runcache	Create Magic Link
+api-39546181	Web Applications / WordPress - Runcache	Rollback Runcache
+api-39546197	Web Applications / WordPress - Runcache	Purge All Cache
+api-39546206	Web Applications / WordPress - Runcache	Preload Cache
+api-8617125	Web Applications / WordPress - Staging	Create WordPress Staging
+api-8617126	Web Applications / WordPress - Staging	Get WordPress Staging Object
+api-8617127	Web Applications / WordPress - Staging	Update WordPress Staging Settings
+api-8617128	Web Applications / WordPress - Staging	Sync WordPress Staging from Production to Staging
+api-8617129	Web Applications / WordPress - Staging	Sync WordPress Staging from Staging to Production
+api-8617130	Web Applications / WordPress - General Settings	Get WordPress Settings
+api-8617131	Web Applications / WordPress - General Settings	Update WordPress Settings
+api-34339610	Web Applications / WordPress - General Settings	Get WordPress Config
+api-34340284	Web Applications / WordPress - General Settings	Update WordPress Config
+api-8617101	Web Applications / Activity Logs	Web App Activity Log
+api-8617097	Web Applications / Settings	Web App Settings
+api-8617098	Web Applications / Settings	Change PHP Version
+api-8617099	Web Applications / Settings	Change Linked Database
+api-8617100	Web Applications / Settings	Update PHP-FPM, NGINX settings
+api-30160587	Web Applications / Web Application Firewall (WAF)	WAF Object
+api-30160598	Web Applications / Web Application Firewall (WAF)	Create WAF
+api-30160602	Web Applications / Web Application Firewall (WAF)	Update WAF
+api-30160660	Web Applications / Web Application Firewall (WAF)	Get Rules
+api-30160790	Web Applications / Web Application Firewall (WAF)	Create Rule
+api-30160806	Web Applications / Web Application Firewall (WAF)	Get Rule Object
+api-30161071	Web Applications / Web Application Firewall (WAF)	Update Rule
+api-30160916	Web Applications / Web Application Firewall (WAF)	Delete Rule
+api-30160896	Web Applications / Web Application Firewall (WAF)	Sort Rules
+api-8898879	Backup / Backup Instances	Create Incremental Backup To RunCloud Storage
+api-8898871	Backup / Backup Instances	Create Full Backup To RunCloud Storage
+api-8897305	Backup / Backup Instances	Create Full Backup To External Storage
+api-8617198	Backup / Backup Instances	Create Full Backup To Local Storage (Current Server)
+api-8617196	Backup / Backup Instances	List Backup Instances
+api-8617197	Backup / Backup Instances	Backup Instance Object
+api-8617202	Backup / Backup Instances	Edit Backup Instance
+api-8900231	Backup / Backup Instances	Run On Demand Backup
+api-8617203	Backup / Backup Instances	Delete Backup Instance
+api-8617204	Backup / Backup Snapshots	Get Backup Snapshots
+api-8617205	Backup / Backup Snapshots	Delete Backup Snapshot
+api-8617206	Backup / Restore Backup Snapshot	Restore Backup Snapshot To Current Webapp and/or Database
+api-8617207	Backup / Restore Backup Snapshot	Restore Backup Snapshot To Other Webapp and/or Database
+api-8617208	Backup / Restore Backup Snapshot	Restore Backup Snapshot To a New Webapp and/or Database
+api-8617173	Atomic Deployment / Atomic Projects	Create an atomic project
+api-8617174	Atomic Deployment / Atomic Projects	List all atomic projects
+api-8617175	Atomic Deployment / Atomic Projects	Get atomic project object
+api-8617176	Atomic Deployment / Atomic Projects	Update atomic project
+api-8617178	Atomic Deployment / Atomic Projects	Delete Project
+api-8617177	Atomic Deployment / Deployments	Force deploy atomic project
+api-8617179	Atomic Deployment / Deployments	List all deployments
+api-8617180	Atomic Deployment / Deployments	Get deployment detail
+api-8617182	Atomic Deployment / Web Applications	List web applications in atomic project
+api-8617183	Atomic Deployment / Web Applications	Add new web application to atomic project
+api-8617184	Atomic Deployment / Web Applications	Delete a web application in atomic project
+api-8617185	Atomic Deployment / Symlinks	List symlinks in atomic project
+api-8617186	Atomic Deployment / Symlinks	Add new symlink (config)
+api-8876588	Atomic Deployment / Symlinks	Add new symlink (directory)
+api-8876612	Atomic Deployment / Symlinks	Update symlink
+api-8617189	Atomic Deployment / Symlinks	Delete symlink
+api-8617190	Atomic Deployment / Deployment Scripts	List deployment scripts in atomic project
+api-8617191	Atomic Deployment / Deployment Scripts	Add new deployment script
+api-8617194	Atomic Deployment / Deployment Scripts	Update deployment script
+api-8617195	Atomic Deployment / Deployment Scripts	Delete deployment script
+api-8617181	Atomic Deployment / Activity Logs	Get Atomic Project logs
+api-19671033	Static Data	Database Collations for MariaDB
+api-8617062	Static Data	Database Collations for MySQL
+api-8617063	Static Data	Timezone
+api-8617064	Static Data	Available script installer
+api-8617065	Static Data	Available SSL Protocols
+api-8617066	Static Data	List Providers
+api-39045189	Settings / Patch Manager	List Active Patches
+api-39045303	Settings / Patch Manager	Get Patch Details with Eligible Servers
+api-39044762	Settings / Patch Manager	Apply Patch to Servers
+api-39044763	Settings / Patch Manager	Get Server Patch Status
+api-18582841	Settings	List Canvases
+api-18582842	Settings	Create canvas
+api-18582843	Settings	Get canvas
+api-18582844	Settings	Update canvas
+api-18582845	Settings	Delete canvas

@@ -1,0 +1,111 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/ssh/config:
+    patch:
+      summary: Update SSH Config
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/SSH Config
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                passwordlessLogin:
+                  type: boolean
+                  description: Enable to allow passwordless login
+                preventRootLogin:
+                  type: boolean
+                  description: Enable to prevent root login
+                useDns:
+                  type: boolean
+                  description: Enable to allow using DNS
+              required:
+                - passwordlessLogin
+                - preventRootLogin
+                - useDns
+              x-apidog-orders:
+                - passwordlessLogin
+                - preventRootLogin
+                - useDns
+            example:
+              passwordlessLogin: false
+              preventRootLogin: false
+              useDns: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: User ID
+                  server_id:
+                    type: integer
+                    description: Server ID
+                  passwordlessLogin:
+                    type: boolean
+                    description: Status of passwordless login
+                  useDns:
+                    type: boolean
+                    description: Status of useDns
+                  preventRootLogin:
+                    type: boolean
+                    description: Status of preventRootLogin
+                  created_at:
+                    type: string
+                    description: Time which SSH was created at
+                  updated_at:
+                    type: string
+                    description: TIme which SSH config was updated at
+                required:
+                  - id
+                  - server_id
+                  - passwordlessLogin
+                  - useDns
+                  - preventRootLogin
+                  - created_at
+                  - updated_at
+                x-apidog-orders:
+                  - id
+                  - server_id
+                  - passwordlessLogin
+                  - useDns
+                  - preventRootLogin
+                  - created_at
+                  - updated_at
+              example:
+                id: 17
+                server_id: 756
+                passwordlessLogin: true
+                useDns: true
+                preventRootLogin: true
+                created_at: '2024-07-16 06:33:41'
+                updated_at: '2024-07-18 06:17:47'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/SSH Config
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617154-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

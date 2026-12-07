@@ -1,0 +1,138 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/webapps/webappId/log:
+    get:
+      summary: Web App Activity Log
+      deprecated: false
+      description: ''
+      tags:
+        - Web Applications/Activity Logs
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        kind:
+                          type: string
+                          description: Type of alerts
+                        content:
+                          type: string
+                          description: Action that being performed
+                        created_at:
+                          type: string
+                          description: Timestamp when activity being logged
+                      required:
+                        - kind
+                        - content
+                        - created_at
+                      x-apidog-orders:
+                        - kind
+                        - content
+                        - created_at
+                  meta:
+                    type: object
+                    properties:
+                      pagination:
+                        type: object
+                        properties:
+                          total:
+                            type: integer
+                            description: total activity logged
+                          count:
+                            type: integer
+                            description: total count
+                          per_page:
+                            type: integer
+                            description: Count per page
+                          current_page:
+                            type: integer
+                            description: Shows page that currently at
+                          total_pages:
+                            type: integer
+                            description: shows total page of activity logs
+                          links:
+                            type: object
+                            properties: {}
+                            x-apidog-orders: []
+                        required:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                        x-apidog-orders:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                    required:
+                      - pagination
+                    x-apidog-orders:
+                      - pagination
+                required:
+                  - data
+                  - meta
+                x-apidog-orders:
+                  - data
+                  - meta
+              example:
+                data:
+                  - kind: Warning
+                    content: Web Application settings was modified
+                    created_at: '2024-07-17T02:43:28.000000Z'
+                  - kind: Warning
+                    content: Web Application settings was modified
+                    created_at: '2024-07-17T02:32:37.000000Z'
+                  - kind: Warning
+                    content: Changed PHP version from php81rc to php82rc
+                    created_at: '2024-07-17T02:32:36.000000Z'
+                  - kind: High Priority Info
+                    content: Web Application has been set as default
+                    created_at: '2024-07-17T02:10:22.000000Z'
+                  - kind: Info
+                    content: >-
+                      Added WordPress Web Application app-schimmel. Using
+                      database appSchimmel_1720508533 and database user
+                      appSchimmel_1720508533.
+                    created_at: '2024-07-09T07:02:21.000000Z'
+                meta:
+                  pagination:
+                    total: 5
+                    count: 5
+                    per_page: 15
+                    current_page: 1
+                    total_pages: 1
+                    links: {}
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Web Applications/Activity Logs
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617101-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

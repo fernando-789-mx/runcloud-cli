@@ -1,0 +1,131 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/databases/databaseId/grant:
+    get:
+      summary: List Granted Database Users of a Database
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/Database Users
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: Database user ID
+                        username:
+                          type: string
+                          description: Database user username
+                        created_at:
+                          type: string
+                          description: Date which the database user was created at
+                      required:
+                        - id
+                        - username
+                        - created_at
+                      x-apidog-orders:
+                        - id
+                        - username
+                        - created_at
+                    description: Data on database users that are assigned to the database
+                  meta:
+                    type: object
+                    properties:
+                      pagination:
+                        type: object
+                        properties:
+                          total:
+                            type: integer
+                            description: Total of database users assigned
+                          count:
+                            type: integer
+                            description: Total database users in a page
+                          per_page:
+                            type: integer
+                            description: Maximum database users in a page
+                          current_page:
+                            type: integer
+                            description: Current page
+                          total_pages:
+                            type: integer
+                            description: Total page of database users
+                          links:
+                            type: object
+                            properties: {}
+                            x-apidog-orders: []
+                        required:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                        x-apidog-orders:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                        description: Details on each page of database granted users
+                    required:
+                      - pagination
+                    x-apidog-orders:
+                      - pagination
+                required:
+                  - data
+                  - meta
+                x-apidog-orders:
+                  - data
+                  - meta
+              example:
+                data:
+                  - id: 483
+                    username: phoenix
+                    created_at: '2024-07-18 03:31:57'
+                  - id: 464
+                    username: appSchimmel_1720508533
+                    created_at: '2024-07-09 07:02:13'
+                  - id: 487
+                    username: appColeCdgiS7NqStaging_1721274084
+                    created_at: '2024-07-18 03:41:24'
+                meta:
+                  pagination:
+                    total: 3
+                    count: 3
+                    per_page: 15
+                    current_page: 1
+                    total_pages: 1
+                    links: {}
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/Database Users
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617141-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

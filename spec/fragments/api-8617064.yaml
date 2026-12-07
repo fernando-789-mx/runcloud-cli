@@ -1,0 +1,56 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /static/webapps/installers:
+    get:
+      summary: Available script installer
+      deprecated: false
+      description: >-
+        Request to get all the script installers that are currently available in
+        RunCloud
+      tags:
+        - Static Data
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                  description: Listing of all script installers in RunCloud
+              example:
+                - concrete5
+                - drupal
+                - grav
+                - gravadmin
+                - joomla
+                - myBB
+                - octobercms
+                - phpBB
+                - phpMyAdmin
+                - piwik
+                - prestaShop
+                - wordpress
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Static Data
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617064-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

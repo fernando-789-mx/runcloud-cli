@@ -1,0 +1,126 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /settings/externalapi/apiId:
+    patch:
+      summary: Update DigitalOcean API Integration
+      deprecated: false
+      description: ''
+      tags:
+        - 3rd Party API Integrations/Server Integrations/DigitalOcean
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                label:
+                  type: string
+                  description: Label for the API Integration
+                secret:
+                  type: string
+                  description: API Token
+              required:
+                - label
+                - secret
+              x-apidog-orders:
+                - label
+                - secret
+            example:
+              label: digitalocean Integration
+              secret: 1f67500d-407d-46b2-9a66-4d8179169dbb
+              service: digitalocean
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: External API's ID
+                  label:
+                    type: string
+                    description: Label for the API Key
+                  service:
+                    type: string
+                    description: digitalocean
+                  created_at:
+                    type: string
+                    description: Time that the API Key was created at
+                x-apidog-orders:
+                  - id
+                  - label
+                  - service
+                  - created_at
+                required:
+                  - id
+                  - label
+                  - service
+                  - created_at
+              example:
+                id: 555
+                label: DigitalOcean Integration
+                service: digitalocean
+                secret: 1f67500d-407d-46b2-9a66-4d8179169dbb
+                created_at: '2024-07-15 09:22:50'
+          headers: {}
+          x-apidog-name: Success
+        '422':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  label:
+                    type: string
+                  service:
+                    type: string
+                  secret:
+                    type: string
+                  created_at:
+                    type: string
+                required:
+                  - id
+                  - label
+                  - service
+                  - secret
+                  - created_at
+                x-apidog-orders:
+                  - id
+                  - label
+                  - service
+                  - secret
+                  - created_at
+              example:
+                id: '555'
+                label: Mark's Linode Key
+                service: linode
+                secret: 1f67500d-407d-46b2-9a66-4d8179169dbb
+                created_at: '2024-07-15 09:22:50'
+          headers: {}
+          x-apidog-name: Parameter Error
+      security:
+        - bearer: []
+      x-apidog-folder: 3rd Party API Integrations/Server Integrations/DigitalOcean
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-9850911-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

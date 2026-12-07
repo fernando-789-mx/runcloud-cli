@@ -1,0 +1,48 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/cronjobs/cronJobId/status:
+    patch:
+      summary: Toggle Cron Job (Enable/Disable)
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/Cron Job
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    description: Message on cron job toggling status
+                required:
+                  - message
+                x-apidog-orders:
+                  - message
+              example:
+                message: Successfully toggle cron job my first job.
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/Cron Job
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617159-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

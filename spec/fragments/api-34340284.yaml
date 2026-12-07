@@ -1,0 +1,77 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/webapps/webappId/wordpress/config:
+    patch:
+      summary: Update WordPress Config
+      deprecated: false
+      description: ''
+      tags:
+        - Web Applications/WordPress - General Settings
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                disableWpCron:
+                  type: boolean
+                  description: >-
+                    Enable (true) or disable (false) the server cron that
+                    replaces WP-Cron
+                wpDebug:
+                  type: boolean
+                  description: >-
+                    Enable (true) or disable (false) WordPress debug/development
+                    mode
+                wpCronInterval:
+                  type: integer
+                  description: >-
+                    Cron interval in minutes. Must be between 1 and 60. Only
+                    valid when disableWpCron is present and true.
+              x-apidog-orders:
+                - disableWpCron
+                - wpCronInterval
+                - wpDebug
+            example:
+              disableWpCron: true
+              wpCronInterval: 40
+              wpDebug: false
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    description: Success message
+                required:
+                  - message
+                x-apidog-orders:
+                  - message
+              example:
+                message: Changes will be updated shortly
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Web Applications/WordPress - General Settings
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-34340284-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

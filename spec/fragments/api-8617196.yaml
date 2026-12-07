@@ -1,0 +1,221 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /backups:
+    get:
+      summary: List Backup Instances
+      deprecated: false
+      description: ''
+      tags:
+        - Backup/Backup Instances
+      parameters:
+        - name: storage
+          in: query
+          description: >-
+            id of storage integration, or 'runcloud' for runcloud storage, or
+            'local' for local storage
+          required: false
+          schema:
+            type: string
+        - name: search
+          in: query
+          description: search by name
+          required: false
+          schema:
+            type: string
+        - name: server_id
+          in: query
+          description: id of server
+          required: false
+          schema:
+            type: string
+        - name: status
+          in: query
+          description: >-
+            status of backup, the options 'archived', 'disabled', 'paused',
+            'active', 'failed'
+          required: false
+          schema:
+            type: string
+        - name: sort_column
+          in: query
+          description: sort list by 'name', or 'size' or 'created_at'
+          required: false
+          schema:
+            type: string
+        - name: sort_direction
+          in: query
+          description: sort order, 'asc', or 'desc'
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties: {}
+            example: |-
+              {
+                  // all parameters are optional    
+                  // "search": "app"
+              }
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: Backup ID
+                        label:
+                          type: string
+                          description: Backup instance label
+                        items:
+                          type: object
+                          properties:
+                            webApplicationId:
+                              type: integer
+                              description: Web Application ID assigned to the backup
+                            databaseId:
+                              type: integer
+                              description: Database ID assigned to the backup
+                          x-apidog-orders:
+                            - webApplicationId
+                            - databaseId
+                        storage:
+                          type: string
+                          description: Type of storage
+                        type:
+                          type: string
+                          description: Type of backup
+                        frequency:
+                          type: string
+                          description: Backup frequency
+                        size:
+                          type: string
+                          description: Size of backup instance
+                        status:
+                          type: string
+                          description: Backup status
+                      required:
+                        - id
+                        - label
+                        - items
+                        - storage
+                        - type
+                        - frequency
+                        - size
+                        - status
+                      x-apidog-orders:
+                        - id
+                        - label
+                        - items
+                        - storage
+                        - type
+                        - frequency
+                        - size
+                        - status
+                      description: Backup details
+                  meta:
+                    type: object
+                    properties:
+                      pagination:
+                        type: object
+                        properties:
+                          total:
+                            type: integer
+                          count:
+                            type: integer
+                          per_page:
+                            type: integer
+                          current_page:
+                            type: integer
+                          total_pages:
+                            type: integer
+                          links:
+                            type: object
+                            properties: {}
+                            x-apidog-orders: []
+                        required:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                        x-apidog-orders:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                    required:
+                      - pagination
+                    x-apidog-orders:
+                      - pagination
+                required:
+                  - data
+                  - meta
+                x-apidog-orders:
+                  - data
+                  - meta
+              example:
+                data:
+                  - id: 283
+                    label: Test Full Backup Via API
+                    items:
+                      webApplicationId: 645
+                      databaseId: 479
+                    storage: runcloud
+                    type: full backup
+                    frequency: 1 day
+                    size: 70.3MB
+                    status: active
+                  - id: 286
+                    label: Test Local Backup Via API
+                    items:
+                      webApplicationId: 645
+                      databaseId: 479
+                    storage: local
+                    type: full backup
+                    frequency: 1 day
+                    size: 70.3MB
+                    status: active
+                meta:
+                  pagination:
+                    total: 2
+                    count: 2
+                    per_page: 20
+                    current_page: 1
+                    total_pages: 1
+                    links: {}
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Backup/Backup Instances
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617196-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

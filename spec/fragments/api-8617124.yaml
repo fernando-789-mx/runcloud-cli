@@ -1,0 +1,81 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/webapps/webappId/runcloudhub/magiclink:
+    post:
+      summary: Create Magic Link
+      deprecated: false
+      description: ''
+      tags:
+        - Web Applications/WordPress - RunCloud Hub
+      parameters:
+        - name: accept
+          in: header
+          description: ''
+          required: true
+          example: application/json
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          description: ''
+          required: true
+          example: application/json
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                blogId:
+                  type: integer
+                  description: Wordpress ID
+                userId:
+                  type: integer
+                  description: Wordpress user ID
+              required:
+                - blogId
+                - userId
+              x-apidog-orders:
+                - blogId
+                - userId
+            example:
+              blogId: 5
+              userId: 5
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  url:
+                    type: string
+                    description: Magic link to login to the Wordpress web app
+                required:
+                  - url
+                x-apidog-orders:
+                  - url
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Web Applications/WordPress - RunCloud Hub
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617124-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

@@ -1,0 +1,70 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/webapps/webappId/domains/domainId/dns:
+    get:
+      summary: Get Domain Name DNS Setup Instruction
+      deprecated: false
+      description: ''
+      tags:
+        - Web Applications/Domain Name
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    type:
+                      type: string
+                      description: Record type
+                    hostname:
+                      type: string
+                      description: Domain name
+                    content:
+                      type: string
+                  required:
+                    - type
+                    - hostname
+                    - content
+                  x-apidog-orders:
+                    - type
+                    - hostname
+                    - content
+              example:
+                - type: A
+                  hostname: schimmel.alirahman.site
+                  content: 139.162.123.253
+                - type: CNAME
+                  hostname: www.schimmel.alirahman.site
+                  content: schimmel.alirahman.site
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Web Applications/Domain Name
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617115-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

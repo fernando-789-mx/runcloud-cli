@@ -1,0 +1,231 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/webapps/webappId/domains:
+    get:
+      summary: List Domain Names
+      deprecated: false
+      description: ''
+      tags:
+        - Web Applications/Domain Name
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: Domain ID
+                        name:
+                          type: string
+                          description: Domain name
+                        type:
+                          type: string
+                          description: 'type of domain whether Alias/Redirection '
+                        www:
+                          type: integer
+                          description: Enable www version of the domain
+                        redirection:
+                          type: string
+                          description: 'Enable redirection '
+                        wildcard:
+                          type: integer
+                          description: Enable wildcard subdomain
+                        dns_integration:
+                          type: string
+                          description: 'Allow DNS Integration. E.g: Cloudflare'
+                        status:
+                          type: 'null'
+                          description: Domain status
+                        created_at:
+                          type: string
+                          description: Date which the domain is created at
+                      required:
+                        - id
+                        - name
+                        - type
+                        - www
+                        - redirection
+                        - wildcard
+                        - dns_integration
+                        - status
+                        - created_at
+                      x-apidog-orders:
+                        - 01J3F496A8DK6BQZZKEP0B3KA3
+                      x-apidog-refs:
+                        01J3F496A8DK6BQZZKEP0B3KA3:
+                          $ref: '#/components/schemas/Domain%20Name'
+                      x-apidog-ignore-properties:
+                        - id
+                        - name
+                        - type
+                        - www
+                        - redirection
+                        - wildcard
+                        - dns_integration
+                        - status
+                        - created_at
+                  meta:
+                    type: object
+                    properties:
+                      pagination:
+                        type: object
+                        properties:
+                          total:
+                            type: integer
+                          count:
+                            type: integer
+                          per_page:
+                            type: integer
+                          current_page:
+                            type: integer
+                          total_pages:
+                            type: integer
+                          links:
+                            type: object
+                            properties: {}
+                            x-apidog-orders: []
+                            x-apidog-ignore-properties: []
+                        required:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                        x-apidog-orders:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                        description: Details of each page
+                        x-apidog-ignore-properties: []
+                    required:
+                      - pagination
+                    x-apidog-orders:
+                      - pagination
+                    x-apidog-ignore-properties: []
+                required:
+                  - data
+                  - meta
+                x-apidog-orders:
+                  - data
+                  - meta
+                x-apidog-ignore-properties: []
+              example:
+                data:
+                  - id: 693
+                    name: schimmel.alirahman.site
+                    type: primary
+                    www: 0
+                    redirection: none
+                    wildcard: 0
+                    dns_integration: cloudflare
+                    status: null
+                    created_at: '2024-07-09 07:02:13'
+                  - id: 710
+                    name: yog.alirahman.site
+                    type: alias
+                    www: 0
+                    redirection: non-www
+                    wildcard: 0
+                    dns_integration: none
+                    status: null
+                    created_at: '2024-07-18 01:31:10'
+                meta:
+                  pagination:
+                    total: 2
+                    count: 2
+                    per_page: 20
+                    current_page: 1
+                    total_pages: 1
+                    links: {}
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Web Applications/Domain Name
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617112-run
+components:
+  schemas:
+    Domain Name:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Domain ID
+        name:
+          type: string
+          description: Domain name
+        type:
+          type: string
+          description: 'type of domain whether Alias/Redirection '
+        www:
+          type: integer
+          description: Enable www version of the domain
+        redirection:
+          type: string
+          description: 'Enable redirection '
+        wildcard:
+          type: integer
+          description: Enable wildcard subdomain
+        dns_integration:
+          type: string
+          description: 'Allow DNS Integration. E.g: Cloudflare'
+        status:
+          type: 'null'
+          description: Domain status
+        created_at:
+          type: string
+          description: Date which the domain is created at
+      required:
+        - id
+        - name
+        - type
+        - www
+        - redirection
+        - wildcard
+        - dns_integration
+        - status
+        - created_at
+      x-apidog-orders:
+        - id
+        - name
+        - type
+        - www
+        - redirection
+        - wildcard
+        - dns_integration
+        - status
+        - created_at
+      x-apidog-ignore-properties: []
+      x-apidog-folder: ''
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

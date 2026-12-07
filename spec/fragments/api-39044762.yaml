@@ -1,0 +1,153 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /settings/patches/{patch}/apply:
+    post:
+      summary: Apply Patch to Servers
+      deprecated: false
+      description: ''
+      tags:
+        - Settings/Patch Manager
+      parameters:
+        - name: patch
+          in: path
+          description: Patch ID
+          required: true
+          schema:
+            type: integer
+        - name: accept
+          in: header
+          description: ''
+          required: true
+          example: application/json
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                server_ids:
+                  type: array
+                  items:
+                    type: integer
+                  description: >-
+                    Array of server IDs (min 1). Must be online and match patch
+                    criteria.
+              required:
+                - server_ids
+              x-apidog-orders:
+                - server_ids
+            example:
+              server_ids:
+                - 123
+                - 456
+                - 789
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    description: Message for the user to run script
+                  run_uuid:
+                    type: string
+                  servers:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        server_id:
+                          type: integer
+                        status:
+                          type: string
+                      required:
+                        - server_id
+                        - status
+                      x-apidog-orders:
+                        - server_id
+                        - status
+                  script:
+                    type: string
+                    description: >-
+                      Script for the user to run in the server to install
+                      RunCloud Agent
+                required:
+                  - message
+                  - run_uuid
+                  - servers
+                  - script
+                x-apidog-orders:
+                  - message
+                  - run_uuid
+                  - servers
+                  - script
+              example:
+                message: Patch will be applied shortly.
+                run_uuid: 550e8400-e29b-41d4-a716-446655440000
+                servers:
+                  - server_id: 123
+                    status: pending
+                  - server_id: 456
+                    status: pending
+                  - server_id: 789
+                    status: pending
+          headers: {}
+          x-apidog-name: Success
+        '404':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                required:
+                  - message
+                x-apidog-orders:
+                  - message
+              example:
+                message: Patch not found.
+          headers: {}
+          x-apidog-name: Patch not found or not active
+        '422':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                required:
+                  - message
+                x-apidog-orders:
+                  - message
+              example:
+                message: One or more servers are not eligible for this patch.
+          headers: {}
+          x-apidog-name: Servers not eligible or already patched
+      security:
+        - bearer: []
+      x-apidog-folder: Settings/Patch Manager
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-39044762-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

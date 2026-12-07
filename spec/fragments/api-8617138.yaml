@@ -1,0 +1,60 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/databaseusers/databaseUserId:
+    get:
+      summary: Database User Object
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/Database Users
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: Database user ID
+                  username:
+                    type: string
+                    description: Database user username
+                  created_at:
+                    type: string
+                    description: Date which database user was created at
+                required:
+                  - id
+                  - username
+                  - created_at
+                x-apidog-orders:
+                  - id
+                  - username
+                  - created_at
+              example:
+                id: 483
+                username: phoenix
+                created_at: '2024-07-18 03:31:57'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/Database Users
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617138-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

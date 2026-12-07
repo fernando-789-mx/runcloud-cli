@@ -1,0 +1,96 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /atomic/atomicProjectId/symlinks:
+    post:
+      summary: Add new symlink (directory)
+      deprecated: false
+      description: ''
+      tags:
+        - Atomic Deployment/Symlinks
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                type:
+                  type: string
+                  description: type of symlink, either 'config' or 'directory'
+                linkFrom:
+                  type: string
+                  description: Link From (Relative to the configs directory)
+                linkTo:
+                  type: string
+                  description: Link To (Relative to the live directory)
+                secretKey:
+                  type: string
+                  description: >-
+                    Secret key to read the symlink file, only required when type
+                    is 'config'
+                content:
+                  type: string
+                  description: >-
+                    Content of the file config, only required when type is
+                    'config'
+                webApplications:
+                  type: array
+                  items:
+                    type: integer
+                  description: >-
+                    IDs of web application that use this symlink, only required
+                    when type is 'config'
+              required:
+                - type
+                - linkFrom
+                - linkTo
+              x-apidog-orders:
+                - type
+                - linkFrom
+                - linkTo
+                - secretKey
+                - content
+                - webApplications
+            example:
+              type: directory
+              linkFrom: app
+              linkTo: app
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                required:
+                  - message
+                x-apidog-orders:
+                  - message
+              example:
+                message: >-
+                  A new symlink has been successfully added. The config will be
+                  sync in a few moments
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Atomic Deployment/Symlinks
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8876588-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

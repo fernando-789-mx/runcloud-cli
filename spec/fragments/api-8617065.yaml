@@ -1,0 +1,56 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /static/ssl/protocols:
+    get:
+      summary: Available SSL Protocols
+      deprecated: false
+      description: ''
+      tags:
+        - Static Data
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                webServer:
+                  type: string
+              required:
+                - webServer
+              x-apidog-orders:
+                - webServer
+            example: |-
+              {
+                  "webServer": "nginx" // since V2, it only support nginx
+                }
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+                x-apidog-orders: []
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Static Data
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617065-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

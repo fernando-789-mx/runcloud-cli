@@ -1,0 +1,134 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/webapps/webappId/rebuild:
+    post:
+      summary: Rebuild Web Application Server Config
+      deprecated: false
+      description: ''
+      tags:
+        - Web Applications/Tools
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: web app ID
+                  server_user_id:
+                    type: integer
+                    description: ID of the web app owner
+                  name:
+                    type: string
+                    description: webapp name
+                  rootPath:
+                    type: string
+                    description: root path of the webapp
+                  publicPath:
+                    type: string
+                    description: public path of the webapp
+                  phpVersion:
+                    type: string
+                    description: PHP version of the web app
+                  stack:
+                    type: string
+                    description: webapp stack
+                  stackMode:
+                    type: string
+                    description: stack mode
+                  type:
+                    type: string
+                    description: webapp type
+                  defaultApp:
+                    type: boolean
+                    description: showing webapp is default webapp or not
+                  alias:
+                    type: integer
+                    description: webapp ID of this webapp alias to
+                    nullable: true
+                  pullKey1:
+                    type: string
+                    description: pullKey1 value
+                  pullKey2:
+                    type: string
+                    description: pullKey2 value
+                  created_at:
+                    type: string
+                    description: Date which the web app got created
+                required:
+                  - id
+                  - server_user_id
+                  - name
+                  - rootPath
+                  - publicPath
+                  - phpVersion
+                  - stack
+                  - stackMode
+                  - type
+                  - defaultApp
+                  - alias
+                  - pullKey1
+                  - pullKey2
+                  - created_at
+                x-apidog-orders:
+                  - id
+                  - server_user_id
+                  - name
+                  - rootPath
+                  - publicPath
+                  - phpVersion
+                  - stack
+                  - stackMode
+                  - type
+                  - defaultApp
+                  - alias
+                  - pullKey1
+                  - pullKey2
+                  - created_at
+                x-apidog-refs: {}
+              example:
+                id: 657
+                server_user_id: 1647
+                name: webappalias2
+                rootPath: /home/runcloud/webapps/app-schimmel
+                publicPath: /home/runcloud/webapps/app-schimmel
+                phpVersion: php80rc
+                stack: hybrid
+                stackMode: production
+                type: custom
+                defaultApp: false
+                alias: 646
+                pullKey1: pJopomQpRYEtE5i9EnoPot8W1721183122
+                pullKey2: OKwYifh4tJyVajZIMV3PmZCcTEl4joWN
+                created_at: '2024-07-17 02:25:22'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Web Applications/Tools
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617103-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

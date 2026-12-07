@@ -1,0 +1,82 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/health/latest:
+    get:
+      summary: Latest Health Data
+      deprecated: false
+      description: Request to get the Databases Collations
+      tags:
+        - Servers/Health & Monitoring
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  totalMemory:
+                    type: number
+                  availableMemory:
+                    type: number
+                  usedMemory:
+                    type: number
+                  totalDiskSpace:
+                    type: number
+                  availableDiskSpace:
+                    type: number
+                  usedDiskSpace:
+                    type: number
+                  loadAverage:
+                    type: number
+                  updated_at:
+                    type: string
+                required:
+                  - totalMemory
+                  - availableMemory
+                  - usedMemory
+                  - totalDiskSpace
+                  - availableDiskSpace
+                  - usedDiskSpace
+                  - loadAverage
+                  - updated_at
+                x-apidog-orders:
+                  - totalMemory
+                  - availableMemory
+                  - usedMemory
+                  - totalDiskSpace
+                  - availableDiskSpace
+                  - usedDiskSpace
+                  - loadAverage
+                  - updated_at
+              example:
+                totalMemory: 957.26563
+                availableMemory: 498.83203
+                usedMemory: 458.4336
+                totalDiskSpace: 41555.52154
+                availableDiskSpace: 33364.5824
+                usedDiskSpace: 8190.939140000002
+                loadAverage: 0.08
+                updated_at: 6 seconds ago
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/Health & Monitoring
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8840752-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

@@ -1,0 +1,94 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /backups/backupId/snapshots/backupSnapshotId/restore:
+    post:
+      summary: Restore Backup Snapshot To Other Webapp and/or Database
+      deprecated: false
+      description: ''
+      tags:
+        - Backup/Restore Backup Snapshot
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                restoreTarget:
+                  type: string
+                  description: >-
+                    Where to restore snapshot, can use one of 'current', 'new',
+                    or 'other'
+                webapp:
+                  type: string
+                  description: >-
+                    ID of Web Application where backup restored, required if
+                    restore target is 'new' or 'other'
+                database:
+                  type: string
+                  description: >-
+                    ID of Database where backup restored, required if restore
+                    target is 'new' or 'other'
+                clearFiles:
+                  type: boolean
+                  description: >-
+                    Clear any existing web application files & database before
+                    restoring?
+                serverId:
+                  type: integer
+                  description: >-
+                    ID of Server where backup restored, required if restore
+                    target is 'new' or 'other'
+              required:
+                - restoreTarget
+                - webapp
+                - database
+                - clearFiles
+              x-apidog-orders:
+                - restoreTarget
+                - clearFiles
+                - serverId
+                - webapp
+                - database
+            example:
+              restoreTarget: other
+              webapp: '74'
+              database: '62'
+              clearFiles: false
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                required:
+                  - message
+                x-apidog-orders:
+                  - message
+              example:
+                message: Backup restore process will begin shortly
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Backup/Restore Backup Snapshot
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617207-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

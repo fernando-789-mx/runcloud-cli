@@ -1,0 +1,113 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/webapps/webappId:
+    get:
+      summary: Web Application Object
+      deprecated: false
+      description: ''
+      tags:
+        - Web Applications/Manage
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  server_user_id:
+                    type: integer
+                  name:
+                    type: string
+                  rootPath:
+                    type: string
+                  publicPath:
+                    type: string
+                  phpVersion:
+                    type: string
+                  stack:
+                    type: string
+                  stackMode:
+                    type: string
+                  type:
+                    type: string
+                  defaultApp:
+                    type: boolean
+                  alias:
+                    type: 'null'
+                  pullKey1:
+                    type: string
+                  pullKey2:
+                    type: string
+                  created_at:
+                    type: string
+                required:
+                  - id
+                  - server_user_id
+                  - name
+                  - rootPath
+                  - publicPath
+                  - phpVersion
+                  - stack
+                  - stackMode
+                  - type
+                  - defaultApp
+                  - alias
+                  - pullKey1
+                  - pullKey2
+                  - created_at
+                x-apidog-orders:
+                  - id
+                  - server_user_id
+                  - name
+                  - rootPath
+                  - publicPath
+                  - phpVersion
+                  - stack
+                  - stackMode
+                  - type
+                  - defaultApp
+                  - alias
+                  - pullKey1
+                  - pullKey2
+                  - created_at
+                x-apidog-refs: {}
+              example:
+                id: 646
+                server_user_id: 1647
+                name: app-schimmel
+                rootPath: /home/runcloud/webapps/app-schimmel
+                publicPath: /home/runcloud/webapps/app-schimmel
+                phpVersion: php81rc
+                stack: hybrid
+                stackMode: production
+                type: wordpress
+                defaultApp: false
+                alias: null
+                pullKey1: rlNDkqV0UpEISUgM526HUEJJ1720508533
+                pullKey2: Zs3lqh0HymHDA6cs5uLHRZNVJPMVJTox
+                created_at: '2024-07-09 07:02:13'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Web Applications/Manage
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617094-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

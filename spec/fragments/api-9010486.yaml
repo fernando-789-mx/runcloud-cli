@@ -1,0 +1,110 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/{serverId}/webapps/{webAppId}/installer:
+    get:
+      summary: PHP Script Object
+      deprecated: false
+      description: ''
+      tags:
+        - Web Applications/Manage/PHP Script Installer
+      parameters:
+        - name: serverId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: webAppId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: Script installer ID
+                  name:
+                    type: string
+                    description: Name of script installer
+                  realName:
+                    type: string
+                    description: Real name of script installer
+                  created_at:
+                    type: string
+                    description: Time script installer was created at
+                x-apidog-orders:
+                  - 01J43A40QQA59XNRPGXYXM1T3H
+                required:
+                  - id
+                  - name
+                  - realName
+                  - created_at
+                x-apidog-refs:
+                  01J43A40QQA59XNRPGXYXM1T3H:
+                    $ref: '#/components/schemas/Script%20Installer%20details'
+                x-apidog-ignore-properties:
+                  - id
+                  - name
+                  - realName
+                  - created_at
+              example:
+                id: 79
+                name: phpMyAdmin
+                realName: phpMyAdmin
+                created_at: '2024-07-31 02:17:55'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Web Applications/Manage/PHP Script Installer
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-9010486-run
+components:
+  schemas:
+    Script Installer details:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Script installer ID
+        name:
+          type: string
+          description: Name of script installer
+        realName:
+          type: string
+          description: Real name of script installer
+        created_at:
+          type: string
+          description: Time script installer was created at
+      required:
+        - id
+        - name
+        - realName
+        - created_at
+      x-apidog-orders:
+        - id
+        - name
+        - realName
+        - created_at
+      x-apidog-ignore-properties: []
+      x-apidog-folder: ''
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

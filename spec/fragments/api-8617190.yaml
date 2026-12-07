@@ -1,0 +1,292 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /atomic/atomicProjectId/scripts:
+    get:
+      summary: List deployment scripts in atomic project
+      deprecated: false
+      description: ''
+      tags:
+        - Atomic Deployment/Deployment Scripts
+      parameters:
+        - name: accept
+          in: header
+          description: ''
+          required: true
+          example: application/json
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  CloneNewRelease:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: Deployment script ID
+                        atomic_project_id:
+                          type: integer
+                          description: Atomic project ID
+                        sequence:
+                          type: integer
+                        created_at:
+                          type: string
+                          description: Time which deployment script was created at
+                        updated_at:
+                          type: string
+                          description: Last time which deployment script got updated
+                        assignedWebApplicationIds:
+                          type: array
+                          items:
+                            type: integer
+                        name:
+                          type: string
+                          description: Name of deployment script
+                        scriptAction:
+                          type: string
+                          description: >-
+                            Which part this code will be run "clone",
+                            "composer-install", or "make-live"
+                        location:
+                          type: string
+                          description: >-
+                            When this script will be run "before" or "after"
+                            scriptAction value
+                        username:
+                          type: string
+                          description: System user username that will run this script
+                        script:
+                          type: string
+                          description: Content of the script
+                        webApplications:
+                          type: array
+                          items:
+                            type: integer
+                          description: IDs of web application that use this script
+                      x-apidog-orders:
+                        - id
+                        - atomic_project_id
+                        - sequence
+                        - created_at
+                        - updated_at
+                        - assignedWebApplicationIds
+                        - 01J3MENPXF12B3RXR21KG1RF5M
+                      x-apidog-refs:
+                        01J3MENPXF12B3RXR21KG1RF5M:
+                          $ref: '#/components/schemas/deployment%20script%20details'
+                      required:
+                        - name
+                        - scriptAction
+                        - location
+                        - username
+                        - script
+                        - webApplications
+                      x-apidog-ignore-properties:
+                        - name
+                        - scriptAction
+                        - location
+                        - username
+                        - script
+                        - webApplications
+                  ComposerInstall:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        atomic_project_id:
+                          type: integer
+                        sequence:
+                          type: integer
+                        name:
+                          type: string
+                        scriptAction:
+                          type: string
+                        location:
+                          type: string
+                        username:
+                          type: string
+                        script:
+                          type: string
+                        created_at:
+                          type: string
+                        updated_at:
+                          type: string
+                        assignedWebApplicationIds:
+                          type: array
+                          items:
+                            type: integer
+                      x-apidog-orders:
+                        - id
+                        - atomic_project_id
+                        - sequence
+                        - name
+                        - scriptAction
+                        - location
+                        - username
+                        - script
+                        - created_at
+                        - updated_at
+                        - assignedWebApplicationIds
+                      x-apidog-ignore-properties: []
+                  ActivateLatestRelease:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        atomic_project_id:
+                          type: integer
+                        sequence:
+                          type: integer
+                        name:
+                          type: string
+                        scriptAction:
+                          type: string
+                        location:
+                          type: string
+                        username:
+                          type: string
+                        script:
+                          type: string
+                        created_at:
+                          type: string
+                        updated_at:
+                          type: string
+                        assignedWebApplicationIds:
+                          type: array
+                          items:
+                            type: integer
+                      x-apidog-orders:
+                        - id
+                        - atomic_project_id
+                        - sequence
+                        - name
+                        - scriptAction
+                        - location
+                        - username
+                        - script
+                        - created_at
+                        - updated_at
+                        - assignedWebApplicationIds
+                      x-apidog-ignore-properties: []
+                required:
+                  - CloneNewRelease
+                  - ComposerInstall
+                  - ActivateLatestRelease
+                x-apidog-orders:
+                  - CloneNewRelease
+                  - ComposerInstall
+                  - ActivateLatestRelease
+                x-apidog-ignore-properties: []
+              example:
+                CloneNewRelease:
+                  - id: 7
+                    atomic_project_id: 24
+                    sequence: 1
+                    name: first decom
+                    scriptAction: clone
+                    location: after
+                    username: runcloud
+                    script: echo 'test'
+                    created_at: '2024-07-22 05:50:01'
+                    updated_at: '2024-07-22 05:50:01'
+                    assignedWebApplicationIds:
+                      - 683
+                ComposerInstall:
+                  - id: 6
+                    atomic_project_id: 24
+                    sequence: 1
+                    name: first depcom
+                    scriptAction: composer-install
+                    location: before
+                    username: runcloud
+                    script: echo 'test'
+                    created_at: '2024-07-22 05:48:53'
+                    updated_at: '2024-07-22 05:48:53'
+                    assignedWebApplicationIds:
+                      - 683
+                ActivateLatestRelease:
+                  - id: 8
+                    atomic_project_id: 24
+                    sequence: 1
+                    name: annar depcom
+                    scriptAction: make-live
+                    location: after
+                    username: runcloud
+                    script: echo 'test'
+                    created_at: '2024-07-22 06:04:37'
+                    updated_at: '2024-07-22 06:04:37'
+                    assignedWebApplicationIds:
+                      - 683
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Atomic Deployment/Deployment Scripts
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617190-run
+components:
+  schemas:
+    deployment script details:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Name of deployment script
+        scriptAction:
+          type: string
+          description: >-
+            Which part this code will be run "clone", "composer-install", or
+            "make-live"
+        location:
+          type: string
+          description: When this script will be run "before" or "after" scriptAction value
+        username:
+          type: string
+          description: System user username that will run this script
+        script:
+          type: string
+          description: Content of the script
+        webApplications:
+          type: array
+          items:
+            type: integer
+          description: IDs of web application that use this script
+      required:
+        - name
+        - scriptAction
+        - location
+        - username
+        - script
+        - webApplications
+      x-apidog-orders:
+        - name
+        - scriptAction
+        - location
+        - username
+        - script
+        - webApplications
+      x-apidog-ignore-properties: []
+      x-apidog-folder: ''
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

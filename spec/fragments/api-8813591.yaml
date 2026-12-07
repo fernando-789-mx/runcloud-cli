@@ -1,0 +1,43 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/webapps/webappId/domains/domainId/ssl/sslId:
+    put:
+      summary: SSL Advanced – Redeploy Domain SSL (Let’s Encrypt only)
+      deprecated: false
+      description: ''
+      tags:
+        - >-
+          Web Applications/SSL/TLS/SSL Advanced (Domain SSL) For
+          Business/Enterprise
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: >-
+        Web Applications/SSL/TLS/SSL Advanced (Domain SSL) For
+        Business/Enterprise
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8813591-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

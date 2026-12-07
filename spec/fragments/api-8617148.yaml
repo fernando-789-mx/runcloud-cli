@@ -1,0 +1,120 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/users/systemUserId:
+    delete:
+      summary: Delete System User
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/System Users
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: System user ID
+                  username:
+                    type: string
+                    description: Username for system user
+                  sudoers:
+                    type: boolean
+                  deploymentKey:
+                    type: string
+                    description: Deployment Key
+                  deleteable:
+                    type: boolean
+                    description: Whether system user is able to be deleted or not
+                  created_at:
+                    type: string
+                    description: Time which the system user was created at
+                x-apidog-orders:
+                  - 01J3HRNCF1TEJVCVZYD3ZJVZ7H
+                required:
+                  - id
+                  - username
+                  - sudoers
+                  - deploymentKey
+                  - deleteable
+                  - created_at
+                x-apidog-refs:
+                  01J3HRNCF1TEJVCVZYD3ZJVZ7H:
+                    $ref: '#/components/schemas/System%20User%20Details'
+                x-apidog-ignore-properties:
+                  - id
+                  - username
+                  - sudoers
+                  - deploymentKey
+                  - deleteable
+                  - created_at
+              example:
+                id: 1690
+                username: realuser
+                deploymentKey: >-
+                  ssh-rsa
+                  AAAAB3NzaC1yc2EAAAADAQABAAABAQDJFxA7BYsRwnDLiU+RhWWZNIaXnmLF22pNzTKsdd+2lhrXI4mQushb+CjfX341eqXS6Br7MCVuTcOYLNd0TZ8dLTKPvBFhwsPZ4RtsmcRU3jqhW+x5ZXlhPDqD07OxNgrL+H9W93YAj/6eqCemJ05hVLgMz6dJG077tkOJQTkC1ZvKGWqHPX/IgXphvDSz6WEGPaXToztnWJxEDl3mZc8NI0hfU2CLL/vXcCBaIeQqEEHMkjlLWaiJ0e8Bu/w7Za9AbkGy/+9d9DGM/ChcgPT9btTJZG7+sFMbTYFExHpeyQ/4kn2gGpMSJ/sjsiE0AfQrwdRTo+zltIuCmL2bbKmp
+                  GIT Deployment Key for user realuser.
+                deleteable: true
+                created_at: '2024-07-24 06:40:23'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/System Users
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617148-run
+components:
+  schemas:
+    System User Details:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: System user ID
+        username:
+          type: string
+          description: Username for system user
+        sudoers:
+          type: boolean
+        deploymentKey:
+          type: string
+          description: Deployment Key
+        deleteable:
+          type: boolean
+          description: Whether system user is able to be deleted or not
+        created_at:
+          type: string
+          description: Time which the system user was created at
+      required:
+        - id
+        - username
+        - sudoers
+        - deploymentKey
+        - deleteable
+        - created_at
+      x-apidog-orders:
+        - id
+        - username
+        - sudoers
+        - deploymentKey
+        - deleteable
+        - created_at
+      x-apidog-ignore-properties: []
+      x-apidog-folder: ''
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

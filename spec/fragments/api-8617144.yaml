@@ -1,0 +1,198 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/users:
+    get:
+      summary: List System Users
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/System Users
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: System user ID
+                        username:
+                          type: string
+                          description: Username for system user
+                        sudoers:
+                          type: boolean
+                        deploymentKey:
+                          type: string
+                          description: Deployment Key
+                        deleteable:
+                          type: boolean
+                          description: Whether system user is able to be deleted or not
+                        created_at:
+                          type: string
+                          description: Time which the system user was created at
+                      x-apidog-orders:
+                        - 01J3HR3JT0NR3H4B1X6V6Z25YP
+                      required:
+                        - id
+                        - username
+                        - sudoers
+                        - deploymentKey
+                        - deleteable
+                        - created_at
+                      x-apidog-refs:
+                        01J3HR3JT0NR3H4B1X6V6Z25YP:
+                          $ref: '#/components/schemas/System%20User%20Details'
+                      x-apidog-ignore-properties:
+                        - id
+                        - username
+                        - sudoers
+                        - deploymentKey
+                        - deleteable
+                        - created_at
+                  meta:
+                    type: object
+                    properties:
+                      pagination:
+                        type: object
+                        properties:
+                          total:
+                            type: integer
+                            description: 'Total number of system user '
+                          count:
+                            type: integer
+                            description: Total number of system user in a page
+                          per_page:
+                            type: integer
+                            description: Maximum number of system user in a page
+                          current_page:
+                            type: integer
+                            description: Current Page in system user listing
+                          total_pages:
+                            type: integer
+                            description: Total page in system user listing
+                          links:
+                            type: object
+                            properties: {}
+                            x-apidog-orders: []
+                            x-apidog-ignore-properties: []
+                        required:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                        x-apidog-orders:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                        description: Pagination data for system user
+                        x-apidog-ignore-properties: []
+                    required:
+                      - pagination
+                    x-apidog-orders:
+                      - pagination
+                    x-apidog-ignore-properties: []
+                required:
+                  - data
+                  - meta
+                x-apidog-orders:
+                  - data
+                  - meta
+                x-apidog-ignore-properties: []
+              example:
+                data:
+                  - id: 1645
+                    username: runcloud
+                    deploymentKey: >-
+                      ssh-rsa
+                      AAAAB3NzaC1yc2EAAAADAQABAAABAQDOXDS1WujnwZUjRaDCeLWZW9M56dYzQdC/OQDxjgNvmUyCTsAs5rzb39fvkorvruoOOXGxnQY7wJATYcyE4fvpuW/S9/h6LpsKSl1Bk86NSyxAARGgIqGHhBZcypgOXlPelQE2aqeKB1lUN32JTLTx2LiE1//FdZ8Ne8a5am0XEBZe1F+XnHPrBTCWvDSDryLNRv0tmePasjr0nTog/CJqX5Dnjke6MM84Cn1zO/U2L7fQ+0LdaIWdkQdApALwBj2csPtivMT5kMVQp7L2++wAiNLi0MIkaT/sbeYwynImRLtqMO2UNwoE02dXWhy22rfA8rzXhjYiO6BjF5fdIiLj
+                      GIT Deployment Key for user runcloud.
+                    deleteable: false
+                    created_at: '2024-07-09 06:41:52'
+                  - id: 1644
+                    username: root
+                    deploymentKey: null
+                    deleteable: false
+                    created_at: '2024-07-09 06:41:52'
+                  - id: 1690
+                    username: realuser
+                    deploymentKey: null
+                    deleteable: true
+                    created_at: '2024-07-24 06:40:23'
+                meta:
+                  pagination:
+                    total: 3
+                    count: 3
+                    per_page: 15
+                    current_page: 1
+                    total_pages: 1
+                    links: {}
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/System Users
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617144-run
+components:
+  schemas:
+    System User Details:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: System user ID
+        username:
+          type: string
+          description: Username for system user
+        sudoers:
+          type: boolean
+        deploymentKey:
+          type: string
+          description: Deployment Key
+        deleteable:
+          type: boolean
+          description: Whether system user is able to be deleted or not
+        created_at:
+          type: string
+          description: Time which the system user was created at
+      required:
+        - id
+        - username
+        - sudoers
+        - deploymentKey
+        - deleteable
+        - created_at
+      x-apidog-orders:
+        - id
+        - username
+        - sudoers
+        - deploymentKey
+        - deleteable
+        - created_at
+      x-apidog-ignore-properties: []
+      x-apidog-folder: ''
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

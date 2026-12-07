@@ -1,0 +1,234 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /atomic/atomicProjectId:
+    get:
+      summary: Get atomic project object
+      deprecated: false
+      description: ''
+      tags:
+        - Atomic Deployment/Atomic Projects
+      parameters:
+        - name: accept
+          in: header
+          description: ''
+          required: true
+          example: application/json
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: Atomic Deployment project iD
+                  name:
+                    type: string
+                    description: Name of project
+                  active:
+                    type: boolean
+                    description: Status of project
+                  provider:
+                    type: string
+                    description: Git project provider
+                  repository:
+                    type: string
+                    description: Git project's repository
+                  branch:
+                    type: string
+                    description: Branch used for the project
+                  autoDeploy:
+                    type: boolean
+                    description: Status of auto deploy
+                  composerInstall:
+                    type: boolean
+                    description: Status of composer install
+                  composerInstallDev:
+                    type: boolean
+                    description: Status of composer install dev
+                  totalCompleted:
+                    type: integer
+                  totalFailed:
+                    type: integer
+                  completedNotification:
+                    type: boolean
+                    description: True or false for completion notification
+                  failedNotification:
+                    type: boolean
+                    description: True or false for failure notification
+                  pullKey1:
+                    type: string
+                  pullKey2:
+                    type: string
+                  repositoryData:
+                    type: object
+                    properties:
+                      url:
+                        type: string
+                        description: URL to the repository
+                      repo:
+                        type: string
+                        description: Repository itself
+                    required:
+                      - url
+                      - repo
+                    x-apidog-orders:
+                      - url
+                      - repo
+                    description: Info on repository
+                    x-apidog-ignore-properties: []
+                  latestDeployment:
+                    type: 'null'
+                    description: Latest deployment
+                x-apidog-orders:
+                  - 01J3MBR1QGG3P1C257ZDD6RAA8
+                x-apidog-refs:
+                  01J3MBR1QGG3P1C257ZDD6RAA8:
+                    $ref: '#/components/schemas/Atomic%20deployment%20details'
+                x-apidog-ignore-properties:
+                  - id
+                  - name
+                  - active
+                  - provider
+                  - repository
+                  - branch
+                  - autoDeploy
+                  - composerInstall
+                  - composerInstallDev
+                  - totalCompleted
+                  - totalFailed
+                  - completedNotification
+                  - failedNotification
+                  - pullKey1
+                  - pullKey2
+                  - repositoryData
+                  - latestDeployment
+              example:
+                id: 24
+                name: ali api atomic
+                active: true
+                provider: github
+                repository: alirhmn/laravel-woi
+                branch: master
+                autoDeploy: true
+                composerInstall: true
+                composerInstallDev: false
+                totalCompleted: 0
+                totalFailed: 0
+                completedNotification: false
+                failedNotification: false
+                pullKey1: QbQMkGwgeEta3D6x94pWcrN41721373808
+                pullKey2: beidhu1ZmTTp9stvY43ayZ9K2LvytsvF
+                repositoryData:
+                  url: https://github.com/alirhmn/laravel-woi
+                  repo: git@github.com:alirhmn/laravel-woi.git
+                latestDeployment: null
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Atomic Deployment/Atomic Projects
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617175-run
+components:
+  schemas:
+    Atomic deployment details:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Atomic Deployment project iD
+        name:
+          type: string
+          description: Name of project
+        active:
+          type: boolean
+          description: Status of project
+        provider:
+          type: string
+          description: Git project provider
+        repository:
+          type: string
+          description: Git project's repository
+        branch:
+          type: string
+          description: Branch used for the project
+        autoDeploy:
+          type: boolean
+          description: Status of auto deploy
+        composerInstall:
+          type: boolean
+          description: Status of composer install
+        composerInstallDev:
+          type: boolean
+          description: Status of composer install dev
+        totalCompleted:
+          type: integer
+        totalFailed:
+          type: integer
+        completedNotification:
+          type: boolean
+          description: True or false for completion notification
+        failedNotification:
+          type: boolean
+          description: True or false for failure notification
+        pullKey1:
+          type: string
+        pullKey2:
+          type: string
+        repositoryData:
+          type: object
+          properties:
+            url:
+              type: string
+              description: URL to the repository
+            repo:
+              type: string
+              description: Repository itself
+          required:
+            - url
+            - repo
+          x-apidog-orders:
+            - url
+            - repo
+          description: Info on repository
+          x-apidog-ignore-properties: []
+        latestDeployment:
+          type: 'null'
+          description: Latest deployment
+      x-apidog-orders:
+        - id
+        - name
+        - active
+        - provider
+        - repository
+        - branch
+        - autoDeploy
+        - composerInstall
+        - composerInstallDev
+        - totalCompleted
+        - totalFailed
+        - completedNotification
+        - failedNotification
+        - pullKey1
+        - pullKey2
+        - repositoryData
+        - latestDeployment
+      x-apidog-ignore-properties: []
+      x-apidog-folder: ''
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

@@ -1,0 +1,294 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /settings/patches/{patch}:
+    get:
+      summary: Get Patch Details with Eligible Servers
+      deprecated: false
+      description: ''
+      tags:
+        - Settings/Patch Manager
+      parameters:
+        - name: patch
+          in: path
+          description: Patch ID
+          required: true
+          schema:
+            type: integer
+        - name: page
+          in: query
+          description: Page number for server pagination
+          required: false
+          schema:
+            type: integer
+        - name: per_page
+          in: query
+          description: Servers per page (max 100)
+          required: false
+          schema:
+            type: integer
+        - name: search
+          in: query
+          description: Filter by server name or IP address
+          required: false
+          schema:
+            type: integer
+        - name: accept
+          in: header
+          description: ''
+          required: true
+          example: application/json
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+            examples: {}
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  patch:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                      label:
+                        type: string
+                      description:
+                        type: string
+                      requires_reboot:
+                        type: boolean
+                      released_at:
+                        type: string
+                      server_criteria:
+                        type: object
+                        properties:
+                          os_versions:
+                            type: array
+                            items:
+                              type: string
+                          web_server:
+                            type: array
+                            items:
+                              type: string
+                          architecture:
+                            type: array
+                            items:
+                              type: string
+                          installation_type:
+                            type: array
+                            items:
+                              type: string
+                          database_type:
+                            type: array
+                            items:
+                              type: string
+                        required:
+                          - os_versions
+                          - web_server
+                          - architecture
+                          - installation_type
+                          - database_type
+                        x-apidog-orders:
+                          - os_versions
+                          - web_server
+                          - architecture
+                          - installation_type
+                          - database_type
+                    required:
+                      - id
+                      - label
+                      - description
+                      - requires_reboot
+                      - released_at
+                      - server_criteria
+                    x-apidog-orders:
+                      - id
+                      - label
+                      - description
+                      - requires_reboot
+                      - released_at
+                      - server_criteria
+                  servers:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        ip_address:
+                          type: string
+                        online:
+                          type: boolean
+                        patch_status:
+                          type: string
+                        error_message:
+                          type: 'null'
+                        started_at:
+                          type: 'null'
+                        completed_at:
+                          type: 'null'
+                      x-apidog-orders:
+                        - id
+                        - name
+                        - ip_address
+                        - online
+                        - patch_status
+                        - error_message
+                        - started_at
+                        - completed_at
+                  meta:
+                    type: object
+                    properties:
+                      pagination:
+                        type: object
+                        properties:
+                          total:
+                            type: integer
+                          count:
+                            type: integer
+                          per_page:
+                            type: integer
+                          current_page:
+                            type: integer
+                          total_pages:
+                            type: integer
+                          links:
+                            type: array
+                            items:
+                              type: string
+                        required:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                        x-apidog-orders:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                    required:
+                      - pagination
+                    x-apidog-orders:
+                      - pagination
+                  summary:
+                    type: object
+                    properties:
+                      total:
+                        type: integer
+                      not_applied:
+                        type: integer
+                      pending:
+                        type: integer
+                      completed:
+                        type: integer
+                      failed:
+                        type: integer
+                    required:
+                      - total
+                      - not_applied
+                      - pending
+                      - completed
+                      - failed
+                    x-apidog-orders:
+                      - total
+                      - not_applied
+                      - pending
+                      - completed
+                      - failed
+                  message:
+                    type: string
+                    description: Message to the user to install script in the server
+                  script:
+                    type: string
+                    description: Script to install RunCloud Agent in the server
+                required:
+                  - patch
+                  - servers
+                  - meta
+                  - summary
+                  - message
+                  - script
+                x-apidog-orders:
+                  - patch
+                  - servers
+                  - meta
+                  - summary
+                  - message
+                  - script
+              example:
+                patch:
+                  id: 1
+                  label: 'Security Patch #1'
+                  description: Fixes CVE-2024-1234
+                  requires_reboot: true
+                  released_at: '2026-06-11T10:00:00.000000Z'
+                  server_criteria:
+                    os_versions:
+                      - Ubuntu 22.04 (Jammy)
+                      - Ubuntu 24.04 (Noble)
+                    web_server:
+                      - NGINX
+                    architecture:
+                      - x86_64
+                    installation_type:
+                      - Native
+                    database_type:
+                      - MySQL
+                servers:
+                  - id: 123
+                    name: my-server
+                    ip_address: 1.2.3.4
+                    online: true
+                    patch_status: not_applied
+                    error_message: null
+                    started_at: null
+                    completed_at: null
+                meta:
+                  pagination:
+                    total: 25
+                    count: 10
+                    per_page: 10
+                    current_page: 1
+                    total_pages: 3
+                    links: []
+                summary:
+                  total: 25
+                  not_applied: 20
+                  pending: 2
+                  completed: 2
+                  failed: 1
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Settings/Patch Manager
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-39045303-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

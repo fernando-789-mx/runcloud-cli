@@ -1,0 +1,98 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /settings/patches/{patch}/servers/{server}/status:
+    get:
+      summary: Get Server Patch Status
+      deprecated: false
+      description: ''
+      tags:
+        - Settings/Patch Manager
+      parameters:
+        - name: patch
+          in: path
+          description: Patch ID
+          required: true
+          schema:
+            type: string
+        - name: server
+          in: path
+          description: Server ID (must belong to user & be online)
+          required: true
+          schema:
+            type: string
+        - name: accept
+          in: header
+          description: ''
+          required: true
+          example: application/json
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+            examples: {}
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  error_message:
+                    type: 'null'
+                  started_at:
+                    type: string
+                  completed_at:
+                    type: string
+                  message:
+                    type: string
+                    description: Message to the user to install script in the server
+                  script:
+                    type: string
+                    description: Script to install RunCloud Agent in the server
+                required:
+                  - status
+                  - error_message
+                  - started_at
+                  - completed_at
+                  - message
+                  - script
+                x-apidog-orders:
+                  - status
+                  - error_message
+                  - started_at
+                  - completed_at
+                  - message
+                  - script
+              example:
+                status: completed
+                error_message: null
+                started_at: '2026-06-11T10:05:00.000000Z'
+                completed_at: '2026-06-11T10:06:30.000000Z'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Settings/Patch Manager
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-39044763-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

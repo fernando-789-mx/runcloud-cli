@@ -1,0 +1,78 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/webapps/webappId/runcache/magiclink:
+    get:
+      summary: List Runcache Magic Users
+      deprecated: false
+      description: ''
+      tags:
+        - Web Applications/WordPress - Runcache
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    blog_id:
+                      type: integer
+                      description: Wordpress ID
+                    user_id:
+                      type: string
+                      description: Wordpress user ID
+                    user_login:
+                      type: string
+                      description: Wordpress user login name
+                    user_email:
+                      type: string
+                      description: Wordpress user email
+                    user_role:
+                      type: string
+                      description: Role of the wordpress user
+                    url:
+                      type: string
+                      description: URL of the Wordpress web app
+                    domain:
+                      type: string
+                      description: Domain of the Wordpress web app
+                  x-apidog-orders:
+                    - blog_id
+                    - user_id
+                    - user_login
+                    - user_email
+                    - user_role
+                    - url
+                    - domain
+              example:
+                - blog_id: 1
+                  user_id: '1'
+                  user_login: ali
+                  user_email: ali@runcloud.io
+                  user_role: administrator
+                  url: http://schimmel.alirahman.site
+                  domain: schimmel.alirahman.site
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Web Applications/WordPress - Runcache
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-39538892-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

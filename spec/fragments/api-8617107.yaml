@@ -1,0 +1,69 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/webapps/webappId/siteauthentication:
+    post:
+      summary: Set Site Authentication
+      deprecated: false
+      description: ''
+      tags:
+        - Web Applications/Tools
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  description: username for site authentication, only alphabet and numeric
+                password:
+                  type: string
+                  description: password for site authentication
+              required:
+                - username
+                - password
+              x-apidog-orders:
+                - username
+                - password
+            example:
+              username: ali+update
+              password: '123456'
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    description: Message to indicate the authetication is enabled
+                required:
+                  - message
+                x-apidog-orders:
+                  - message
+              example:
+                message: HTTP Authentication has been enabled
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Web Applications/Tools
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617107-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

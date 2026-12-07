@@ -1,0 +1,162 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/webapps/webappId/clone:
+    post:
+      summary: Clone Web Application
+      deprecated: false
+      description: ''
+      tags:
+        - Web Applications/Cloning
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                destinationName:
+                  type: string
+                  description: Name of cloned web application
+                domainName:
+                  type: string
+                  description: domain name for cloned web application
+                dnsProvider:
+                  type: string
+                  description: >-
+                    DNS provider, either "cloudflare" or null, default value is
+                    null
+                  nullable: true
+                www:
+                  type: boolean
+                  description: Enable www or not, default value is false
+                advancedSSL:
+                  type: boolean
+                  description: Enable advance SSL, default value is true
+                autoSSL:
+                  type: boolean
+                  description: Enable autoSSL, default value is false
+                serverDestinationId:
+                  type: integer
+                  description: >-
+                    ID of server destination, default value is same ID with
+                    source web application
+                databaseClone:
+                  type: boolean
+                  description: Enable Database clone, true or false
+                sourceDatabaseId:
+                  type: integer
+                  description: ID of database for clone, required if Database clone enabled
+                databaseDestinationName:
+                  type: string
+                  description: >-
+                    Name of database to clone, required if Database clone
+                    enabled
+                user:
+                  type: integer
+                  description: >-
+                    ID of system user, default value is same user with source
+                    web application
+                cfApiKeyId:
+                  type: integer
+                  description: >-
+                    ID of Cloudflare API in integration page, required if
+                    dnsProvider is "cloudflare"
+                newDatabaseUsername:
+                  type: string
+                  description: Name of user database, required if Database clone enabled
+                portNumber:
+                  type: integer
+                  description: >-
+                    Port number of SSH service in destination server, default
+                    value is 22
+                cloneNginxConfig:
+                  type: boolean
+                  description: Clone Nginx config, default value is false
+                cloneRuncloudHub:
+                  type: boolean
+                  description: >-
+                    Clone RunCloudhub plugin, default value is false. need to
+                    set databaseClone true if want to enable clone RunCloudhub
+                cloneBackup:
+                  type: boolean
+                  description: Clone backup, default value is false
+                cloneModsec:
+                  type: boolean
+                  description: Clone modsec, default value is false
+                proxy:
+                  type: boolean
+                  description: enable Cloudflare proxy, default value is false.
+              required:
+                - destinationName
+                - domainName
+                - databaseClone
+              x-apidog-orders:
+                - destinationName
+                - domainName
+                - dnsProvider
+                - cfApiKeyId
+                - proxy
+                - www
+                - advancedSSL
+                - autoSSL
+                - serverDestinationId
+                - portNumber
+                - databaseClone
+                - sourceDatabaseId
+                - databaseDestinationName
+                - newDatabaseUsername
+                - user
+                - cloneNginxConfig
+                - cloneRuncloudHub
+                - cloneBackup
+                - cloneModsec
+            example:
+              destinationName: pagac-cloning-diff-server
+              domainName: diff.alirahman.site
+              dnsProvider: none
+              www: false
+              advancedSSL: true
+              autoSSL: false
+              serverDestinationId: 706
+              databaseClone: true
+              sourceDatabaseId: 394
+              databaseDestinationName: pagac_cloned_db
+              user: 1527
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    description: Message to show cloning webapp will be startly soon
+                required:
+                  - message
+                x-apidog-orders:
+                  - message
+              example:
+                message: Web application cloning will begin shortly
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Web Applications/Cloning
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617104-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

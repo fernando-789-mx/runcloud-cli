@@ -1,0 +1,154 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/supervisors/supervisorId:
+    get:
+      summary: Get Supervisor Jobs Object
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/Supervisor
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: Supervisor ID
+                  label:
+                    type: string
+                    description: Supervisor job label
+                  username:
+                    type: string
+                    description: System user that will be running supervisor jobs
+                  numprocs:
+                    type: integer
+                    description: Number of processor
+                  autoStart:
+                    type: boolean
+                    description: Toggle auto start
+                  autoRestart:
+                    type: boolean
+                    description: Toggle auto restart
+                  directory:
+                    type: string
+                    description: Directory
+                  command:
+                    type: string
+                    description: Command to be executed
+                  created_at:
+                    type: string
+                    description: Date which supervisor job was created at
+                x-apidog-orders:
+                  - 01J3KXKR2PVH3NWRNMX2Z8EMYT
+                required:
+                  - id
+                  - label
+                  - username
+                  - numprocs
+                  - autoStart
+                  - autoRestart
+                  - directory
+                  - command
+                  - created_at
+                x-apidog-refs:
+                  01J3KXKR2PVH3NWRNMX2Z8EMYT:
+                    $ref: '#/components/schemas/supervisor%20details'
+                x-apidog-ignore-properties:
+                  - id
+                  - label
+                  - username
+                  - numprocs
+                  - autoStart
+                  - autoRestart
+                  - directory
+                  - command
+                  - created_at
+              example:
+                id: 17
+                label: my-firssst-crontjbo
+                username: ammar
+                numprocs: 5
+                autoStart: true
+                autoRestart: true
+                directory: /
+                command: /RunCloud/Packages/php74rc/bin/php /home/runcloud/queue.php
+                created_at: '2024-07-18 07:07:30'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/Supervisor
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617169-run
+components:
+  schemas:
+    supervisor details:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Supervisor ID
+        label:
+          type: string
+          description: Supervisor job label
+        username:
+          type: string
+          description: System user that will be running supervisor jobs
+        numprocs:
+          type: integer
+          description: Number of processor
+        autoStart:
+          type: boolean
+          description: Toggle auto start
+        autoRestart:
+          type: boolean
+          description: Toggle auto restart
+        directory:
+          type: string
+          description: Directory
+        command:
+          type: string
+          description: Command to be executed
+        created_at:
+          type: string
+          description: Date which supervisor job was created at
+      required:
+        - id
+        - label
+        - username
+        - numprocs
+        - autoStart
+        - autoRestart
+        - directory
+        - command
+        - created_at
+      x-apidog-orders:
+        - id
+        - label
+        - username
+        - numprocs
+        - autoStart
+        - autoRestart
+        - directory
+        - command
+        - created_at
+      description: Supervisor job details
+      x-apidog-ignore-properties: []
+      x-apidog-folder: ''
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

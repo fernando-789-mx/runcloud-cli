@@ -1,0 +1,66 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/databases/databaseId:
+    get:
+      summary: Database Object
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/Databases
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: Database ID
+                  name:
+                    type: string
+                    description: Database Name
+                  collation:
+                    type: 'null'
+                    description: Database collation
+                  created_at:
+                    type: string
+                    description: Date which database was created at
+                required:
+                  - id
+                  - name
+                  - collation
+                  - created_at
+                x-apidog-orders:
+                  - id
+                  - name
+                  - collation
+                  - created_at
+              example:
+                id: 499
+                name: dbvalorant
+                collation: null
+                created_at: '2024-07-18 03:27:42'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/Databases
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617134-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

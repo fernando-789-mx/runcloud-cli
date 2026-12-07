@@ -1,0 +1,82 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/webapps/webappId/wordpress/general:
+    patch:
+      summary: Update WordPress Settings
+      deprecated: false
+      description: ''
+      tags:
+        - Web Applications/WordPress - General Settings
+      parameters:
+        - name: accept
+          in: header
+          description: ''
+          required: true
+          example: application/json
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          description: ''
+          required: true
+          example: application/json
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                home:
+                  type: string
+                  description: WordPress home url
+                siteurl:
+                  type: string
+                  description: WordPress site url
+              required:
+                - siteurl
+                - home
+              x-apidog-orders:
+                - home
+                - siteurl
+            example:
+              home: http://wordpress10.site4
+              siteurl: http://wordpress10.site4
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                required:
+                  - message
+                x-apidog-orders:
+                  - message
+              example:
+                message: Changes will be updated shortly
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Web Applications/WordPress - General Settings
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617131-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

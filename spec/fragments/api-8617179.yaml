@@ -1,0 +1,149 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /atomic/atomicProjectId/deployments:
+    get:
+      summary: List all deployments
+      deprecated: false
+      description: ''
+      tags:
+        - Atomic Deployment/Deployments
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: Deployment ID
+                        hash:
+                          type: string
+                        hashShort:
+                          type: string
+                        url:
+                          type: string
+                        branch:
+                          type: string
+                          description: Branch for deployment
+                        message:
+                          type: string
+                          description: Message explaining type of deployment
+                        committer:
+                          type: string
+                        releaseName:
+                          type: string
+                        status:
+                          type: string
+                          description: Deployment status
+                        startTime:
+                          type: string
+                          description: Deployment start time
+                        endTime:
+                          type: 'null'
+                          description: Deployment end time
+                      x-apidog-orders:
+                        - id
+                        - hash
+                        - hashShort
+                        - url
+                        - branch
+                        - message
+                        - committer
+                        - releaseName
+                        - status
+                        - startTime
+                        - endTime
+                  meta:
+                    type: object
+                    properties:
+                      pagination:
+                        type: object
+                        properties:
+                          total:
+                            type: integer
+                          count:
+                            type: integer
+                          per_page:
+                            type: integer
+                          current_page:
+                            type: integer
+                          total_pages:
+                            type: integer
+                          links:
+                            type: object
+                            properties: {}
+                            x-apidog-orders: []
+                        required:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                        x-apidog-orders:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                    required:
+                      - pagination
+                    x-apidog-orders:
+                      - pagination
+                required:
+                  - data
+                  - meta
+                x-apidog-orders:
+                  - data
+                  - meta
+              example:
+                data:
+                  - id: 4
+                    hash: '-'
+                    hashShort: '-'
+                    url: '-'
+                    branch: master
+                    message: Forced deployment
+                    committer: '-'
+                    releaseName: '1721814857397'
+                    status: DEPLOYING
+                    startTime: '2024-07-24 09:54:17'
+                    endTime: null
+                meta:
+                  pagination:
+                    total: 1
+                    count: 1
+                    per_page: 15
+                    current_page: 1
+                    total_pages: 1
+                    links: {}
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Atomic Deployment/Deployments
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617179-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

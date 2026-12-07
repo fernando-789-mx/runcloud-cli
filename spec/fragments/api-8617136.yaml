@@ -1,0 +1,146 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/databases:
+    get:
+      summary: List Databases
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/Databases
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: Database ID
+                        name:
+                          type: string
+                          description: Database name
+                        collation:
+                          type: 'null'
+                          description: Database collation
+                        created_at:
+                          type: string
+                          description: Date which database was created at
+                      required:
+                        - id
+                        - name
+                        - collation
+                        - created_at
+                      x-apidog-orders:
+                        - id
+                        - name
+                        - collation
+                        - created_at
+                  meta:
+                    type: object
+                    properties:
+                      pagination:
+                        type: object
+                        properties:
+                          total:
+                            type: integer
+                            description: Total database in the page
+                          count:
+                            type: integer
+                            description: Total database
+                          per_page:
+                            type: integer
+                            description: Maximum database listing in a page
+                          current_page:
+                            type: integer
+                            description: Current page of database listing
+                          total_pages:
+                            type: integer
+                            description: Total pages of database listing
+                          links:
+                            type: object
+                            properties: {}
+                            x-apidog-orders: []
+                        required:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                        x-apidog-orders:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                        description: Details on each page
+                    required:
+                      - pagination
+                    x-apidog-orders:
+                      - pagination
+                required:
+                  - data
+                  - meta
+                x-apidog-orders:
+                  - data
+                  - meta
+              example:
+                data:
+                  - id: 480
+                    name: appSchimmel_1720508533
+                    collation: null
+                    created_at: '2024-07-09 07:02:13'
+                  - id: 490
+                    name: testdb
+                    collation: null
+                    created_at: '2024-07-17 02:38:46'
+                  - id: 492
+                    name: dbnew
+                    collation: null
+                    created_at: '2024-07-17 08:37:10'
+                  - id: 498
+                    name: appSchimmelDky1qWrGStaging_1721273013
+                    collation: null
+                    created_at: '2024-07-18 03:23:33'
+                  - id: 499
+                    name: dbvalorant
+                    collation: null
+                    created_at: '2024-07-18 03:27:42'
+                meta:
+                  pagination:
+                    total: 5
+                    count: 5
+                    per_page: 15
+                    current_page: 1
+                    total_pages: 1
+                    links: {}
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/Databases
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617136-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

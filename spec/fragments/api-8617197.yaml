@@ -1,0 +1,165 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /backups/backupId:
+    get:
+      summary: 'Backup Instance Object '
+      deprecated: false
+      description: ''
+      tags:
+        - Backup/Backup Instances
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: Backup ID
+                  label:
+                    type: string
+                    description: Backup instance label
+                  items:
+                    type: object
+                    properties:
+                      webApplicationId:
+                        type: integer
+                        description: Web Application ID assigned to the backup
+                      databaseId:
+                        type: integer
+                        description: Database ID assigned to the backup
+                    x-apidog-orders:
+                      - webApplicationId
+                      - databaseId
+                    x-apidog-ignore-properties: []
+                  storage:
+                    type: string
+                    description: Type of storage
+                  type:
+                    type: string
+                    description: Type of backup
+                  frequency:
+                    type: string
+                    description: Backup frequency
+                  size:
+                    type: string
+                    description: Size of backup instance
+                  status:
+                    type: string
+                    description: Backup status
+                x-apidog-orders:
+                  - 01J3MGAWY2J788QSZVQWJ56S41
+                x-apidog-refs:
+                  01J3MGAWY2J788QSZVQWJ56S41:
+                    $ref: '#/components/schemas/backup%20detials'
+                required:
+                  - id
+                  - label
+                  - items
+                  - storage
+                  - type
+                  - frequency
+                  - size
+                  - status
+                x-apidog-ignore-properties:
+                  - id
+                  - label
+                  - items
+                  - storage
+                  - type
+                  - frequency
+                  - size
+                  - status
+              example:
+                id: 283
+                label: Test Full Backup Via API
+                items:
+                  webApplicationId: 645
+                  databaseId: 479
+                storage: runcloud
+                type: full backup
+                frequency: 1 day
+                size: 70.3MB
+                status: active
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Backup/Backup Instances
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617197-run
+components:
+  schemas:
+    backup detials:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Backup ID
+        label:
+          type: string
+          description: Backup instance label
+        items:
+          type: object
+          properties:
+            webApplicationId:
+              type: integer
+              description: Web Application ID assigned to the backup
+            databaseId:
+              type: integer
+              description: Database ID assigned to the backup
+          x-apidog-orders:
+            - webApplicationId
+            - databaseId
+          x-apidog-ignore-properties: []
+        storage:
+          type: string
+          description: Type of storage
+        type:
+          type: string
+          description: Type of backup
+        frequency:
+          type: string
+          description: Backup frequency
+        size:
+          type: string
+          description: Size of backup instance
+        status:
+          type: string
+          description: Backup status
+      required:
+        - id
+        - label
+        - items
+        - storage
+        - type
+        - frequency
+        - size
+        - status
+      x-apidog-orders:
+        - id
+        - label
+        - items
+        - storage
+        - type
+        - frequency
+        - size
+        - status
+      description: Backup details
+      x-apidog-ignore-properties: []
+      x-apidog-folder: ''
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

@@ -1,0 +1,237 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/webapps:
+    get:
+      summary: List Web Applications
+      deprecated: false
+      description: ''
+      tags:
+        - Web Applications/Manage
+      parameters:
+        - name: sortColumn
+          in: query
+          description: >-
+            sorting list of web applications based on column "name" or
+            "created_at"
+          required: false
+          example: name
+          schema:
+            type: string
+        - name: sortDirection
+          in: query
+          description: >-
+            direction of sorting web applications, can be "asc" for ascending
+            and "desc" for descending"
+          required: false
+          example: asc
+          schema:
+            type: string
+        - name: page
+          in: query
+          description: listing page, each page show max 20 web application
+          required: false
+          example: 1
+          schema:
+            type: integer
+        - name: search
+          in: query
+          description: keyword for search web application
+          required: false
+          example: ''
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Web%20App%20Details'
+                  meta:
+                    type: object
+                    properties:
+                      pagination:
+                        type: object
+                        properties:
+                          total:
+                            type: integer
+                          count:
+                            type: integer
+                          per_page:
+                            type: integer
+                          current_page:
+                            type: integer
+                          total_pages:
+                            type: integer
+                          links:
+                            type: object
+                            properties: {}
+                            x-apidog-orders: []
+                            x-apidog-ignore-properties: []
+                        required:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                        x-apidog-orders:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                        x-apidog-ignore-properties: []
+                    required:
+                      - pagination
+                    x-apidog-orders:
+                      - pagination
+                    x-apidog-ignore-properties: []
+                required:
+                  - data
+                  - meta
+                x-apidog-orders:
+                  - data
+                  - meta
+                x-apidog-ignore-properties: []
+              example:
+                data:
+                  - id: 646
+                    server_user_id: 1647
+                    name: app-schimmel
+                    rootPath: /home/runcloud/webapps/app-schimmel
+                    publicPath: /home/runcloud/webapps/app-schimmel
+                    phpVersion: php81rc
+                    stack: hybrid
+                    stackMode: production
+                    type: wordpress
+                    defaultApp: false
+                    alias: null
+                    pullKey1: rlNDkqV0UpEISUgM526HUEJJ1720508533
+                    pullKey2: Zs3lqh0HymHDA6cs5uLHRZNVJPMVJTox
+                    created_at: '2024-07-09 07:02:13'
+                  - id: 655
+                    server_user_id: 1647
+                    name: eyeshield-testing
+                    rootPath: /home/runcloud/webapps/eyeshield-testing
+                    publicPath: /home/runcloud/webapps/eyeshield-testing
+                    phpVersion: php80rc
+                    stack: hybrid
+                    stackMode: production
+                    type: custom
+                    defaultApp: false
+                    alias: null
+                    pullKey1: 5pGuNkULhLZHyXmTZQUoN4Xr1721180441
+                    pullKey2: f3qO5mNq50bMQV7VZGRKwCmfvcngInCX
+                    created_at: '2024-07-17 01:40:41'
+                meta:
+                  pagination:
+                    total: 2
+                    count: 2
+                    per_page: 20
+                    current_page: 1
+                    total_pages: 1
+                    links: {}
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Web Applications/Manage
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617093-run
+components:
+  schemas:
+    Web App Details:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Web App ID
+        server_user_id:
+          type: integer
+          description: ID of the web app owner
+        name:
+          type: string
+          description: Name of web app
+        rootPath:
+          type: string
+          description: Root path for the web app
+        publicPath:
+          type: string
+          description: Public path for the web app
+        phpVersion:
+          type: string
+          description: PHP version of the web app
+        stack:
+          type: string
+          description: Web App stack
+        stackMode:
+          type: string
+          description: Stack mode
+        type:
+          type: string
+          description: Type of the web app
+        defaultApp:
+          type: boolean
+          description: Showing whether the web app is default web app or not
+        alias:
+          type: string
+          description: Web App Alias
+          nullable: true
+        pullKey1:
+          type: string
+        pullKey2:
+          type: string
+        created_at:
+          type: string
+          description: Date which the web app got created
+      x-apidog-orders:
+        - id
+        - server_user_id
+        - name
+        - rootPath
+        - publicPath
+        - phpVersion
+        - stack
+        - stackMode
+        - type
+        - defaultApp
+        - alias
+        - pullKey1
+        - pullKey2
+        - created_at
+      required:
+        - id
+        - server_user_id
+        - name
+        - rootPath
+        - publicPath
+        - phpVersion
+        - stack
+        - stackMode
+        - type
+        - defaultApp
+        - alias
+        - pullKey1
+        - pullKey2
+        - created_at
+      x-apidog-ignore-properties: []
+      x-apidog-folder: ''
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

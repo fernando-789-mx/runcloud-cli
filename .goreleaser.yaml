@@ -1,0 +1,22 @@
+# Not yet exercised: no release has been cut. Run `goreleaser check` and
+# `goreleaser release --snapshot --clean` before the first tag.
+version: 2
+
+project_name: runcloud
+
+builds:
+  - main: ./cmd/runcloud
+    binary: runcloud
+    env:
+      - CGO_ENABLED=0
+    goos: [darwin, linux]
+    goarch: [amd64, arm64]
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+
+checksum:
+  name_template: checksums.txt

@@ -1,0 +1,77 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/change-ip:
+    post:
+      summary: Change/Update Server IP Address
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/Settings - Change IP Address
+      parameters:
+        - name: accept
+          in: header
+          description: ''
+          required: true
+          example: application/json
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ipAddress:
+                  type: string
+                  description: New server's IP Address
+              required:
+                - ipAddress
+                - 01J2X4S96Y2DM44AQST2CP2EVS
+              x-apidog-orders:
+                - 01J2X4S96Y2DM44AQST2CP2EVS
+                - ipAddress
+            example:
+              ipAddress: 11.0.0.1
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    description: Message for the user to run script
+                  script:
+                    type: string
+                    description: >-
+                      Script for the user to run in the server to install
+                      RunCloud Agent
+                x-apidog-orders:
+                  - message
+                  - script
+                required:
+                  - message
+                  - script
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/Settings - Change IP Address
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617086-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

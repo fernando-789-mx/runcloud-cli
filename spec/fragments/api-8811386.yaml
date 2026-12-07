@@ -1,0 +1,150 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/webapps/webappId/domains/domainId/ssl:
+    post:
+      summary: SSL Advanced – Install/Deploy Domain SSL
+      deprecated: false
+      description: ''
+      tags:
+        - >-
+          Web Applications/SSL/TLS/SSL Advanced (Domain SSL) For
+          Business/Enterprise
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                provider:
+                  type: string
+                  description: “letsencrypt” , “custom” or “csr”
+                enableHttp:
+                  type: boolean
+                  description: Either “true” or “false”
+                enableHsts:
+                  type: boolean
+                  description: Either “true” or “false”
+                sslProtocolId:
+                  type: integer
+                  description: >-
+                    SSL Protocol. You can get this value from Static Data API.
+                    It will use latest possible value if not supplied.
+                authorizationMethod:
+                  type: string
+                  description: “http-01” or “dns-01” required if provider is “letsencrypt”
+                externalApi:
+                  type: integer
+                  description: >-
+                    id of external api for cloudflare, required if
+                    authorizationMethod is dns-01
+                environment:
+                  type: string
+                  description: >-
+                    “live” or “staging” environment, required if provider is
+                    “letsencrypt”
+                privateKey:
+                  type: string
+                  description: RSA Private Key, required if provider is “custom”
+                certificate:
+                  type: string
+                  description: RSA Public Key, required if provider is “custom”
+                csrKeyType:
+                  type: string
+                  description: >-
+                    “rsa-2048”, “ecdsa-p384”, “ecdsa-p256” and “rsa-4096”,
+                    Optional, can be use if provider is "csr", default value is
+                    "rsa-2048"
+                organization:
+                  type: string
+                  description: >-
+                    Your organization name, Optional, can be use if provider is
+                    "csr", default value was "RunCloud Organization"
+                department:
+                  type: string
+                  description: >-
+                    Your department name, Optional, can be use if provider is
+                    "csr", default value was RunCloud Department
+                city:
+                  type: string
+                  description: >-
+                    Your city name, Optional, can be use if provider is "csr",
+                    default value for city where RunCloud Organization has been
+                    found
+                state:
+                  type: string
+                  description: >-
+                    Your state name, Optional, can be use if provider is "csr",
+                    default value for state where RunCloud Organization has been
+                    found
+                country:
+                  type: string
+                  description: >-
+                    Your country name, Optional, can be use if provider is
+                    "country", default value for country where RunCloud
+                    Organization has been found
+                key_size:
+                  type: integer
+                  description: >-
+                    The bit length of the SSL key pair, either 2048 or 4096,
+                    default: 2048
+              x-apidog-orders:
+                - provider
+                - enableHttp
+                - enableHsts
+                - sslProtocolId
+                - authorizationMethod
+                - externalApi
+                - environment
+                - privateKey
+                - certificate
+                - csrKeyType
+                - organization
+                - department
+                - city
+                - state
+                - country
+                - key_size
+              required:
+                - provider
+                - enableHsts
+                - enableHttp
+            example:
+              advancedSSL: true
+              autoSSL: false
+              provider: letsencrypt
+              enableHttp: false
+              enableHsts: false
+              authorizationMethod: http-01
+              environment: live
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: >-
+        Web Applications/SSL/TLS/SSL Advanced (Domain SSL) For
+        Business/Enterprise
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8811386-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

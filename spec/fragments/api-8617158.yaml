@@ -1,0 +1,104 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/cronjobs/cronJobId:
+    patch:
+      summary: Update Cron Job
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/Cron Job
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                label:
+                  type: string
+                  description: Name of cron job
+                username:
+                  type: string
+                  description: System User that will be running this job
+                command:
+                  type: string
+                  description: Full command of job to be running
+                minute:
+                  type: string
+                  description: Crontab syntax for minute
+                hour:
+                  type: string
+                  description: Crontab syntax for hour
+                dayOfMonth:
+                  type: string
+                  description: Crontab syntax for the day of month
+                month:
+                  type: string
+                  description: Crontab syntax for month
+                dayOfWeek:
+                  type: string
+                  description: Crontab syntax for the day of week
+              required:
+                - label
+                - username
+                - command
+                - minute
+                - hour
+                - dayOfMonth
+                - month
+                - dayOfWeek
+              x-apidog-orders:
+                - label
+                - username
+                - command
+                - minute
+                - hour
+                - dayOfMonth
+                - month
+                - dayOfWeek
+            example:
+              label: my first job updated
+              username: root
+              command: /bin/bash /root/clearitem.sh
+              minute: '*'
+              hour: '*/2'
+              dayOfMonth: '*'
+              month: '*'
+              dayOfWeek: '*'
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                required:
+                  - message
+                x-apidog-orders:
+                  - message
+              example:
+                message: cron job my first job updated via api successfully updated.
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/Cron Job
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617158-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

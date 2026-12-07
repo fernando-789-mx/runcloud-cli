@@ -1,0 +1,86 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /settings/externalapi/apiId:
+    delete:
+      summary: Delete 3rd Party API Integration
+      deprecated: false
+      description: >-
+        Request used to delete External API Integration. Input the ID for the
+        API Integration in {{apiId}}
+      tags:
+        - 3rd Party API Integrations
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: External API's ID
+                  label:
+                    type: string
+                    description: Label for the API Key
+                  username:
+                    type: string
+                    description: Provider's detail
+                  secret:
+                    type: string
+                    description: Provider's API Key
+                  service:
+                    type: string
+                    description: Service provider
+                  created_at:
+                    type: string
+                    description: Time that the API Key was created at
+                x-apidog-orders:
+                  - id
+                  - label
+                  - username
+                  - secret
+                  - service
+                  - created_at
+                required:
+                  - id
+                  - label
+                  - username
+                  - secret
+                  - service
+                  - created_at
+              example:
+                id: 555
+                label: Mark-cf
+                username: Mark+2@gmail.com
+                secret: 241b57...
+                service: Cloudflare
+                created_at: '2024-07-15 09:22:50'
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: 3rd Party API Integrations
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617071-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

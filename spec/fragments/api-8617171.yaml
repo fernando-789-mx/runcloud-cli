@@ -1,0 +1,315 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/services:
+    get:
+      summary: List Services
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/Services
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  beanstalk:
+                    type: object
+                    properties:
+                      realName:
+                        type: string
+                      name:
+                        type: string
+                      memory:
+                        type: string
+                      cpu:
+                        type: string
+                      running:
+                        type: boolean
+                      version:
+                        type: string
+                    required:
+                      - realName
+                      - name
+                      - memory
+                      - cpu
+                      - running
+                      - version
+                    x-apidog-orders:
+                      - realName
+                      - name
+                      - memory
+                      - cpu
+                      - running
+                      - version
+                    description: Beanstalk service
+                  httpd:
+                    type: object
+                    properties:
+                      realName:
+                        type: string
+                      name:
+                        type: string
+                      memory:
+                        type: string
+                      cpu:
+                        type: string
+                      running:
+                        type: boolean
+                      version:
+                        type: string
+                    required:
+                      - realName
+                      - name
+                      - memory
+                      - cpu
+                      - running
+                      - version
+                    x-apidog-orders:
+                      - realName
+                      - name
+                      - memory
+                      - cpu
+                      - running
+                      - version
+                    description: Httpd service
+                  mariadb:
+                    type: object
+                    properties:
+                      realName:
+                        type: string
+                      name:
+                        type: string
+                      memory:
+                        type: string
+                      cpu:
+                        type: string
+                      running:
+                        type: boolean
+                      version:
+                        type: string
+                    required:
+                      - realName
+                      - name
+                      - memory
+                      - cpu
+                      - running
+                      - version
+                    x-apidog-orders:
+                      - realName
+                      - name
+                      - memory
+                      - cpu
+                      - running
+                      - version
+                    description: MariaDB service
+                  memcached:
+                    type: object
+                    properties:
+                      realName:
+                        type: string
+                      name:
+                        type: string
+                      memory:
+                        type: string
+                      cpu:
+                        type: string
+                      running:
+                        type: boolean
+                      version:
+                        type: string
+                    required:
+                      - realName
+                      - name
+                      - memory
+                      - cpu
+                      - running
+                      - version
+                    x-apidog-orders:
+                      - realName
+                      - name
+                      - memory
+                      - cpu
+                      - running
+                      - version
+                    description: memchached service
+                  nginx:
+                    type: object
+                    properties:
+                      realName:
+                        type: string
+                      name:
+                        type: string
+                      memory:
+                        type: string
+                      cpu:
+                        type: string
+                      running:
+                        type: boolean
+                      version:
+                        type: string
+                    required:
+                      - realName
+                      - name
+                      - memory
+                      - cpu
+                      - running
+                      - version
+                    x-apidog-orders:
+                      - realName
+                      - name
+                      - memory
+                      - cpu
+                      - running
+                      - version
+                    description: NGINX service
+                  redis:
+                    type: object
+                    properties:
+                      realName:
+                        type: string
+                      name:
+                        type: string
+                      memory:
+                        type: string
+                      cpu:
+                        type: string
+                      running:
+                        type: boolean
+                      version:
+                        type: string
+                    required:
+                      - realName
+                      - name
+                      - memory
+                      - cpu
+                      - running
+                      - version
+                    x-apidog-orders:
+                      - realName
+                      - name
+                      - memory
+                      - cpu
+                      - running
+                      - version
+                    description: Redis service
+                  supervisor:
+                    type: object
+                    properties:
+                      realName:
+                        type: string
+                      name:
+                        type: string
+                      memory:
+                        type: string
+                      cpu:
+                        type: string
+                      running:
+                        type: boolean
+                      version:
+                        type: string
+                    required:
+                      - realName
+                      - name
+                      - memory
+                      - cpu
+                      - running
+                      - version
+                    x-apidog-orders:
+                      - realName
+                      - name
+                      - memory
+                      - cpu
+                      - running
+                      - version
+                    description: Supervisor service
+                required:
+                  - beanstalk
+                  - httpd
+                  - mariadb
+                  - memcached
+                  - nginx
+                  - redis
+                  - supervisor
+                x-apidog-orders:
+                  - beanstalk
+                  - httpd
+                  - mariadb
+                  - memcached
+                  - nginx
+                  - redis
+                  - supervisor
+              example:
+                beanstalk:
+                  realName: beanstalkd
+                  name: Beanstalk
+                  memory: Service stopped
+                  cpu: Service stopped
+                  running: false
+                  version: 1.11-1
+                httpd:
+                  realName: apache2-rc
+                  name: HTTPD/Apache
+                  memory: 8.5 MB
+                  cpu: 0.0058%
+                  running: true
+                  version: 2.4.61-1+ubuntu20.04+1
+                mariadb:
+                  realName: mysql
+                  name: MariaDB
+                  memory: 32 MB
+                  cpu: 0.0122%
+                  running: true
+                  version: 1:10.11.8+maria~ubu2004
+                memcached:
+                  realName: memcached
+                  name: Memcached
+                  memory: Service stopped
+                  cpu: Service stopped
+                  running: false
+                  version: 1.5.22-2ubuntu0.3
+                nginx:
+                  realName: nginx-rc
+                  name: NGiNX
+                  memory: 54 MB
+                  cpu: 0.0076%
+                  running: true
+                  version: 1.25.3-1+ubuntu20.04+3
+                redis:
+                  realName: redis-server
+                  name: Redis
+                  memory: 1.6 MB
+                  cpu: 0.1791%
+                  running: true
+                  version: 5:5.0.7-2ubuntu0.1
+                supervisor:
+                  realName: supervisord
+                  name: Supervisor
+                  memory: 19 MB
+                  cpu: 0.9288%
+                  running: true
+                  version: 4.2.5
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/Services
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617171-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

@@ -1,0 +1,155 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /atomic/atomicProjectId/symlinks:
+    get:
+      summary: List symlinks in atomic project
+      deprecated: false
+      description: ''
+      tags:
+        - Atomic Deployment/Symlinks
+      parameters:
+        - name: accept
+          in: header
+          description: ''
+          required: true
+          example: application/json
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: Symlink ID
+                        atomic_project_id:
+                          type: integer
+                          description: Atomic project ID
+                        type:
+                          type: string
+                          description: Type of symlink whether Config or Directory
+                        linkFrom:
+                          type: string
+                          description: Link from where
+                        linkTo:
+                          type: string
+                          description: Link to where
+                        assignedWebApplicationIds:
+                          type: array
+                          items:
+                            type: integer
+                            description: Web app ID
+                          description: >-
+                            Web application that the specific symlink is
+                            assigned to
+                      required:
+                        - id
+                        - atomic_project_id
+                        - type
+                        - linkFrom
+                        - linkTo
+                        - assignedWebApplicationIds
+                      x-apidog-orders:
+                        - id
+                        - atomic_project_id
+                        - type
+                        - linkFrom
+                        - linkTo
+                        - assignedWebApplicationIds
+                  meta:
+                    type: object
+                    properties:
+                      pagination:
+                        type: object
+                        properties:
+                          total:
+                            type: integer
+                          count:
+                            type: integer
+                          per_page:
+                            type: integer
+                          current_page:
+                            type: integer
+                          total_pages:
+                            type: integer
+                          links:
+                            type: object
+                            properties: {}
+                            x-apidog-orders: []
+                        required:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                        x-apidog-orders:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                    required:
+                      - pagination
+                    x-apidog-orders:
+                      - pagination
+                required:
+                  - data
+                  - meta
+                x-apidog-orders:
+                  - data
+                  - meta
+              example:
+                data:
+                  - id: 7
+                    atomic_project_id: 24
+                    type: config
+                    linkFrom: .env
+                    linkTo: .env
+                    assignedWebApplicationIds:
+                      - 683
+                  - id: 8
+                    atomic_project_id: 24
+                    type: directory
+                    linkFrom: public/dakmarudin
+                    linkTo: public/dakmarudin
+                    assignedWebApplicationIds: []
+                meta:
+                  pagination:
+                    total: 2
+                    count: 2
+                    per_page: 100
+                    current_page: 1
+                    total_pages: 1
+                    links: {}
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Atomic Deployment/Symlinks
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617185-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

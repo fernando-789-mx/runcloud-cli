@@ -1,0 +1,94 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/stats:
+    get:
+      summary: Server Stats
+      deprecated: false
+      description: ''
+      tags:
+        - Servers/Manage
+      parameters:
+        - name: accept
+          in: header
+          description: ''
+          required: true
+          example: application/json
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  stats:
+                    type: object
+                    properties:
+                      webApplication:
+                        type: integer
+                        description: Amount of web applications in the server
+                      database:
+                        type: integer
+                        description: Amount of databases in the server
+                      cronJob:
+                        type: integer
+                        description: Amount of cron jobs in the server
+                      supervisor:
+                        type: integer
+                        description: Amount of supervisors in the server
+                    required:
+                      - webApplication
+                      - database
+                      - cronJob
+                      - supervisor
+                    description: Listing of current statuses in server
+                    x-apidog-orders:
+                      - webApplication
+                      - database
+                      - cronJob
+                      - supervisor
+                  country:
+                    type: string
+                    description: Origin of the server
+                required:
+                  - stats
+                  - country
+                x-apidog-orders:
+                  - stats
+                  - country
+              example:
+                stats:
+                  webApplication: 1
+                  database: 1
+                  cronJob: 0
+                  supervisor: 0
+                country: Japan
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Servers/Manage
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617078-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

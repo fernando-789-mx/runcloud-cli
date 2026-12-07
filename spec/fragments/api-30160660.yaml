@@ -1,0 +1,122 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/webapps/webappId/waf/rules:
+    get:
+      summary: Get Rules
+      deprecated: false
+      description: ''
+      tags:
+        - Web Applications/Web Application Firewall (WAF)
+      parameters:
+        - name: perPage
+          in: query
+          description: ''
+          required: false
+          example: '15'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: string
+                  meta:
+                    type: object
+                    properties:
+                      pagination:
+                        type: object
+                        properties:
+                          total:
+                            type: integer
+                          count:
+                            type: integer
+                          per_page:
+                            type: integer
+                          current_page:
+                            type: integer
+                          total_pages:
+                            type: integer
+                          links:
+                            type: object
+                            properties: {}
+                            x-apidog-orders: []
+                        required:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                        x-apidog-orders:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                    required:
+                      - pagination
+                    x-apidog-orders:
+                      - pagination
+                required:
+                  - data
+                  - meta
+                x-apidog-orders:
+                  - data
+                  - meta
+              example:
+                data:
+                  - id: 30712
+                    operation: block
+                    field: country
+                    operator: eq
+                    value: AX
+                    ruleId: null
+                    isEnabled: true
+                    created_at: '2026-03-10T01:54:17.000000Z'
+                    updated_at: '2026-03-10T01:54:17.000000Z'
+                  - id: 30713
+                    operation: block
+                    field: hostname
+                    operator: eq
+                    value: test.com
+                    ruleId: null
+                    isEnabled: true
+                    created_at: '2026-03-10T01:57:35.000000Z'
+                    updated_at: '2026-03-10T01:57:35.000000Z'
+                meta:
+                  pagination:
+                    total: 2
+                    count: 2
+                    per_page: 15
+                    current_page: 1
+                    total_pages: 1
+                    links: {}
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Web Applications/Web Application Firewall (WAF)
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-30160660-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

@@ -1,0 +1,240 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /servers/serverId/webapps/webappId/settings:
+    get:
+      summary: Web App Settings
+      deprecated: false
+      description: ''
+      tags:
+        - Web Applications/Settings
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  disableFunctions:
+                    type: string
+                    description: Disabled functions data
+                  timezone:
+                    type: string
+                    description: Timezone
+                  maxExecutionTime:
+                    type: integer
+                    description: 'maximum execution time value '
+                  maxInputTime:
+                    type: integer
+                    description: maximum input time value
+                  maxInputVars:
+                    type: integer
+                    description: maximum input vars value
+                  memoryLimit:
+                    type: integer
+                    description: memory limit value in MB
+                  postMaxSize:
+                    type: integer
+                    description: post max size value in MB
+                  uploadMaxFilesize:
+                    type: integer
+                    description: upload max file size in MB
+                  allowUrlFopen:
+                    type: boolean
+                    description: UrlFOpen allowed or not
+                  sessionGcMaxlifetime:
+                    type: integer
+                    description: sessionGC maximum life time value in seconds
+                  processManager:
+                    type: string
+                    description: Process Manager type
+                  processManagerStartServers:
+                    type: integer
+                    description: process manager start servers value
+                  processManagerMinSpareServers:
+                    type: integer
+                    description: process manager minimum spare servers value
+                  processManagerMaxSpareServers:
+                    type: integer
+                    description: process manager maximum spare servers value
+                  processManagerMaxChildren:
+                    type: integer
+                    description: 'Process Manager Max children value '
+                  processManagerMaxRequests:
+                    type: integer
+                    description: Process Manager Max Requests value
+                  openBasedir:
+                    type: string
+                    description: Path for open base directory
+                  clickjackingProtection:
+                    type: boolean
+                    description: Showing if have click jacking protection
+                  xssProtection:
+                    type: boolean
+                    description: Showing if have css protection
+                  mimeSniffingProtection:
+                    type: boolean
+                    description: Showing if have mime sniffing protection
+                  databases:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: Database ID
+                        server_id:
+                          type: integer
+                          description: Server ID of the DB belongs to
+                        name:
+                          type: string
+                          description: Database Name
+                        collation:
+                          type: 'null'
+                          description: Collation Name
+                        restorationStatus:
+                          type: string
+                          description: 'Restoration Status '
+                        restorationStart:
+                          type: 'null'
+                          description: Restoration Start data
+                        sync:
+                          type: integer
+                          description: sync value
+                        created_at:
+                          type: string
+                          description: date which DB got created
+                        updated_at:
+                          type: string
+                          description: date which DB got updated
+                        deleted_at:
+                          type: 'null'
+                          description: date which DB got deleted
+                        pivot:
+                          type: object
+                          properties:
+                            web_application_id:
+                              type: integer
+                              description: web app ID
+                            database_id:
+                              type: integer
+                              description: Database ID
+                          required:
+                            - web_application_id
+                            - database_id
+                          x-apidog-orders:
+                            - web_application_id
+                            - database_id
+                      x-apidog-orders:
+                        - id
+                        - server_id
+                        - name
+                        - collation
+                        - restorationStatus
+                        - restorationStart
+                        - sync
+                        - created_at
+                        - updated_at
+                        - deleted_at
+                        - pivot
+                required:
+                  - disableFunctions
+                  - timezone
+                  - maxExecutionTime
+                  - maxInputTime
+                  - maxInputVars
+                  - memoryLimit
+                  - postMaxSize
+                  - uploadMaxFilesize
+                  - allowUrlFopen
+                  - sessionGcMaxlifetime
+                  - processManager
+                  - processManagerStartServers
+                  - processManagerMinSpareServers
+                  - processManagerMaxSpareServers
+                  - processManagerMaxChildren
+                  - processManagerMaxRequests
+                  - openBasedir
+                  - clickjackingProtection
+                  - xssProtection
+                  - mimeSniffingProtection
+                x-apidog-orders:
+                  - disableFunctions
+                  - timezone
+                  - maxExecutionTime
+                  - maxInputTime
+                  - maxInputVars
+                  - memoryLimit
+                  - postMaxSize
+                  - uploadMaxFilesize
+                  - allowUrlFopen
+                  - sessionGcMaxlifetime
+                  - processManager
+                  - processManagerStartServers
+                  - processManagerMinSpareServers
+                  - processManagerMaxSpareServers
+                  - processManagerMaxChildren
+                  - processManagerMaxRequests
+                  - openBasedir
+                  - clickjackingProtection
+                  - xssProtection
+                  - mimeSniffingProtection
+                  - databases
+              example:
+                disableFunctions: >-
+                  getmyuid,passthru,leak,listen,diskfreespace,tmpfile,link,shell_exec,dl,exec,system,highlight_file,source,show_source,fpassthru,virtual,posix_ctermid,posix_getcwd,posix_getegid,posix_geteuid,posix_getgid,posix_getgrgid,posix_getgrnam,posix_getgroups,posix_getlogin,posix_getpgid,posix_getpgrp,posix_getpid,posix_getppid,posix_getpwuid,posix_getrlimit,posix_getsid,posix_getuid,posix_isatty,posix_kill,posix_mkfifo,posix_setegid,posix_seteuid,posix_setgid,posix_setpgid,posix_setsid,posix_setuid,posix_times,posix_ttyname,posix_uname,proc_open,proc_close,proc_nice,proc_terminate,escapeshellcmd,ini_alter,popen,pcntl_exec,socket_accept,socket_bind,socket_clear_error,socket_close,socket_connect,symlink,posix_geteuid,ini_alter,socket_listen,socket_create_listen,socket_read,socket_create_pair,stream_socket_server
+                timezone: UTC
+                maxExecutionTime: 30
+                maxInputTime: 60
+                maxInputVars: 1000
+                memoryLimit: 256
+                postMaxSize: 256
+                uploadMaxFilesize: 256
+                allowUrlFopen: true
+                sessionGcMaxlifetime: 1440
+                processManager: dynamic
+                processManagerStartServers: 1
+                processManagerMinSpareServers: 1
+                processManagerMaxSpareServers: 1
+                processManagerMaxChildren: 5
+                processManagerMaxRequests: 500
+                openBasedir: /home/runcloud/webapps/app-schimmel:/var/lib/php/session:/tmp
+                clickjackingProtection: true
+                xssProtection: true
+                mimeSniffingProtection: true
+                databases:
+                  - id: 480
+                    server_id: 756
+                    name: appSchimmel_1720508533
+                    collation: null
+                    restorationStatus: IDLE
+                    restorationStart: null
+                    sync: 1
+                    created_at: '2024-07-09 07:02:13'
+                    updated_at: '2024-07-09 07:02:20'
+                    deleted_at: null
+                    pivot:
+                      web_application_id: 646
+                      database_id: 480
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Web Applications/Settings
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617097-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []

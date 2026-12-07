@@ -1,0 +1,167 @@
+openapi: 3.0.1
+info:
+  title: ''
+  description: ''
+  version: 1.0.0
+paths:
+  /atomic/atomicProjectId/webapps:
+    get:
+      summary: List web applications in atomic project
+      deprecated: false
+      description: ''
+      tags:
+        - Atomic Deployment/Web Applications
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: Server ID
+                        server_user_id:
+                          type: integer
+                          description: Server user ID
+                        name:
+                          type: string
+                          description: name of web app
+                        rootPath:
+                          type: string
+                          description: Root path of web app
+                        publicPath:
+                          type: string
+                          description: Public path of web app
+                        phpVersion:
+                          type: string
+                          description: PHP version of web app
+                        stack:
+                          type: string
+                          description: Web app stack
+                        stackMode:
+                          type: string
+                          description: Web app stack mode
+                        type:
+                          type: string
+                          description: Type of web app
+                        defaultApp:
+                          type: boolean
+                          description: Whether web app is default
+                        alias:
+                          type: 'null'
+                          description: Whether web app is alias
+                        pullKey1:
+                          type: string
+                        pullKey2:
+                          type: string
+                        created_at:
+                          type: string
+                          description: Time web app was created at
+                      x-apidog-orders:
+                        - id
+                        - server_user_id
+                        - name
+                        - rootPath
+                        - publicPath
+                        - phpVersion
+                        - stack
+                        - stackMode
+                        - type
+                        - defaultApp
+                        - alias
+                        - pullKey1
+                        - pullKey2
+                        - created_at
+                  meta:
+                    type: object
+                    properties:
+                      pagination:
+                        type: object
+                        properties:
+                          total:
+                            type: integer
+                          count:
+                            type: integer
+                          per_page:
+                            type: integer
+                          current_page:
+                            type: integer
+                          total_pages:
+                            type: integer
+                          links:
+                            type: object
+                            properties: {}
+                            x-apidog-orders: []
+                        required:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                        x-apidog-orders:
+                          - total
+                          - count
+                          - per_page
+                          - current_page
+                          - total_pages
+                          - links
+                    required:
+                      - pagination
+                    x-apidog-orders:
+                      - pagination
+                required:
+                  - data
+                  - meta
+                x-apidog-orders:
+                  - data
+                  - meta
+              example:
+                data:
+                  - id: 683
+                    server_user_id: 1645
+                    name: app-gutkowski
+                    rootPath: /home/runcloud/webapps/app-gutkowski
+                    publicPath: /home/runcloud/webapps/app-gutkowski/live/public
+                    phpVersion: php83rc
+                    stack: hybrid
+                    stackMode: production
+                    type: laravel
+                    defaultApp: false
+                    alias: null
+                    pullKey1: ohBzOuqmfXlPFTHYarwGXsv11721372615
+                    pullKey2: whYUHVuxF92Daf6Q4q0r35xP5nUY4YJ1
+                    created_at: '2024-07-19 07:03:35'
+                meta:
+                  pagination:
+                    total: 1
+                    count: 1
+                    per_page: 20
+                    current_page: 1
+                    total_pages: 1
+                    links: {}
+          headers: {}
+          x-apidog-name: Success
+      security:
+        - bearer: []
+      x-apidog-folder: Atomic Deployment/Web Applications
+      x-apidog-status: released
+      x-run-in-apidog: https://app.apidog.com/web/project/600229/apis/api-8617182-run
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://manage.runcloud.io/api/v3
+    description: API Docs
+security: []
