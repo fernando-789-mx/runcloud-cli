@@ -68,7 +68,7 @@ func TestNoBodyWhenNil(t *testing.T) {
 
 func TestStatusMapping(t *testing.T) {
 	cases := map[int]string{
-		400: KindHTTP, 401: KindAuth, 403: KindAuth, 404: KindNotFound, 409: KindHTTP,
+		400: KindHTTP, 401: KindAuth, 403: KindForbidden, 404: KindNotFound, 409: KindHTTP,
 		422: KindValidation, 500: KindServer, 502: KindServer, 503: KindServer,
 	}
 	for status, kind := range cases {

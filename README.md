@@ -133,7 +133,7 @@ Results go to stdout as JSON (`--output table` for people). Errors go to stderr:
 | 1 | internal error or unexpected HTTP status |
 | 2 | usage or config error |
 | 3 | refused by policy |
-| 4 | authentication (401, 403, or no token) |
+| 4 | authentication (401 or no token, kind `auth`) or the API said the action is not allowed in the current state (403, kind `forbidden`) |
 | 5 | not found (404) |
 | 6 | validation (422) |
 | 7 | rate limited (429, after 3 retries) |

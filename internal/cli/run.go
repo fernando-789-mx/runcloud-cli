@@ -69,7 +69,7 @@ func fromAPI(err error) error {
 		return err
 	}
 	exit := map[string]int{
-		client.KindAuth: ExitAuth, client.KindNotFound: ExitNotFound, client.KindValidation: ExitValidation,
+		client.KindAuth: ExitAuth, client.KindForbidden: ExitAuth, client.KindNotFound: ExitNotFound, client.KindValidation: ExitValidation,
 		client.KindRateLimit: ExitRateLimit, client.KindServer: ExitServer, client.KindNetwork: ExitNetwork,
 	}[e.Kind]
 	if exit == 0 {

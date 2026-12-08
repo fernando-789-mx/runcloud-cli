@@ -47,8 +47,9 @@ func TestRepositoryCatalogIsComplete(t *testing.T) {
 	for _, o := range ops {
 		covered += 1 + len(o.Also)
 	}
+	covered += len(src.Retired)
 	if covered != len(frags) {
-		t.Errorf("catalog covers %d doc pages, spec has %d", covered, len(frags))
+		t.Errorf("catalog covers %d doc pages (retired ones included), spec has %d", covered, len(frags))
 	}
 }
 

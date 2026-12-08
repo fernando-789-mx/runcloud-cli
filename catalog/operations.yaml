@@ -34,9 +34,19 @@ confirm_targets:
   supervisor:  {lookup: "/servers/{server}/supervisors/{supervisor}", field: label}
   sshkey:      {lookup: "/servers/{server}/ssh/credentials/{sshkey}", field: label}
   integration: {lookup: "/settings/externalapi/{integration}", field: label}
-  backup:      {lookup: "/backups/{backup}", field: name}
+  backup:      {lookup: "/backups/{backup}", field: label}
   atomic:      {lookup: "/atomic/{project}", field: name}
   canvas:      {lookup: "/settings/wordpress/canvas/{canvas}", field: name}
+
+# Documented, but the live API no longer serves them (checked 2026-12-07).
+retired:
+  api-8617154: "PATCH /servers/{id}/ssh/config answers 405; use server ssh-config update (/settings/ssh)"
+  api-8617119: "RunCloud Hub endpoints answer 410 Gone; use the wordpress runcache commands"
+  api-8617120: "RunCloud Hub endpoints answer 410 Gone; use the wordpress runcache commands"
+  api-8617121: "RunCloud Hub endpoints answer 410 Gone; use the wordpress runcache commands"
+  api-8617122: "RunCloud Hub endpoints answer 410 Gone; use the wordpress runcache commands"
+  api-8617123: "RunCloud Hub endpoints answer 410 Gone; use the wordpress runcache commands"
+  api-8617124: "RunCloud Hub endpoints answer 410 Gone; use the wordpress runcache commands"
 
 operations:
   # ---- 3rd party API integrations ----
@@ -101,7 +111,6 @@ operations:
   - {id: api-40366210, command: [server, maintenance, delete], risk: destructive, confirm: server, path: "/servers/{server}/settings/scheduled-maintenance/{type}"}
   - {id: api-8617083, command: [server, ssh-config, get], risk: read, path: "/servers/{server}/settings/ssh"}
   - {id: api-8617084, command: [server, ssh-config, update], risk: destructive, confirm: server, path: "/servers/{server}/settings/ssh"}
-  - {id: api-8617154, command: [server, ssh-config, update-alt], risk: destructive, confirm: server, path: "/servers/{server}/ssh/config", summary: "Update SSH config (second documented path, /ssh/config)"}
   - {id: api-8617153, command: [server, ssh-sessions], risk: read, path: "/servers/{server}/ssh/sessions", list: true}
 
   # ---- databases ----
@@ -191,7 +200,7 @@ operations:
 
   # ---- git deployment ----
   - {id: api-9010643, command: [webapp, git, get], risk: read, path: "/servers/{server}/webapps/{webapp}/git"}
-  - {id: api-8816438, command: [webapp, git, clone], risk: write, path: "/servers/{server}/webapps/{webapp}/git"}
+  - {id: api-8816438, command: [webapp, git, clone], risk: write, path: "/servers/{server}/webapps/{webapp}/git", extra_body: {gitHost: "Git server host; required when provider is custom", gitUser: "SSH user on the git server; required when provider is custom"}}
   - {id: api-9011583, command: [webapp, git, branch], risk: write, path: "/servers/{server}/webapps/{webapp}/git/{git}/branch"}
   - {id: api-9011604, command: [webapp, git, script], risk: destructive, confirm: webapp, path: "/servers/{server}/webapps/{webapp}/git/{git}/script"}
   - {id: api-9013779, command: [webapp, git, deploy], risk: destructive, confirm: webapp, path: "/servers/{server}/webapps/{webapp}/git/{git}/script", summary: "Force a deployment using the deployment script"}
@@ -224,12 +233,6 @@ operations:
   - {id: api-8813598, command: [domain, ssl, delete], risk: destructive, confirm: webapp, path: "/servers/{server}/webapps/{webapp}/domains/{domain}/ssl/{ssl}"}
 
   # ---- WordPress: RunCloud Hub ----
-  - {id: api-8617121, command: [wordpress, hub, get], risk: read, path: "/servers/{server}/webapps/{webapp}/runcloudhub"}
-  - {id: api-8617119, command: [wordpress, hub, install], risk: write, path: "/servers/{server}/webapps/{webapp}/runcloudhub"}
-  - {id: api-8617122, command: [wordpress, hub, update], risk: write, path: "/servers/{server}/webapps/{webapp}/runcloudhub"}
-  - {id: api-8617120, command: [wordpress, hub, uninstall], risk: destructive, confirm: webapp, path: "/servers/{server}/webapps/{webapp}/runcloudhub"}
-  - {id: api-8617123, command: [wordpress, hub, magic-users], risk: read, path: "/servers/{server}/webapps/{webapp}/runcloudhub/magiclink"}
-  - {id: api-8617124, command: [wordpress, hub, magic-link], risk: destructive, confirm: webapp, path: "/servers/{server}/webapps/{webapp}/runcloudhub/magiclink", summary: "Create a magic login link (grants a WordPress admin session)"}
 
   # ---- WordPress: RunCache ----
   - {id: api-39538890, command: [wordpress, runcache, get], risk: read, path: "/servers/{server}/webapps/{webapp}/runcache"}

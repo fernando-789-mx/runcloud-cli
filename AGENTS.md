@@ -14,7 +14,7 @@
 
 - stdout is JSON. Lists are `{"data": [...], "meta": {...}}`. Use `--all` to get every page.
 - stderr is `{"error": {"kind", "message", "status", "details"}}`.
-- Exit codes: 0 ok, 2 usage, 3 refused, 4 auth, 5 not found, 6 validation, 7 rate limited, 8 server error, 9 network.
+- Exit codes: 0 ok, 2 usage, 3 refused, 4 auth or forbidden, 5 not found, 6 validation, 7 rate limited, 8 server error, 9 network.
 
 ## Finding ids
 

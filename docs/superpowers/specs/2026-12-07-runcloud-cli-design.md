@@ -1,6 +1,6 @@
 # runcloud-cli — design
 
-Date: 2026-12-07. Status: approved by the owner on 2026-12-07 ("build everything, with mocked tests"); live verification pending.
+Date: 2026-12-07. Status: approved by the owner on 2026-12-07 ("build everything, with mocked tests"); live verification done on 2026-12-07 (see the last section).
 
 Items marked **(call)** were decided by the author of this document, not by the project owner. The owner can overrule any of them.
 
@@ -217,3 +217,25 @@ A review of the finished code found gaps in the model above. These were added:
 - **`--all`** fails instead of returning a partial list.
 
 Known and accepted: a process that fakes a terminal passes the prompt gate. The README says so.
+
+## Live verification (2026-12-07)
+
+Run against a new RunCloud account with one disposable Hetzner server (nginx, MariaDB).
+
+Passed against the real API: every server, system user, database, database user, cron, supervisor, SSH key, firewall, fail2ban, service, web app, domain, SSL (custom certificate), per-domain SSL, WAF, git (custom provider), installer, WordPress (config, settings, staging, RunCache install/purge/rollback/uninstall), canvas, backup, snapshot, SFTP integration, static and maintenance command that could be reached, including every delete command except `server delete`. The gates were checked live too: a wrong `--confirm` is refused, raw `api` writes are refused without a terminal, a bad token exits 4.
+
+Changes that came out of it:
+
+- `backup` confirm field is `label`, not `name`; every backup delete and snapshot command was refused before this fix.
+- Retired, with a new `retired:` list in the catalog: `server ssh-config update-alt` (405) and the six `wordpress hub` commands (410 Gone).
+- `server maintenance update` body is documented as a form, so it had no flags; form bodies are now read. New flag `--cron-expression`.
+- `webapp git clone` needs `gitHost` and `gitUser` for the custom provider, which the spec omits; added through a new `extra_body` catalog key.
+- HTTP 403 is now kind `forbidden` (exit code still 4). RunCloud uses 403 for "not possible in the current state", so reporting a bad token was misleading.
+
+Not verified:
+
+- `server update` (PATCH /settings/meta): the API answered 500 "Server is not responding" on every try while all other calls worked.
+- Atomic write commands: `atomic create` answered "The selected web application is invalid" for every app tried, so no project existed to test the rest.
+- `server create`, `server delete`, `server change-ip start`: dry-run only, on purpose.
+- `patch apply`/`get`/`status`: the account has no patches.
+- Integrations other than SFTP, Let's Encrypt SSL and `ssl redeploy`, RunCache `preload`/`upgrade`/magic links: they need real provider credentials, real DNS or a RunCache variant this server does not have.

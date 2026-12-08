@@ -17,6 +17,9 @@ import (
 type Source struct {
 	ConfirmTargets map[string]catalog.Confirm `yaml:"confirm_targets"`
 	Operations     []Entry                    `yaml:"operations"`
+	// Retired lists documented operations the live API no longer serves
+	// (id -> why). They get no command.
+	Retired map[string]string `yaml:"retired"`
 }
 
 // Entry is one hand-written catalog line.
@@ -28,8 +31,11 @@ type Entry struct {
 	Confirm   string         `yaml:"confirm"`
 	FixedBody map[string]any `yaml:"fixed_body"`
 	Also      []string       `yaml:"also"`
-	List      bool           `yaml:"list"`
-	Summary   string         `yaml:"summary"`
+	// ExtraBody adds string body fields the API accepts but the published
+	// spec does not list (name -> description).
+	ExtraBody map[string]string `yaml:"extra_body"`
+	List      bool              `yaml:"list"`
+	Summary   string            `yaml:"summary"`
 }
 
 // ParseSource reads catalog/operations.yaml and rejects unknown keys, so a
@@ -120,8 +126,12 @@ func parseFragment(data []byte) (fragment, error) {
 			f.Method = strings.ToUpper(m)
 			f.Summary = strings.Join(strings.Fields(op.Summary), " ")
 			f.Params = op.Parameters
-			if c, ok := op.RequestBody.Content["application/json"]; ok {
-				f.Body = c.Schema
+			// The API takes JSON everywhere; a few pages document the body as a form.
+			for _, ct := range []string{"application/json", "multipart/form-data", "application/x-www-form-urlencoded"} {
+				if c, ok := op.RequestBody.Content[ct]; ok && c.Schema != nil {
+					f.Body = c.Schema
+					break
+				}
 			}
 		}
 	}
@@ -251,15 +261,34 @@ func Build(src Source, fragments map[string][]byte) ([]catalog.Operation, []erro
 				}
 				if f.Method == "GET" {
 					// A body on a GET is a documentation slip; send the field as a query parameter.
-					op.Query = append(op.Query, toParam(name, s, s.Description, false, flagFor(name, "query")))
+					op.Query = append(op.Query, toParam(name, s, s.Description, required[name], flagFor(name, "query")))
 					continue
 				}
 				op.Body = append(op.Body, toParam(name, s, s.Description, required[name], flagFor(name, "body")))
 			}
 		}
+		extra := make([]string, 0, len(e.ExtraBody))
+		for name := range e.ExtraBody {
+			extra = append(extra, name)
+		}
+		sort.Strings(extra)
+		for _, name := range extra {
+			op.Body = append(op.Body, toParam(name, &schema{}, e.ExtraBody[name], false, flagFor(name, "body")))
+		}
 		ops = append(ops, op)
 	}
 
+	for id, why := range src.Retired {
+		switch {
+		case fragments[id] == nil:
+			errs = append(errs, fmt.Errorf("%s: retired, but there is no such spec fragment", id))
+		case used[id]:
+			errs = append(errs, fmt.Errorf("%s: both retired and given a command", id))
+		case strings.TrimSpace(why) == "":
+			errs = append(errs, fmt.Errorf("%s: retired without a reason", id))
+		}
+		used[id] = true
+	}
 	var unused []string
 	for id := range fragments {
 		if !used[id] {

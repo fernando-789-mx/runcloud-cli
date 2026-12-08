@@ -1040,7 +1040,7 @@
   "confirm": {
    "target": "backup",
    "lookup": "/backups/{backup}",
-   "field": "name"
+   "field": "label"
   }
  },
  {
@@ -1140,7 +1140,7 @@
   "confirm": {
    "target": "backup",
    "lookup": "/backups/{backup}",
-   "field": "name"
+   "field": "label"
   }
  },
  {
@@ -1191,7 +1191,7 @@
   "confirm": {
    "target": "backup",
    "lookup": "/backups/{backup}",
-   "field": "name"
+   "field": "label"
   }
  },
  {
@@ -1346,7 +1346,7 @@
   "confirm": {
    "target": "backup",
    "lookup": "/backups/{backup}",
-   "field": "name"
+   "field": "label"
   }
  },
  {
@@ -4435,6 +4435,14 @@
   "pathParams": [
    "server",
    "type"
+  ],
+  "body": [
+   {
+    "name": "cron_expression",
+    "flag": "cron-expression",
+    "type": "string",
+    "description": "Valid cron expression for the maintenance schedule"
+   }
   ]
  },
  {
@@ -4526,49 +4534,6 @@
     "type": "boolean",
     "required": true,
     "description": "Enable DNS"
-   }
-  ],
-  "confirm": {
-   "target": "server",
-   "lookup": "/servers/{server}",
-   "field": "name"
-  }
- },
- {
-  "id": "api-8617154",
-  "command": [
-   "server",
-   "ssh-config",
-   "update-alt"
-  ],
-  "risk": "destructive",
-  "method": "PATCH",
-  "path": "/servers/{server}/ssh/config",
-  "summary": "Update SSH config (second documented path, /ssh/config)",
-  "pathParams": [
-   "server"
-  ],
-  "body": [
-   {
-    "name": "passwordlessLogin",
-    "flag": "passwordless-login",
-    "type": "boolean",
-    "required": true,
-    "description": "Enable to allow passwordless login"
-   },
-   {
-    "name": "preventRootLogin",
-    "flag": "prevent-root-login",
-    "type": "boolean",
-    "required": true,
-    "description": "Enable to prevent root login"
-   },
-   {
-    "name": "useDns",
-    "flag": "use-dns",
-    "type": "boolean",
-    "required": true,
-    "description": "Enable to allow using DNS"
    }
   ],
   "confirm": {
@@ -5152,7 +5117,8 @@
    {
     "name": "webServer",
     "flag": "web-server",
-    "type": "string"
+    "type": "string",
+    "required": true
    }
   ]
  },
@@ -6722,6 +6688,18 @@
     "type": "string",
     "required": true,
     "description": "Repository branch to clone"
+   },
+   {
+    "name": "gitHost",
+    "flag": "git-host",
+    "type": "string",
+    "description": "Git server host; required when provider is custom"
+   },
+   {
+    "name": "gitUser",
+    "flag": "git-user",
+    "type": "string",
+    "description": "SSH user on the git server; required when provider is custom"
    }
   ]
  },
@@ -7362,174 +7340,6 @@
     "flag": "wp-debug",
     "type": "boolean",
     "description": "Enable (true) or disable (false) WordPress debug/development mode"
-   }
-  ]
- },
- {
-  "id": "api-8617121",
-  "command": [
-   "wordpress",
-   "hub",
-   "get"
-  ],
-  "risk": "read",
-  "method": "GET",
-  "path": "/servers/{server}/webapps/{webapp}/runcloudhub",
-  "summary": "Get RunCloudhub",
-  "pathParams": [
-   "server",
-   "webapp"
-  ]
- },
- {
-  "id": "api-8617119",
-  "command": [
-   "wordpress",
-   "hub",
-   "install"
-  ],
-  "risk": "write",
-  "method": "POST",
-  "path": "/servers/{server}/webapps/{webapp}/runcloudhub",
-  "summary": "Install RunCloudhub",
-  "pathParams": [
-   "server",
-   "webapp"
-  ],
-  "body": [
-   {
-    "name": "cacheType",
-    "flag": "cache-type",
-    "type": "string",
-    "description": "Cache type, \"native\" or \"redis\""
-   },
-   {
-    "name": "redisObjectCache",
-    "flag": "redis-object-cache",
-    "type": "boolean",
-    "description": "Redis object cache, true or false"
-   },
-   {
-    "name": "cacheFolderSize",
-    "flag": "cache-folder-size",
-    "type": "integer",
-    "description": "Size of cache, default value is 50"
-   },
-   {
-    "name": "cacheValidMinute",
-    "flag": "cache-valid-minute",
-    "type": "integer",
-    "description": "Valid cache time in minute, default value is 480"
-   }
-  ]
- },
- {
-  "id": "api-8617124",
-  "command": [
-   "wordpress",
-   "hub",
-   "magic-link"
-  ],
-  "risk": "destructive",
-  "method": "POST",
-  "path": "/servers/{server}/webapps/{webapp}/runcloudhub/magiclink",
-  "summary": "Create a magic login link (grants a WordPress admin session)",
-  "pathParams": [
-   "server",
-   "webapp"
-  ],
-  "body": [
-   {
-    "name": "blogId",
-    "flag": "blog-id",
-    "type": "integer",
-    "required": true,
-    "description": "Wordpress ID"
-   },
-   {
-    "name": "userId",
-    "flag": "user-id",
-    "type": "integer",
-    "required": true,
-    "description": "Wordpress user ID"
-   }
-  ],
-  "confirm": {
-   "target": "webapp",
-   "lookup": "/servers/{server}/webapps/{webapp}",
-   "field": "name"
-  }
- },
- {
-  "id": "api-8617123",
-  "command": [
-   "wordpress",
-   "hub",
-   "magic-users"
-  ],
-  "risk": "read",
-  "method": "GET",
-  "path": "/servers/{server}/webapps/{webapp}/runcloudhub/magiclink",
-  "summary": "List RunCloudhub Magic Users",
-  "pathParams": [
-   "server",
-   "webapp"
-  ]
- },
- {
-  "id": "api-8617120",
-  "command": [
-   "wordpress",
-   "hub",
-   "uninstall"
-  ],
-  "risk": "destructive",
-  "method": "DELETE",
-  "path": "/servers/{server}/webapps/{webapp}/runcloudhub",
-  "summary": "Uninstall RunCloudhub",
-  "pathParams": [
-   "server",
-   "webapp"
-  ],
-  "confirm": {
-   "target": "webapp",
-   "lookup": "/servers/{server}/webapps/{webapp}",
-   "field": "name"
-  }
- },
- {
-  "id": "api-8617122",
-  "command": [
-   "wordpress",
-   "hub",
-   "update"
-  ],
-  "risk": "write",
-  "method": "PATCH",
-  "path": "/servers/{server}/webapps/{webapp}/runcloudhub",
-  "summary": "Update RunCloudhub",
-  "pathParams": [
-   "server",
-   "webapp"
-  ],
-  "body": [
-   {
-    "name": "cacheType",
-    "flag": "cache-type",
-    "type": "string",
-    "description": "Cache type, \"native\" or \"redis\""
-   },
-   {
-    "name": "cacheFolderSize",
-    "flag": "cache-folder-size",
-    "type": "integer",
-    "description": "Size of cache, default value is 50"
-   },
-   {
-    "name": "cacheValidMinute",
-    "flag": "cache-valid-minute",
-    "type": "integer",
-    "description": "Valid cache time in minute, default value is 480"
    }
   ]
  },

@@ -18,6 +18,7 @@ import (
 // Error kinds, also used as the "kind" field of CLI error output.
 const (
 	KindAuth       = "auth"
+	KindForbidden  = "forbidden"
 	KindNotFound   = "not_found"
 	KindValidation = "validation"
 	KindRateLimit  = "rate_limited"
@@ -184,8 +185,13 @@ func (c *Client) scrub(s string) string {
 
 func kindFor(status int) string {
 	switch {
-	case status == 401 || status == 403:
+	case status == 401:
 		return KindAuth
+	case status == 403:
+		// RunCloud answers 403 for "this cannot be done in the current
+		// state" (no git attached, SSL not installed) far more often than
+		// for a real permission problem, so it is not reported as a bad token.
+		return KindForbidden
 	case status == 404:
 		return KindNotFound
 	case status == 422:

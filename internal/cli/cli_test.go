@@ -678,7 +678,6 @@ func TestPowerfulCommandsAreDestructive(t *testing.T) {
 		{"atomic", "script", "add", "--project", "1", "--script", "id"},
 		{"atomic", "script", "update", "--project", "1", "--script", "2"},
 		{"atomic", "deploy", "--project", "1"},
-		{"wordpress", "hub", "magic-link", "--server", "12", "--webapp", "3"},
 		{"wordpress", "runcache", "magic-link", "--server", "12", "--webapp", "3"},
 		{"wordpress", "staging", "push", "--server", "12", "--webapp", "3"},
 		{"integration", "update", "cloudflare", "--integration", "9", "--secret", "x"},
@@ -814,7 +813,7 @@ func TestAPIErrorsMapToExitCodes(t *testing.T) {
 		status, exit int
 		kind         string
 	}{
-		{401, ExitAuth, "auth"}, {403, ExitAuth, "auth"}, {404, ExitNotFound, "not_found"},
+		{401, ExitAuth, "auth"}, {403, ExitAuth, "forbidden"}, {404, ExitNotFound, "not_found"},
 		{422, ExitValidation, "validation"}, {429, ExitRateLimit, "rate_limited"},
 		{500, ExitServer, "server_error"}, {503, ExitServer, "server_error"}, {418, ExitInternal, "http_error"},
 	}

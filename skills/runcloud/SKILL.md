@@ -33,4 +33,4 @@ They need `--confirm <current name of the target>` and, by default, a person typ
 
 ## Exit codes
 
-0 ok, 2 usage, 3 refused, 4 auth, 5 not found, 6 validation, 7 rate limited, 8 server error, 9 network.
+0 ok, 2 usage, 3 refused, 4 auth or forbidden, 5 not found, 6 validation, 7 rate limited, 8 server error, 9 network.
