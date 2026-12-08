@@ -15,6 +15,17 @@ Not affiliated with or endorsed by RunCloud.
 
 ## Install
 
+Download a binary for macOS or Linux (amd64, arm64) from the
+[releases page](https://github.com/fernando-789-mx/runcloud-cli/releases), unpack it and put `runcloud` on your `PATH`:
+
+```sh
+tar -xzf runcloud_*_darwin_arm64.tar.gz
+sudo mv runcloud /usr/local/bin/
+runcloud --version
+```
+
+Or with Go:
+
 ```sh
 go install github.com/fernando-789-mx/runcloud-cli/cmd/runcloud@latest
 ```

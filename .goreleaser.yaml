@@ -1,5 +1,5 @@
-# Not yet exercised: no release has been cut. Run `goreleaser check` and
-# `goreleaser release --snapshot --clean` before the first tag.
+# Run by .github/workflows/release.yml when a v* tag is pushed.
+# Try it locally with: goreleaser release --snapshot --clean
 version: 2
 
 project_name: runcloud
